@@ -35,6 +35,7 @@ li{margin:.2em 0}
 <nav><div class="toc-title">📑 목차</div><div class="toc">
 <ul>
 <li><a href="#index">검색을 빠르게 하는 인덱스(Index)</a><ul>
+<li><a href="#0">0. 실습 준비 — 만드는 법과 실행 순서</a></li>
 <li><a href="#1">1. 인덱스란? — 책 뒤의 "찾아보기"</a></li>
 <li><a href="#2-b-tree">2. 인덱스의 구조 — B-Tree</a></li>
 <li><a href="#3">3. 인덱스 문법</a></li>
@@ -80,6 +81,114 @@ li{margin:.2em 0}
 </tr>
 </tbody>
 </table>
+<hr />
+<h2 id="0">0. 실습 준비 — 만드는 법과 실행 순서</h2>
+<h3 id="0-1-01__sql">0-1. 실습 데이터는 이렇게 만든다 (<code>01_실습데이터_만들기.sql</code>)</h3>
+<ol>
+<li><code>indexdb</code> 데이터베이스를 새로 만든다 (있으면 지우고 다시 만듦).</li>
+<li>테이블 2개를 만든다. 처음에는 <strong>PK 말고는 인덱스가 없다.</strong><ul>
+<li><code>t_member</code> (memberid, name, email)</li>
+<li><code>t_board</code> (bnum, title, category, regdate, memberid)</li>
+</ul>
+</li>
+<li><strong>재귀 CTE</strong> 로 1부터 N까지 숫자를 만들어서 그 수만큼 INSERT 한다.</li>
+</ol>
+<div class="codehilite" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><span style="color: #66D9EF">SET</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">SESSION</span><span style="color: #F8F8F2"> cte_max_recursion_depth </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">100000</span><span style="color: #F8F8F2">;   </span><span style="color: #959077">-- 반복 한도 (기본 1000)</span>
+
+<span style="color: #66D9EF">INSERT</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">INTO</span><span style="color: #F8F8F2"> t_board (title, category, regdate, memberid)</span>
+<span style="color: #66D9EF">WITH</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">RECURSIVE</span><span style="color: #F8F8F2"> seq(n) </span><span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> (</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">SELECT</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">                                   </span><span style="color: #959077">-- 시작 값</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">UNION</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">ALL</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">SELECT</span><span style="color: #F8F8F2"> n </span><span style="color: #FF4689">+</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> seq </span><span style="color: #66D9EF">WHERE</span><span style="color: #F8F8F2"> n </span><span style="color: #FF4689">&lt;</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">100000</span><span style="color: #F8F8F2">     </span><span style="color: #959077">-- 100000 까지 반복</span>
+<span style="color: #F8F8F2">)</span>
+<span style="color: #66D9EF">SELECT</span><span style="color: #F8F8F2"> CONCAT(</span><span style="color: #E6DB74">'게시글 제목 '</span><span style="color: #F8F8F2">, n),</span>
+<span style="color: #F8F8F2">       ELT(</span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">+</span><span style="color: #F8F8F2"> FLOOR(RAND() </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">3</span><span style="color: #F8F8F2">), </span><span style="color: #E6DB74">'자유'</span><span style="color: #F8F8F2">, </span><span style="color: #E6DB74">'질문'</span><span style="color: #F8F8F2">, </span><span style="color: #E6DB74">'공지'</span><span style="color: #F8F8F2">),        </span><span style="color: #959077">-- 분류 랜덤</span>
+<span style="color: #F8F8F2">       NOW() </span><span style="color: #FF4689">-</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">INTERVAL</span><span style="color: #F8F8F2"> FLOOR(RAND() </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">365</span><span style="color: #F8F8F2">) </span><span style="color: #66D9EF">DAY</span><span style="color: #F8F8F2">,                  </span><span style="color: #959077">-- 최근 1년 랜덤 날짜</span>
+<span style="color: #F8F8F2">       CONCAT(</span><span style="color: #E6DB74">'user'</span><span style="color: #F8F8F2">, LPAD(</span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">+</span><span style="color: #F8F8F2"> FLOOR(RAND() </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1000</span><span style="color: #F8F8F2">), </span><span style="color: #AE81FF">4</span><span style="color: #F8F8F2">, </span><span style="color: #E6DB74">'0'</span><span style="color: #F8F8F2">))     </span><span style="color: #959077">-- 작성자 랜덤</span>
+<span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> seq;</span>
+</code></pre></div>
+
+<ul>
+<li>회원 1,000명 (<code>user0001</code> ~ <code>user1000</code>), 게시글 100,000건이 몇 초 만에 만들어진다.</li>
+<li>건수를 바꾸고 싶으면 <code>n &lt; 100000</code> 의 숫자만 바꾸면 된다.</li>
+<li>데이터는 <code>RAND()</code> 로 만들기 때문에 rows 값은 PC마다 조금씩 다르다.</li>
+</ul>
+<h3 id="0-2-sql">0-2. SQL 파일 여는 법</h3>
+<table>
+<thead>
+<tr>
+<th>도구</th>
+<th>파일 열기</th>
+<th>전체 실행</th>
+<th>한 문장만 실행</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MySQL Workbench</strong></td>
+<td>File → Open SQL Script (<code>Ctrl+Shift+O</code>)</td>
+<td><code>Ctrl+Shift+Enter</code></td>
+<td>커서를 문장에 두고 <code>Ctrl+Enter</code></td>
+</tr>
+<tr>
+<td><strong>HeidiSQL</strong></td>
+<td>파일 → SQL 파일 불러오기 (<code>Ctrl+O</code>)</td>
+<td><code>F9</code></td>
+<td>커서를 문장에 두고 <code>Ctrl+Shift+F9</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>01번은 <strong>전체 실행</strong>, 02~05번은 <strong>한 문장씩 실행</strong>하면서 EXPLAIN 결과를 하나씩 확인하는 것이 좋다.</p>
+</blockquote>
+<h3 id="0-3">0-3. 실행 순서</h3>
+<table>
+<thead>
+<tr>
+<th>순서</th>
+<th>파일</th>
+<th>하는 일</th>
+<th>확인할 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>01_실습데이터_만들기.sql</code></td>
+<td>DB·테이블 생성, 데이터 넣기</td>
+<td>회원 1000, 게시글 100000</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>02_인덱스_만들기.sql</code></td>
+<td>인덱스 전/후 비교, EXPLAIN, 복합 인덱스</td>
+<td>type <code>ALL</code> → <code>ref</code>, rows 100000 → 약 100</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>03_인덱스가_안타는_경우.sql</code></td>
+<td>인덱스가 안 쓰이는 4가지 경우</td>
+<td>나쁜 예 <code>ALL</code>, 좋은 예 <code>ref</code> / <code>range</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>04_실습문제.sql</code></td>
+<td>훈련생이 직접 풀기</td>
+<td>문제 4개</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>05_실습정답.sql</code></td>
+<td>정답 확인</td>
+<td>각 문제의 type / key</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>반드시 01 → 02 → 03 → 04 → 05 순서로</strong> 실행한다. (뒤 파일은 앞에서 만든 인덱스를 사용)</li>
+<li>실습이 꼬이면 <strong>01번부터 다시</strong> 실행하면 처음 상태로 돌아간다.</li>
+<li>실습이 끝나면 <code>DROP DATABASE indexdb;</code> 로 정리한다.</li>
+</ul>
 <hr />
 <h2 id="1">1. 인덱스란? — 책 뒤의 "찾아보기"</h2>
 <p>책에서 "트랜잭션"이 나오는 쪽을 찾을 때</p>
