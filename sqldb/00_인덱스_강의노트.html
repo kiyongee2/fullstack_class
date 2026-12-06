@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>검색을 빠르게 하는 인덱스(Index)</title><style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Pretendard','Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:17px;line-height:1.75;color:#1f2933;background:#f5f7fa}
+.layout{display:flex;max-width:1280px;margin:0 auto}
+nav{position:sticky;top:0;align-self:flex-start;width:260px;height:100vh;overflow-y:auto;padding:28px 18px;font-size:14px;border-right:1px solid #e4e7eb;background:#fff}
+nav .toc-title{font-weight:700;margin-bottom:8px;color:#3e4c59}
+nav ul{list-style:none;padding-left:0;margin:0}
+nav>ul>li>a{display:none}nav ul ul{padding-left:0}
+nav a{display:block;padding:5px 8px;border-radius:6px;color:#52606d;text-decoration:none}
+nav a:hover{background:#e6f0ff;color:#1d4ed8}
+main{flex:1;min-width:0;padding:40px 56px 80px;background:#fff}
+h1{font-size:2.1em;margin:0 0 .6em;padding-bottom:.4em;border-bottom:4px solid #2563eb}
+h2{font-size:1.5em;margin-top:2.4em;padding:.35em .7em;background:#eef4ff;border-left:6px solid #2563eb;border-radius:4px}
+h3{font-size:1.2em;margin-top:1.8em;color:#1e40af}
+blockquote{margin:1.2em 0;padding:.8em 1.2em;background:#fff8e6;border-left:5px solid #f59e0b;border-radius:4px}
+blockquote p{margin:.3em 0}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.95em}
+th,td{border:1px solid #d9e2ec;padding:8px 12px;text-align:left;vertical-align:top}
+th{background:#334e68;color:#fff}
+tr:nth-child(even) td{background:#f8fafc}
+code{font-family:'D2Coding','Consolas',monospace;font-size:.92em;background:#eef2f7;padding:2px 6px;border-radius:4px;color:#c2185b}
+.codehilite{border-radius:8px;margin:1em 0;overflow-x:auto}
+.codehilite pre{margin:0;padding:16px 20px;font-size:15px;line-height:1.55}
+.codehilite code,pre code{background:none;color:inherit;padding:0}
+pre{background:#272822;color:#f8f8f2;padding:16px 20px;border-radius:8px;overflow-x:auto}
+hr{border:none;border-top:1px dashed #cbd2d9;margin:2.5em 0}
+li{margin:.2em 0}
+@media (max-width:900px){nav{display:none}main{padding:24px}}
+@media print{nav{display:none}body{background:#fff;font-size:12pt}main{padding:0}h2{break-before:page}h2:first-of-type{break-before:auto}.codehilite,table,blockquote{break-inside:avoid}}
+</style></head>
+<body><div class="layout">
+<nav><div class="toc-title">📑 목차</div><div class="toc">
+<ul>
+<li><a href="#index">검색을 빠르게 하는 인덱스(Index)</a><ul>
+<li><a href="#1">1. 인덱스란? — 책 뒤의 "찾아보기"</a></li>
+<li><a href="#2-b-tree">2. 인덱스의 구조 — B-Tree</a></li>
+<li><a href="#3">3. 인덱스 문법</a></li>
+<li><a href="#4-explain">4. EXPLAIN — 인덱스를 쓰는지 확인하기</a></li>
+<li><a href="#5">5. 복합 인덱스 — 순서가 중요하다</a></li>
+<li><a href="#6">6. 인덱스가 있어도 안 쓰이는 경우 ⚠️</a></li>
+<li><a href="#7">7. 인덱스는 언제 만들까?</a></li>
+<li><a href="#8">8. 한 줄 정리</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</nav>
+<main><h1 id="index">검색을 빠르게 하는 인덱스(Index)</h1>
+<blockquote>
+<p>대상: SELECT / WHERE 를 배운 국비 훈련생<br />
+환경: MySQL 8.0 + Workbench<br />
+실습: <code>01 → 02 → 03 → 04(문제) → 05(정답)</code> 순서로 실행</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>파일</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>01_실습데이터_만들기.sql</code></td>
+<td>회원 1,000명, 게시글 100,000건 만들기</td>
+</tr>
+<tr>
+<td><code>02_인덱스_만들기.sql</code></td>
+<td>인덱스 전/후 비교, EXPLAIN, 복합 인덱스</td>
+</tr>
+<tr>
+<td><code>03_인덱스가_안타는_경우.sql</code></td>
+<td>인덱스가 있어도 안 쓰이는 4가지 경우</td>
+</tr>
+<tr>
+<td><code>04_실습문제.sql</code> / <code>05_실습정답.sql</code></td>
+<td>실습 문제 4개 + 정답</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1">1. 인덱스란? — 책 뒤의 "찾아보기"</h2>
+<p>책에서 "트랜잭션"이 나오는 쪽을 찾을 때</p>
+<ul>
+<li><strong>인덱스 없음</strong>: 1쪽부터 끝까지 한 장씩 넘긴다 → <strong>Full Table Scan</strong></li>
+<li><strong>인덱스 있음</strong>: 찾아보기에서 "트랜잭션 … 312쪽" → 바로 312쪽으로 → <strong>Index Scan</strong></li>
+</ul>
+<div class="codehilite" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><span style="color: #66D9EF">SELECT</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> t_board </span><span style="color: #66D9EF">WHERE</span><span style="color: #F8F8F2"> memberid </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'user0077'</span><span style="color: #F8F8F2">;</span>
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th></th>
+<th>인덱스 없음</th>
+<th>인덱스 있음</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>읽는 행 수</td>
+<td>100,000행</td>
+<td>약 100행</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>인덱스 = 컬럼 값을 정렬해서 따로 저장해 둔 "찾아보기"</strong></p>
+</blockquote>
+<hr />
+<h2 id="2-b-tree">2. 인덱스의 구조 — B-Tree</h2>
+<div class="codehilite" style="background: #272822"><pre style="line-height: 125%;"><span></span><code>              [ Root ]
+            /    |    \
+     [Branch] [Branch] [Branch]
+      /   \
+  [Leaf] [Leaf] ...   &lt;- 값이 정렬되어 저장됨
+</code></pre></div>
+
+<ul>
+<li>업다운 게임처럼 <strong>위에서 아래로 범위를 좁혀</strong> 찾는다.</li>
+<li>10만 건이든 100만 건이든 <strong>3~4번</strong>만 내려가면 찾는다.</li>
+<li><strong>PRIMARY KEY</strong> 를 만들면 인덱스가 <strong>자동</strong>으로 생긴다.</li>
+</ul>
+<hr />
+<h2 id="3">3. 인덱스 문법</h2>
+<div class="codehilite" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><span style="color: #959077">-- 만들기</span>
+<span style="color: #66D9EF">CREATE</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">INDEX</span><span style="color: #F8F8F2"> idx_board_memberid </span><span style="color: #66D9EF">ON</span><span style="color: #F8F8F2"> t_board(memberid);</span>
+<span style="color: #66D9EF">CREATE</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">UNIQUE</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">INDEX</span><span style="color: #F8F8F2"> uk_member_email </span><span style="color: #66D9EF">ON</span><span style="color: #F8F8F2"> t_member(email);      </span><span style="color: #959077">-- 중복 불가</span>
+<span style="color: #66D9EF">CREATE</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">INDEX</span><span style="color: #F8F8F2"> idx_board_cat_reg </span><span style="color: #66D9EF">ON</span><span style="color: #F8F8F2"> t_board(category, regdate); </span><span style="color: #959077">-- 복합 인덱스</span>
+
+<span style="color: #959077">-- 확인</span>
+<span style="color: #66D9EF">SHOW</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">INDEX</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> t_board;</span>
+
+<span style="color: #959077">-- 삭제</span>
+<span style="color: #66D9EF">DROP</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">INDEX</span><span style="color: #F8F8F2"> idx_board_memberid </span><span style="color: #66D9EF">ON</span><span style="color: #F8F8F2"> t_board;</span>
+</code></pre></div>
+
+<hr />
+<h2 id="4-explain">4. EXPLAIN — 인덱스를 쓰는지 확인하기</h2>
+<p>쿼리 앞에 <code>EXPLAIN</code> 을 붙이면 <strong>실행 계획</strong>을 보여 준다.</p>
+<div class="codehilite" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><span style="color: #66D9EF">EXPLAIN</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">SELECT</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">FROM</span><span style="color: #F8F8F2"> t_board </span><span style="color: #66D9EF">WHERE</span><span style="color: #F8F8F2"> memberid </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'user0077'</span><span style="color: #F8F8F2">;</span>
+</code></pre></div>
+
+<p><strong>이 3개만 보면 된다.</strong></p>
+<table>
+<thead>
+<tr>
+<th>컬럼</th>
+<th>의미</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>type</strong></td>
+<td>찾는 방식 (<code>ALL</code> 이면 전체 스캔 → 나쁨)</td>
+</tr>
+<tr>
+<td><strong>key</strong></td>
+<td>사용한 인덱스 (<code>NULL</code> 이면 인덱스 안 씀)</td>
+</tr>
+<tr>
+<td><strong>rows</strong></td>
+<td>읽을 것으로 예상하는 행 수 (적을수록 좋음)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>type 등급</strong> (위가 빠름)</p>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>const</code></td>
+<td>PK / UNIQUE 로 딱 1건</td>
+</tr>
+<tr>
+<td><code>ref</code></td>
+<td>인덱스로 같은 값(=) 찾기</td>
+</tr>
+<tr>
+<td><code>range</code></td>
+<td>인덱스로 범위(&gt;, &lt;, BETWEEN, LIKE 'abc%') 찾기</td>
+</tr>
+<tr>
+<td><code>ALL</code></td>
+<td><strong>전체 스캔</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5">5. 복합 인덱스 — 순서가 중요하다</h2>
+<div class="codehilite" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><span style="color: #66D9EF">CREATE</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">INDEX</span><span style="color: #F8F8F2"> idx_board_cat_reg </span><span style="color: #66D9EF">ON</span><span style="color: #F8F8F2"> t_board(category, regdate);</span>
+</code></pre></div>
+
+<p>전화번호부가 <strong>(성, 이름)</strong> 순으로 정렬된 것과 같다.</p>
+<table>
+<thead>
+<tr>
+<th>조건</th>
+<th>인덱스 사용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>WHERE category = '질문'</code></td>
+<td>⭕</td>
+</tr>
+<tr>
+<td><code>WHERE category = '질문' AND regdate &gt;= '2026-11-01'</code></td>
+<td>⭕</td>
+</tr>
+<tr>
+<td><code>WHERE category = '질문' ORDER BY regdate DESC</code></td>
+<td>⭕ (정렬도 인덱스로)</td>
+</tr>
+<tr>
+<td><code>WHERE regdate &gt;= '2026-11-01'</code></td>
+<td>❌ 첫 컬럼이 없음</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>이름만 알고 전화번호부에서 사람을 찾을 수 없는 것과 같다.</p>
+</blockquote>
+<hr />
+<h2 id="6">6. 인덱스가 있어도 안 쓰이는 경우 ⚠️</h2>
+<table>
+<thead>
+<tr>
+<th>경우</th>
+<th>❌ 나쁜 예</th>
+<th>⭕ 좋은 예</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>컬럼에 <strong>함수</strong></td>
+<td><code>DATE(regdate) = '2026-11-30'</code></td>
+<td><code>regdate &gt;= '2026-11-30' AND regdate &lt; '2026-12-01'</code></td>
+</tr>
+<tr>
+<td><strong>LIKE '%..'</strong></td>
+<td><code>title LIKE '%제목 777'</code></td>
+<td><code>title LIKE '게시글 제목 777%'</code></td>
+</tr>
+<tr>
+<td><strong>자료형 다름</strong></td>
+<td><code>memberid = 77</code></td>
+<td><code>memberid = 'user0077'</code></td>
+</tr>
+<tr>
+<td>복합 인덱스 <strong>첫 컬럼 없음</strong></td>
+<td><code>regdate &gt;= ...</code> 만</td>
+<td><code>category = ... AND regdate &gt;= ...</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>외우기: 인덱스 컬럼은 건드리지 말고, 값 쪽을 바꿔라!</strong></p>
+</blockquote>
+<hr />
+<h2 id="7">7. 인덱스는 언제 만들까?</h2>
+<p><strong>만들면 좋은 곳</strong></p>
+<ul>
+<li><code>WHERE</code> 에 자주 쓰는 컬럼 (아이디, 이메일)</li>
+<li><code>JOIN</code> 에 쓰는 컬럼</li>
+<li><code>ORDER BY</code> 에 자주 쓰는 컬럼</li>
+</ul>
+<p><strong>주의할 점</strong></p>
+<ul>
+<li>인덱스가 많으면 <strong>INSERT / UPDATE / DELETE 가 느려진다</strong> (인덱스도 같이 고쳐야 하니까)</li>
+<li>성별처럼 값 종류가 적은 컬럼은 효과가 작다</li>
+<li>그러니 <strong>필요한 곳에만</strong> 만들고, <strong>EXPLAIN 으로 확인</strong>한다</li>
+</ul>
+<hr />
+<h2 id="8">8. 한 줄 정리</h2>
+<blockquote>
+<p><strong>인덱스는 정렬된 찾아보기다. 검색은 빨라지고 저장·수정은 조금 느려진다.<br />
+자주 검색하는 컬럼에 만들고, EXPLAIN 으로 type 과 key 를 확인하자.</strong></p>
+</blockquote></main>
+</div></body></html>
