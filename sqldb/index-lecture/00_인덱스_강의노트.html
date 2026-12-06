@@ -43,7 +43,8 @@ li{margin:.2em 0}
 <li><a href="#5">5. 복합 인덱스 — 순서가 중요하다</a></li>
 <li><a href="#6">6. 인덱스가 있어도 안 쓰이는 경우 ⚠️</a></li>
 <li><a href="#7">7. 인덱스는 언제 만들까?</a></li>
-<li><a href="#8">8. 한 줄 정리</a></li>
+<li><a href="#8-postgresql">8. PostgreSQL 에서는? 🐘</a></li>
+<li><a href="#9">9. 한 줄 정리</a></li>
 </ul>
 </li>
 </ul>
@@ -52,7 +53,7 @@ li{margin:.2em 0}
 <main><h1 id="index">검색을 빠르게 하는 인덱스(Index)</h1>
 <blockquote>
 <p>대상: SELECT / WHERE 를 배운 국비 훈련생<br />
-환경: MySQL 8.0 + Workbench<br />
+환경: MySQL 8.0 + Workbench  /  PostgreSQL 14 이상 + pgAdmin (PostgreSQL 버전은 <code>postgresql</code> 폴더, 8장 참고)<br />
 실습: <code>01 → 02 → 03 → 04 → 05(문제) → 06(정답)</code> 순서로 실행</p>
 </blockquote>
 <table>
@@ -185,10 +186,16 @@ li{margin:.2em 0}
 <td>커서를 문장에 두고 <code>Ctrl+Enter</code></td>
 </tr>
 <tr>
-<td><strong>HeidiSQL</strong></td>
-<td>파일 → SQL 파일 불러오기 (<code>Ctrl+O</code>)</td>
-<td><code>F9</code></td>
-<td>커서를 문장에 두고 <code>Ctrl+Shift+F9</code></td>
+<td><strong>PostgreSQL (pgAdmin)</strong></td>
+<td>Query Tool → 폴더 아이콘(Open File)</td>
+<td><code>F5</code></td>
+<td>문장을 블록 선택 후 <code>F5</code></td>
+</tr>
+<tr>
+<td><strong>PostgreSQL (psql)</strong></td>
+<td>—</td>
+<td><code>\i 파일경로</code></td>
+<td>문장을 직접 입력</td>
 </tr>
 </tbody>
 </table>
@@ -464,7 +471,175 @@ li{margin:.2em 0}
 <li>그러니 <strong>필요한 곳에만</strong> 만들고, <strong>EXPLAIN 으로 확인</strong>한다</li>
 </ul>
 <hr />
-<h2 id="8">8. 한 줄 정리</h2>
+<h2 id="8-postgresql">8. PostgreSQL 에서는? 🐘</h2>
+<p>실습 파일은 <code>postgresql</code> 폴더에 같은 번호(01~06)로 들어 있다. 순서와 내용은 MySQL 과 같다.</p>
+<h3 id="8-1">8-1. 문법 비교</h3>
+<table>
+<thead>
+<tr>
+<th>하는 일</th>
+<th>MySQL</th>
+<th>PostgreSQL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DB 선택</td>
+<td><code>USE indexdb;</code></td>
+<td><code>SET search_path TO indexdb;</code> (스키마 사용)</td>
+</tr>
+<tr>
+<td>자동 증가 PK</td>
+<td><code>INT AUTO_INCREMENT</code></td>
+<td><code>SERIAL</code></td>
+</tr>
+<tr>
+<td>날짜·시간</td>
+<td><code>DATETIME</code></td>
+<td><code>TIMESTAMP</code></td>
+</tr>
+<tr>
+<td>인덱스 만들기</td>
+<td><code>CREATE INDEX idx ON t_board(memberid);</code></td>
+<td><strong>같음</strong></td>
+</tr>
+<tr>
+<td>테이블 안에서 인덱스</td>
+<td><code>INDEX idx_name (name)</code> 가능</td>
+<td>❌ 불가 → 따로 <code>CREATE INDEX</code></td>
+</tr>
+<tr>
+<td>인덱스 확인</td>
+<td><code>SHOW INDEX FROM t_board;</code></td>
+<td><code>SELECT * FROM pg_indexes WHERE tablename='t_board';</code><br>(psql: <code>\d t_board</code>)</td>
+</tr>
+<tr>
+<td>인덱스 삭제</td>
+<td><code>DROP INDEX idx ON t_board;</code></td>
+<td><code>DROP INDEX idx;</code> (<strong>ON 없음</strong>)</td>
+</tr>
+<tr>
+<td>인덱스 숨기기</td>
+<td><code>ALTER ... INVISIBLE</code></td>
+<td>❌ 없음</td>
+</tr>
+<tr>
+<td>LIKE 'abc%' 용 인덱스</td>
+<td>일반 인덱스로 OK</td>
+<td><code>CREATE INDEX ... (title text_pattern_ops);</code></td>
+</tr>
+<tr>
+<td>문자 컬럼 = 숫자</td>
+<td>실행은 되지만 인덱스 ❌</td>
+<td><strong>에러</strong> 발생</td>
+</tr>
+</tbody>
+</table>
+<h3 id="8-2">8-2. 프로시저 비교 (데이터 만들기)</h3>
+<div class="codehilite" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><span style="color: #959077">-- PostgreSQL : DELIMITER 대신 본문을 $$ ... $$ 로 감싼다</span>
+<span style="color: #66D9EF">CREATE</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">OR</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">REPLACE</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">PROCEDURE</span><span style="color: #F8F8F2"> make_data()</span>
+<span style="color: #66D9EF">LANGUAGE</span><span style="color: #F8F8F2"> plpgsql</span>
+<span style="color: #66D9EF">AS</span><span style="color: #F8F8F2"> </span><span style="color: #ED007E; background-color: #1E0010">$$</span>
+<span style="color: #66D9EF">DECLARE</span>
+<span style="color: #F8F8F2">    i </span><span style="color: #A6E22E">INT</span><span style="color: #F8F8F2"> :</span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">;                          </span><span style="color: #959077">-- 대입은 :=</span>
+<span style="color: #66D9EF">BEGIN</span>
+<span style="color: #F8F8F2">    WHILE i </span><span style="color: #FF4689">&lt;=</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">100000</span><span style="color: #F8F8F2"> LOOP               </span><span style="color: #959077">-- MySQL: WHILE ... DO</span>
+<span style="color: #F8F8F2">        </span><span style="color: #66D9EF">INSERT</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">INTO</span><span style="color: #F8F8F2"> t_board (title, category, regdate, memberid) </span><span style="color: #66D9EF">VALUES</span><span style="color: #F8F8F2"> (</span>
+<span style="color: #F8F8F2">            </span><span style="color: #E6DB74">'게시글 제목 '</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">||</span><span style="color: #F8F8F2"> i,                                        </span><span style="color: #959077">-- 문자열 붙이기는 ||</span>
+<span style="color: #F8F8F2">            (</span><span style="color: #A6E22E">ARRAY</span><span style="color: #F8F8F2">[</span><span style="color: #E6DB74">'자유'</span><span style="color: #F8F8F2">, </span><span style="color: #E6DB74">'질문'</span><span style="color: #F8F8F2">, </span><span style="color: #E6DB74">'공지'</span><span style="color: #F8F8F2">])[FLOOR(RANDOM() </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">3</span><span style="color: #F8F8F2">) </span><span style="color: #FF4689">+</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">],    </span><span style="color: #959077">-- 3개 중 랜덤</span>
+<span style="color: #F8F8F2">            NOW() </span><span style="color: #FF4689">-</span><span style="color: #F8F8F2"> FLOOR(RANDOM() </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">365</span><span style="color: #F8F8F2">) </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">INTERVAL</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'1 day'</span><span style="color: #F8F8F2">,</span>
+<span style="color: #F8F8F2">            </span><span style="color: #E6DB74">'user'</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">||</span><span style="color: #F8F8F2"> LPAD((FLOOR(RANDOM() </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1000</span><span style="color: #F8F8F2">) </span><span style="color: #FF4689">+</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">)::</span><span style="color: #A6E22E">TEXT</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">4</span><span style="color: #F8F8F2">, </span><span style="color: #E6DB74">'0'</span><span style="color: #F8F8F2">)</span>
+<span style="color: #F8F8F2">        );</span>
+<span style="color: #F8F8F2">        i :</span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> i </span><span style="color: #FF4689">+</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">;</span>
+<span style="color: #F8F8F2">    </span><span style="color: #66D9EF">END</span><span style="color: #F8F8F2"> LOOP;                            </span><span style="color: #959077">-- MySQL: END WHILE</span>
+<span style="color: #66D9EF">END</span><span style="color: #F8F8F2">;</span>
+<span style="color: #ED007E; background-color: #1E0010">$$</span><span style="color: #F8F8F2">;</span>
+
+<span style="color: #66D9EF">CALL</span><span style="color: #F8F8F2"> make_data();</span>
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th>MySQL</th>
+<th>PostgreSQL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DELIMITER $$ ... $$ DELIMITER ;</code></td>
+<td><code>AS $$ ... $$;</code></td>
+</tr>
+<tr>
+<td><code>DECLARE i INT DEFAULT 1;</code></td>
+<td><code>DECLARE i INT := 1;</code></td>
+</tr>
+<tr>
+<td><code>WHILE 조건 DO ... END WHILE;</code></td>
+<td><code>WHILE 조건 LOOP ... END LOOP;</code></td>
+</tr>
+<tr>
+<td><code>SET i = i + 1;</code></td>
+<td><code>i := i + 1;</code></td>
+</tr>
+<tr>
+<td><code>CONCAT('a', i)</code></td>
+<td><code>'a' || i</code></td>
+</tr>
+<tr>
+<td><code>RAND()</code></td>
+<td><code>RANDOM()</code></td>
+</tr>
+<tr>
+<td><code>ELT(n, '자유', '질문', '공지')</code></td>
+<td><code>(ARRAY['자유','질문','공지'])[n]</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="8-3-explain">8-3. EXPLAIN 읽는 법</h3>
+<table>
+<thead>
+<tr>
+<th>PostgreSQL 결과</th>
+<th>뜻</th>
+<th>MySQL 로 치면</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Seq Scan</code></td>
+<td>전체 스캔</td>
+<td><code>type = ALL</code></td>
+</tr>
+<tr>
+<td><code>Index Scan using 인덱스명</code></td>
+<td>인덱스로 찾기</td>
+<td><code>ref</code> / <code>range</code> / <code>const</code></td>
+</tr>
+<tr>
+<td><code>Bitmap Index Scan</code> + <code>Bitmap Heap Scan</code></td>
+<td>인덱스로 위치를 모은 뒤 한꺼번에 읽기 (<strong>인덱스 사용</strong>)</td>
+<td><code>ref</code> / <code>range</code></td>
+</tr>
+<tr>
+<td><code>Index Scan Backward</code></td>
+<td>인덱스를 거꾸로 읽어 정렬</td>
+<td><code>Backward index scan</code></td>
+</tr>
+<tr>
+<td><code>Sort</code></td>
+<td>따로 정렬</td>
+<td><code>Using filesort</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>rows=</code> 는 예상 행 수, <code>cost=시작..끝</code> 은 예상 비용 (작을수록 좋음)</li>
+<li>복합 인덱스 첫 컬럼이 없을 때 PostgreSQL 은 인덱스를 <strong>처음부터 끝까지 훑어서</strong> 쓰기도 한다.<br />
+  인덱스 이름은 보이지만 cost 가 수십 배 크다 → 제대로 쓰는 것이 아니다. (실습 04 참고)</li>
+</ul>
+<hr />
+<h2 id="9">9. 한 줄 정리</h2>
 <blockquote>
 <p><strong>인덱스는 정렬된 찾아보기다. 검색은 빨라지고 저장·수정은 조금 느려진다.<br />
 자주 검색하는 컬럼에 만들고, EXPLAIN 으로 type 과 key 를 확인하자.</strong></p>
