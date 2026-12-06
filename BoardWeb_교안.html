@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BoardWeb 게시판 — Spring Boot API · React 화면</title>
+<style>
+  :root{--bg:#f4f6f9;--card:#fff;--ink:#1f2933;--muted:#52606d;--line:#e4e7eb;--accent:#6db33f;--accent2:#2c3e50;--code-bg:#282c34;--goal:#eafaf1;--goal-line:#27ae60;--ex:#eef4ff;--ex-line:#5b8def;--lab:#fff5e9;--lab-line:#e76f00;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Malgun Gothic","맑은 고딕",-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.75;}
+  header.hero{background:linear-gradient(135deg,#6db33f,#2c3e50);color:#fff;padding:52px 24px;text-align:center;}
+  header.hero .eyebrow{letter-spacing:3px;font-size:.78rem;opacity:.9;text-transform:uppercase}
+  header.hero h1{margin:12px 0 8px;font-size:1.9rem}header.hero p{margin:0;opacity:.92}
+  header.hero .tags{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  header.hero .tags span{background:rgba(255,255,255,.16);border-radius:999px;padding:5px 13px;font-size:.82rem}
+  .wrap{max-width:920px;margin:0 auto;padding:32px 20px 80px}
+  nav.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin-bottom:34px;box-shadow:0 2px 10px rgba(0,0,0,.04);}
+  nav.toc h2{margin:0 0 12px;font-size:1.05rem;color:var(--accent2)}
+  nav.toc ol{margin:0;padding-left:22px;columns:2;column-gap:34px}
+  nav.toc a{color:var(--ink);text-decoration:none}nav.toc a:hover{color:var(--accent);text-decoration:underline}
+  section.module{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 30px;margin-bottom:26px;box-shadow:0 2px 10px rgba(0,0,0,.04);}
+  section.module > h2{margin:0 0 6px;font-size:1.4rem;color:var(--accent2);display:flex;align-items:center;gap:12px;}
+  section.module > h2 .num{background:var(--accent);color:#fff;font-size:.95rem;font-weight:800;padding:4px 12px;border-radius:10px;min-width:38px;text-align:center;}
+  h3.blk{font-size:1.02rem;margin:22px 0 8px;font-weight:800}
+  h3.part{font-size:1.15rem;margin:30px 0 12px;padding:8px 12px;background:#f0f7ea;border-left:5px solid var(--accent);border-radius:4px;color:var(--accent2)}
+  .goal{background:var(--goal);border-left:5px solid var(--goal-line);border-radius:0 10px 10px 0;padding:14px 20px;margin:14px 0}
+  .goal .lbl{font-weight:800;color:#1e874b}.goal ul{margin:8px 0 0}
+  .concept{margin:16px 0}
+  .concept h3.blk{color:var(--ink);border-left:4px solid var(--accent);padding-left:10px}
+  .ex{background:var(--ex);border-left:5px solid var(--ex-line);border-radius:0 10px 10px 0;padding:14px 20px;margin:16px 0}
+  .ex .lbl{font-weight:800;color:#2f5fc7}
+  .lab{background:var(--lab);border-left:5px solid var(--lab-line);border-radius:0 10px 10px 0;padding:14px 20px;margin:16px 0}
+  .lab .lbl{font-weight:800;color:#c85f00}.lab h4{margin:6px 0 6px;font-size:.98rem}
+  .note{background:#fffbea;border-left:5px solid #f0c000;border-radius:0 10px 10px 0;padding:12px 18px;margin:14px 0}
+  .note .lbl{font-weight:800;color:#a67c00}
+  ul{margin:8px 0}li{margin:5px 0}.muted{color:var(--muted)}
+  code{background:#eceef1;padding:2px 6px;border-radius:5px;font-size:.92em;font-family:Consolas,"D2Coding",monospace}
+  pre{background:var(--code-bg);color:#abb2bf;border-radius:10px;padding:16px 18px;overflow-x:auto;font-family:Consolas,"D2Coding",monospace;font-size:.9rem;line-height:1.6;margin:10px 0;white-space:pre-wrap;word-break:break-word}
+  pre .k{color:#c678dd}pre .t{color:#e5c07b}pre .s{color:#98c379}pre .c{color:#7f848e;font-style:italic}pre .f{color:#61afef}pre .n{color:#d19a66}pre .g{color:#56b6c2}pre .a{color:#e06c75}
+  .out{background:#1b1e24;color:#9fd18a;border-radius:8px;padding:10px 14px;font-family:Consolas,"D2Coding",monospace;font-size:.86rem;margin:6px 0 0;white-space:pre-wrap}
+  table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.93rem}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:#f0f4f8;color:var(--accent2)}td.c,th.c{text-align:center}
+  .method{font-weight:800;border-radius:6px;padding:2px 8px;font-size:.82rem;color:#fff}
+  .m-get{background:#2f8f4e}.m-post{background:#d98a00}.m-put{background:#2f5fc7}.m-del{background:#c0392b}
+  figure{margin:14px 0;text-align:center}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 20px}
+  .pill{display:inline-block;background:#eceef1;border-radius:6px;padding:2px 9px;margin:2px;font-size:.85rem}
+
+  details{margin:8px 0}summary{cursor:pointer;font-weight:700;color:#c85f00}
+  .flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+  .flow span.box{background:#f0f4f8;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:.88rem}
+  .flow span.arr{color:#e76f00;font-weight:800}
+  .warn{background:#fdecea;border-left:5px solid #c0392b;border-radius:0 10px 10px 0;padding:12px 18px;margin:14px 0}
+  .warn .lbl{font-weight:800;color:#a93226}
+  @media (max-width:640px){table{display:block;overflow-x:auto}code{word-break:break-all}nav.toc ol{columns:1}section.module{padding:20px 18px}header.hero h1{font-size:1.5rem}}
+
+  .chapter{margin:46px 0 22px;padding:22px 26px;border-radius:14px;background:linear-gradient(135deg,#2c3e50,#4a6274);color:#fff}
+  .chapter .eye{font-size:.8rem;letter-spacing:2px;opacity:.85}
+  .chapter h2{margin:6px 0 4px;font-size:1.55rem}
+  .chapter p{margin:0;opacity:.9;font-size:.95rem}
+  .tab-nav{display:flex;gap:0;border-bottom:3px solid var(--accent);margin:0 0 30px;flex-wrap:wrap}
+  .tab{padding:12px 26px;font-size:.95rem;font-weight:700;color:#666;background:#eef0f3;border:1px solid #dde1e6;border-bottom:none;cursor:pointer;border-radius:8px 8px 0 0;transition:all .2s;margin-right:4px;font-family:inherit;position:relative}
+  .tab .tno{color:var(--accent);margin-right:4px}
+  .tab:hover{background:#f0f7ea;color:var(--accent2)}
+  .tab.on{background:#fff;color:var(--accent2);border-color:var(--accent);border-bottom:3px solid #fff;margin-bottom:-3px;z-index:1}
+  @media (max-width:640px){.tab{padding:10px 14px;font-size:.88rem}}
+  .panel{display:none}.panel.on{display:block}
+  .chapter{margin-top:8px}
+  .pnav{display:flex;justify-content:space-between;gap:10px;margin:30px 0 10px}
+  .pn{border:1px solid var(--accent);background:#fff;color:var(--accent2);border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;font-family:inherit}
+  .pn.next{margin-left:auto}
+  .pn:hover{background:#f0f7ea}
+  section.module,.panel{scroll-margin-top:16px}
+  @media print{.tab-nav,.pnav{display:none}.panel{display:block!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="eyebrow">Spring Boot · React · BoardWeb · 학습 교안 (1 게시글 API · 2 게시글 화면 · 3 회원 API · 4 회원 화면)</div>
+  <h1>BoardWeb 게시판 — Spring Boot API · React 화면</h1>
+  <p>서버 API를 먼저 만들고 <b>Postman</b>으로 확인한 뒤 React 화면을 붙인다 — <b>게시글</b>(목록 · 상세 · 등록) → <b>회원</b>(회원가입 · 회원 목록 · Spring Security <b>세션 로그인</b>)</p>
+  <div class="tags"><span>🍃 Spring Boot 4</span><span>☕ Java 21</span><span>🗄️ JPA · H2</span><span>🔐 Spring Security</span><span>🍪 세션 로그인</span><span>📮 Postman</span><span>⚛️ React 19</span><span>🟦 TypeScript</span><span>⚡ Vite</span><span>🧭 React Router</span><span>📡 axios</span><span>🎨 Bootstrap</span></div>
+</header>
+<div class="wrap">
+  <div class="tab-nav" role="tablist"><button class="tab" data-ch="1" role="tab"><span class="tno">1부</span> 게시글 API (Spring Boot)</button><button class="tab" data-ch="2" role="tab"><span class="tno">2부</span> 게시글 화면 (React)</button><button class="tab" data-ch="3" role="tab"><span class="tno">3부</span> 회원 API · 세션 로그인 (Spring Boot)</button><button class="tab" data-ch="4" role="tab"><span class="tno">4부</span> 회원 화면 (React)</button></div>
+  <div class="panel" id="c1" data-ch="1"><div class="chapter"><div class="eye">PART 1 · 단원 1~4</div><h2>1부. 게시글 API — Spring Boot · Postman</h2><p>프로젝트 구조 → Post 엔티티 · Repository → PostController(목록 · 상세 · 등록) → Postman으로 API 테스트 — 화면 없이 서버부터</p></div><nav class="toc"><h2>📚 1부. 게시글 API — Spring Boot · Postman 목차</h2><ol start="1"><li><a href="#c1m1">개요 · 프로젝트 구조 · 준비</a></li><li><a href="#c1m2">Post 엔티티 · Repository · 초기 데이터</a></li><li><a href="#c1m3">PostRequest · PostController — 목록 · 상세 · 등록 API</a></li><li><a href="#c1m4">Postman으로 게시글 API 테스트</a></li></ol></nav><section class="module" id="c1m1"><h2><span class="num">1</span> 개요 · 프로젝트 구조 · 준비</h2><div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>BoardWeb이 어떤 구조(React ↔ Spring Boot ↔ DB)로 동작하는지 설명할 수 있다.</li><li>이 교안의 진행 순서(서버 API → 화면, 게시글 → 회원)를 이해한다.</li><li>build.gradle · application.yaml에서 각 설정이 하는 일을 설명할 수 있다.</li></ul></div><h3 class="part">1-1. 무엇을 만드나</h3><div class="concept"><h3 class="blk">📖 BoardWeb — React + Spring Boot 게시판</h3><p>서버(Spring Boot)는 <b>JSON만 주고받는 REST API</b>를 만들고, 화면은 <b>React</b>가 따로 만든다. 서버를 먼저 만들고 <b>Postman</b>으로 API가 제대로 동작하는지 확인한 뒤, 그 API를 부르는 React 화면을 붙인다.</p><table><thead><tr><th>구분</th><th>기술</th><th>주소</th></tr></thead><tbody><tr><td>백엔드</td><td>Spring Boot 4.2 · Java 21 · Gradle · Spring Data JPA · H2 · Lombok · (3부) Spring Security</td><td><code>http://localhost:8080/api</code></td></tr><tr><td>프론트엔드</td><td>React 19 · TypeScript · Vite · React Router 7 · axios · Bootstrap 5</td><td><code>http://localhost:5173</code></td></tr><tr><td>테스트 도구</td><td><b>Postman</b> — 화면 없이 API에 직접 요청을 보내 본다</td><td>—</td></tr><tr><td>연결</td><td>axios가 <code>.env</code>의 <code>VITE_API_URL</code>(8080)로 요청 · 서버는 <b>CORS</b>로 5173을 허용</td><td>서로 다른 주소(포트)</td></tr></tbody></table></div><div class="flow"><span class="box">React (5173)<br><small>axios</small></span><span class="arr">→</span><span class="box">HTTP 요청 · JSON</span><span class="arr">→</span><span class="box">Spring Boot (8080)<br><small>Controller</small></span><span class="arr">→</span><span class="box">JPA Repository</span><span class="arr">→</span><span class="box">H2 (메모리 DB)</span></div><h3 class="part">1-2. 교안 진행 순서</h3><table><thead><tr><th>단계</th><th>내용</th><th>확인 방법</th></tr></thead><tbody><tr><td><b>1부</b> 게시글 API</td><td>Post 엔티티 · Repository · PostController (목록 · 상세 · 등록)</td><td>Postman</td></tr><tr><td><b>2부</b> 게시글 화면</td><td>React 프로젝트 · axios · 목록 · 상세 · 글쓰기 화면</td><td>브라우저</td></tr><tr><td><b>3부</b> 회원 API</td><td>Spring Security · 회원가입 · 회원 목록 · <b>세션 로그인 · 로그아웃 · 내 정보</b></td><td>Postman (쿠키)</td></tr><tr><td><b>4부</b> 회원 화면</td><td>로그인 상태(Context) · 회원가입 · 로그인 화면 · 로그인해야 글쓰기</td><td>브라우저</td></tr></tbody></table><div class="note"><span class="lbl">💡 왜 API부터?</span> 화면에서 오류가 나면 <b>서버 문제인지 화면 문제인지</b> 헷갈린다. Postman으로 API가 맞게 동작하는 것을 먼저 확인해 두면, 화면에서 생긴 문제는 화면 코드만 보면 된다.</div><h3 class="part">1-3. 기능 · 주소 한눈에 보기</h3><table><thead><tr><th>기능</th><th>API</th><th>로그인</th><th>단원</th></tr></thead><tbody><tr><td>글 목록</td><td><span class="method m-get">GET</span> <code>/api/posts</code></td><td>—</td><td>3</td></tr><tr><td>글 상세</td><td><span class="method m-get">GET</span> <code>/api/posts/{id}</code></td><td>—</td><td>3</td></tr><tr><td>글 등록</td><td><span class="method m-post">POST</span> <code>/api/posts</code></td><td>3부부터 필요</td><td>3</td></tr><tr><td>회원가입</td><td><span class="method m-post">POST</span> <code>/api/signup</code></td><td>—</td><td>14</td></tr><tr><td>회원 목록</td><td><span class="method m-get">GET</span> <code>/api/users</code></td><td>—</td><td>14</td></tr><tr><td>로그인</td><td><span class="method m-post">POST</span> <code>/api/auth/login</code></td><td>—</td><td>15</td></tr><tr><td>내 정보 (로그인 확인)</td><td><span class="method m-get">GET</span> <code>/api/auth/me</code></td><td>필요</td><td>15</td></tr><tr><td>로그아웃</td><td><span class="method m-post">POST</span> <code>/api/auth/logout</code></td><td>필요</td><td>13</td></tr></tbody></table><h3 class="part">1-4. 폴더 구조 (완성 기준)</h3><pre>blog-project/
+├─ backend/                         # Spring Boot (Gradle)
+│   ├─ build.gradle
+│   └─ src/main/
+│       ├─ java/com/example/blog/
+│       │   ├─ BlogApplication.java
+│       │   ├─ post/     Post · PostRepository · PostRequest · PostController       ← 1부
+│       │   ├─ user/     User · UserRepository · AddUserRequest · UserResponse
+│       │   │            UserService · UserController                              ← 3부
+│       │   ├─ auth/     CustomUserDetailsService · LoginRequest · AuthController   ← 3부
+│       │   └─ config/   SecurityConfig                                             ← 3부
+│       └─ resources/  application.yaml · data.sql
+├─ frontend/                        # React + Vite + TypeScript
+│   ├─ .env                         # VITE_API_URL=http://localhost:8080
+│   └─ src/
+│       ├─ api/       api.ts                                    ← 2부 · 4부
+│       ├─ layouts/   Header.tsx · Main.tsx                     ← 2부
+│       ├─ post/      PostList · PostDetail · PostWrite         ← 2부
+│       └─ auth/      authApi · AuthContext · AuthProvider
+│                     Login · Signup · RequireAuth              ← 4부
+└─ docs/api.md                      # API 명세</pre><div class="note"><span class="lbl">📌 기능별 패키지</span> 이 프로젝트는 <code>controller</code> · <code>service</code> 처럼 <b>역할별</b>로 나누지 않고 <code>post</code> · <code>user</code> · <code>auth</code> 처럼 <b>기능별</b>로 나눈다. 한 기능을 고칠 때 한 폴더만 보면 된다.</div><h3 class="part">1-5. build.gradle — 1부에서 쓰는 의존성</h3><div class="ex"><div class="lbl">💡 backend/build.gradle (1부 시점 — Security 없음)</div><pre><span class="k">plugins</span> {
+	<span class="k">id</span> <span class="s">&#x27;java&#x27;</span>
+	<span class="k">id</span> <span class="s">&#x27;org.springframework.boot&#x27;</span> <span class="k">version</span> <span class="s">&#x27;4.2.0&#x27;</span>
+	<span class="k">id</span> <span class="s">&#x27;io.spring.dependency-management&#x27;</span> <span class="k">version</span> <span class="s">&#x27;1.1.7&#x27;</span>
+}
+
+<span class="k">group</span> = <span class="s">&#x27;com.example&#x27;</span>
+<span class="k">version</span> = <span class="s">&#x27;0.0.1-SNAPSHOT&#x27;</span>
+
+<span class="k">java</span> {
+	toolchain {
+		languageVersion = JavaLanguageVersion.<span class="f">of</span>(<span class="n">21</span>)
+	}
+}
+
+<span class="k">repositories</span> {
+	<span class="f">mavenCentral</span>()
+}
+
+<span class="k">dependencies</span> {
+	<span class="k">implementation</span> <span class="s">&#x27;org.springframework.boot:spring-boot-starter-data-jpa&#x27;</span>
+	<span class="k">implementation</span> <span class="s">&#x27;org.springframework.boot:spring-boot-starter-webmvc&#x27;</span>
+	<span class="k">implementation</span> <span class="s">&#x27;org.springframework.boot:spring-boot-h2console&#x27;</span> <span class="c">// H2 콘솔 (/h2-console)</span>
+	<span class="k">compileOnly</span> <span class="s">&#x27;org.projectlombok:lombok&#x27;</span>
+	<span class="k">developmentOnly</span> <span class="s">&#x27;org.springframework.boot:spring-boot-devtools&#x27;</span>
+	<span class="k">runtimeOnly</span> <span class="s">&#x27;com.mysql:mysql-connector-j&#x27;</span>
+	<span class="k">runtimeOnly</span> <span class="s">&#x27;com.h2database:h2&#x27;</span>
+	<span class="k">annotationProcessor</span> <span class="s">&#x27;org.projectlombok:lombok&#x27;</span>
+	<span class="k">testImplementation</span> <span class="s">&#x27;org.springframework.boot:spring-boot-starter-data-jpa-test&#x27;</span>
+	<span class="k">testImplementation</span> <span class="s">&#x27;org.springframework.boot:spring-boot-starter-webmvc-test&#x27;</span>
+	<span class="k">testCompileOnly</span> <span class="s">&#x27;org.projectlombok:lombok&#x27;</span>
+	<span class="k">testRuntimeOnly</span> <span class="s">&#x27;org.junit.platform:junit-platform-launcher&#x27;</span>
+	<span class="k">testAnnotationProcessor</span> <span class="s">&#x27;org.projectlombok:lombok&#x27;</span>
+}
+
+tasks.<span class="f">named</span>(<span class="s">&#x27;test&#x27;</span>) {
+	<span class="f">useJUnitPlatform</span>()
+}</pre></div><table><thead><tr><th>의존성</th><th>역할</th></tr></thead><tbody><tr><td><code>spring-boot-starter-webmvc</code></td><td>REST API (@RestController) · 내장 톰캣. Spring Boot 4부터 이름이 <code>starter-web</code> → <code>starter-webmvc</code></td></tr><tr><td><code>spring-boot-starter-data-jpa</code></td><td>JPA · Hibernate — 엔티티로 테이블을 다룬다</td></tr><tr><td><code>h2</code> · <code>spring-boot-h2console</code></td><td>메모리 DB와 웹 콘솔(<code>/h2-console</code>). 설치 없이 바로 쓴다</td></tr><tr><td><code>mysql-connector-j</code></td><td>MySQL 드라이버 — 나중에 운영 DB로 바꿀 때 사용 (지금은 H2)</td></tr><tr><td><code>lombok</code></td><td>@Getter · @NoArgsConstructor 등으로 반복 코드를 줄인다</td></tr><tr><td><code>spring-boot-devtools</code></td><td>코드 수정 시 서버 자동 재시작</td></tr></tbody></table><div class="warn"><span class="lbl">⚠️ Security는 3부에서</span> <code>spring-boot-starter-security</code>를 지금 넣으면 <b>모든 API가 401</b>로 막힌다. 1 · 2부는 Security 없이 진행하고 3부(11단원)에서 추가한다.</div><h3 class="part">1-6. application.yaml</h3><div class="ex"><div class="lbl">💡 backend/src/main/resources/application.yaml</div><pre><span class="a">spring</span>:
+<span class="a">  application</span>:
+<span class="a">    name</span>: blog
+<span class="a">  jpa</span>:
+<span class="a">    defer-datasource-initialization</span>: true
+<span class="a">  h2</span>:
+<span class="a">    console</span>:
+<span class="a">      enabled</span>: true</pre></div><table><thead><tr><th>설정</th><th>의미</th></tr></thead><tbody><tr><td><code>jpa.defer-datasource-initialization: true</code></td><td>JPA가 <b>테이블을 먼저 만든 뒤</b> <code>data.sql</code>을 실행한다. 없으면 테이블이 없어서 INSERT가 실패한다</td></tr><tr><td><code>h2.console.enabled: true</code></td><td><code>http://localhost:8080/h2-console</code>에서 DB를 눈으로 볼 수 있다</td></tr><tr><td>(DB 주소 설정 없음)</td><td>datasource를 적지 않으면 Spring Boot가 <b>H2 메모리 DB</b>를 자동으로 만든다. 서버를 끄면 데이터가 사라진다</td></tr></tbody></table></section><section class="module" id="c1m2"><h2><span class="num">2</span> Post 엔티티 · Repository · 초기 데이터</h2><div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>엔티티 클래스로 post 테이블을 만들 수 있다.</li><li>JpaRepository를 상속해 SQL 없이 조회 · 저장할 수 있다.</li><li>data.sql로 시작 데이터를 넣고 H2 콘솔에서 확인할 수 있다.</li></ul></div><h3 class="part">2-1. Post 엔티티</h3><div class="ex"><div class="lbl">💡 post/Post.java</div><pre><span class="k">package</span> com.example.blog.post;
+
+<span class="k">import</span> jakarta.persistence.*;
+<span class="k">import</span> lombok.<span class="t">AccessLevel</span>;
+<span class="k">import</span> lombok.<span class="t">Getter</span>;
+<span class="k">import</span> lombok.<span class="t">NoArgsConstructor</span>;
+
+<span class="a">@NoArgsConstructor</span>(access = <span class="t">AccessLevel</span>.<span class="t">PROTECTED</span>)  <span class="c">// JPA용 기본 생성자 (외부에서 new Post() 금지)</span>
+<span class="a">@Getter</span>                                              <span class="c">// getId() · getTitle() · getContent()</span>
+<span class="a">@Entity</span>                                              <span class="c">// 이 클래스 = post 테이블</span>
+<span class="k">public</span> <span class="k">class</span> <span class="t">Post</span> {
+    <span class="a">@Id</span>
+    <span class="a">@GeneratedValue</span>(strategy = <span class="t">GenerationType</span>.<span class="t">IDENTITY</span>)  <span class="c">// id는 DB가 1, 2, 3… 자동 증가</span>
+    <span class="k">private</span> <span class="t">Long</span> id;
+
+    <span class="a">@Column</span>(nullable = <span class="k">false</span>)       <span class="c">// 제목은 필수 (NOT NULL)</span>
+    <span class="k">private</span> <span class="t">String</span> title;
+
+    <span class="a">@Column</span>(length = <span class="n">2000</span>)          <span class="c">// 내용은 최대 2000자</span>
+    <span class="k">private</span> <span class="t">String</span> content;
+
+    <span class="k">public</span> <span class="f">Post</span>(<span class="t">String</span> title, <span class="t">String</span> content){
+        <span class="k">this</span>.title = title;
+        <span class="k">this</span>.content = content;
+    }
+}</pre></div><table><thead><tr><th>애너테이션</th><th>의미</th></tr></thead><tbody><tr><td><code>@Entity</code></td><td>클래스 이름 <code>Post</code> → 테이블 <code>post</code>. 필드 → 컬럼</td></tr><tr><td><code>@Id</code> · <code>@GeneratedValue(IDENTITY)</code></td><td>기본키. 값을 넣지 않아도 DB가 자동 증가로 채운다</td></tr><tr><td><code>@Column(nullable = false)</code></td><td><code>title VARCHAR(255) NOT NULL</code></td></tr><tr><td><code>@NoArgsConstructor(access = PROTECTED)</code></td><td>JPA는 객체를 만들 때 기본 생성자가 필요하다. <code>protected</code>로 두면 우리는 반드시 <code>new Post(title, content)</code>로 만든다</td></tr><tr><td><code>@Getter</code></td><td>Getter가 있어야 JSON으로 바꿀 때(Jackson) 필드가 보인다</td></tr></tbody></table><div class="note"><span class="lbl">💡 Setter가 없다</span> 아무 곳에서나 값을 바꾸지 못하게 Setter를 만들지 않았다. 나중에 수정 기능을 만들 때는 <code>update(title, content)</code> 같은 메서드를 따로 둔다 (4단원 실습).</div><h3 class="part">2-2. PostRepository</h3><div class="ex"><div class="lbl">💡 post/PostRepository.java</div><pre><span class="k">package</span> com.example.blog.post;
+
+<span class="k">import</span> org.springframework.data.jpa.repository.<span class="t">JpaRepository</span>;
+
+<span class="k">public</span> <span class="k">interface</span> <span class="t">PostRepository</span> <span class="k">extends</span> <span class="t">JpaRepository</span>&lt;<span class="t">Post</span>, <span class="t">Long</span>&gt; {   <span class="c">// &lt;엔티티, id 타입&gt;</span>
+}</pre></div><table><thead><tr><th>상속받은 메서드</th><th>SQL</th><th>쓰는 곳</th></tr></thead><tbody><tr><td><code>findAll()</code></td><td>SELECT * FROM post</td><td>목록</td></tr><tr><td><code>findById(id)</code></td><td>SELECT … WHERE id = ? → <code>Optional&lt;Post&gt;</code></td><td>상세</td></tr><tr><td><code>save(post)</code></td><td>INSERT (id 없을 때) · UPDATE (id 있을 때)</td><td>등록</td></tr><tr><td><code>deleteById(id)</code></td><td>DELETE … WHERE id = ?</td><td>(실습) 삭제</td></tr></tbody></table><h3 class="part">2-3. data.sql — 시작 데이터</h3><div class="ex"><div class="lbl">💡 backend/src/main/resources/data.sql</div><pre><span class="k">INSERT</span> <span class="k">INTO</span> post (title, content) <span class="k">VALUES</span> (<span class="s">&#x27;첫 글&#x27;</span>, <span class="s">&#x27;안녕하세요. 팀 블로그입니다.&#x27;</span>);
+<span class="k">INSERT</span> <span class="k">INTO</span> post (title, content) <span class="k">VALUES</span> (<span class="s">&#x27;두 번째 글&#x27;</span>, <span class="s">&#x27;React와 Spring Boot로 만들었습니다.&#x27;</span>);</pre></div><div class="note"><span class="lbl">📌 서버를 켤 때마다</span> 메모리 DB라 서버가 재시작할 때마다 테이블이 새로 만들어지고 이 두 줄이 다시 들어간다. 그래서 항상 1번 · 2번 글이 있는 상태로 시작한다.</div><h3 class="part">2-4. 서버 실행 · H2 콘솔 확인</h3><div class="ex"><div class="lbl">💡 터미널 (backend 폴더)</div><pre>cd backend
+.\gradlew bootRun        <span class="c"># Windows</span>
+./gradlew bootRun        <span class="c"># Mac · Linux</span>
+<span class="c"># 멈추기 : Ctrl + C</span></pre></div><p>IntelliJ에서는 <code>BlogApplication</code>의 ▶ 버튼으로 실행해도 된다. 로그에서 아래 줄을 찾는다.</p><div class="out">Tomcat started on port 8080 (http) with context path &#x27;/&#x27;
+H2 console available at &#x27;/h2-console&#x27;. Database available at &#x27;jdbc:h2:mem:4f1c…&#x27;
+Started BlogApplication in 2.8 seconds</div><table><thead><tr><th>순서</th><th>할 일</th></tr></thead><tbody><tr><td>1</td><td>브라우저에서 <code>http://localhost:8080/h2-console</code> 접속</td></tr><tr><td>2</td><td><b>JDBC URL</b>에 로그에 찍힌 <code>jdbc:h2:mem:…</code> 주소를 그대로 붙여 넣기 · User Name <code>sa</code> · Password 비움</td></tr><tr><td>3</td><td><b>Connect</b> → <code>SELECT * FROM POST;</code> 실행 → 글 2개 확인</td></tr></tbody></table><div class="note"><span class="lbl">💡 DB 주소 고정하기 (선택)</span> 메모리 DB 이름이 실행할 때마다 바뀌어 불편하면 <code>application.yaml</code>에 아래를 추가한다. 그러면 JDBC URL이 항상 <code>jdbc:h2:mem:testdb</code>이다.<pre><span class="a">spring</span>:
+<span class="a">  datasource</span>:
+<span class="a">    url</span>: jdbc:h2:mem:testdb</pre></div></section><section class="module" id="c1m3"><h2><span class="num">3</span> PostRequest · PostController — 목록 · 상세 · 등록 API</h2><div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>요청 본문(JSON)을 record로 받을 수 있다.</li><li>@RestController로 GET · POST API를 만들고, 상태 코드(200 · 201 · 404)를 정할 수 있다.</li><li>@CrossOrigin이 왜 필요한지 설명할 수 있다.</li></ul></div><h3 class="part">3-1. PostRequest — 요청 본문</h3><div class="ex"><div class="lbl">💡 post/PostRequest.java</div><pre><span class="k">package</span> com.example.blog.post;
+
+<span class="c">// 글 등록 요청 {&quot;title&quot;: &quot;...&quot;, &quot;content&quot;: &quot;...&quot;} 을 받는 그릇</span>
+<span class="k">public</span> <span class="k">record</span> <span class="f">PostRequest</span>(<span class="t">String</span> title, <span class="t">String</span> content) {
+}</pre></div><div class="concept"><h3 class="blk">📖 record란</h3><p>Java 16부터 쓰는 <b>값만 담는 클래스</b>다. 필드 · 생성자 · 읽기 메서드(<code>title()</code>, <code>content()</code>) · equals · toString을 자동으로 만든다. 요청 · 응답처럼 <b>데이터를 옮기기만 하는 객체(DTO)</b>에 잘 맞는다. getter 이름이 <code>getTitle()</code>이 아니라 <code>title()</code>이라는 점에 주의한다.</p></div><h3 class="part">3-2. PostController</h3><div class="ex"><div class="lbl">💡 post/PostController.java (1 · 2부 시점)</div><pre><span class="k">package</span> com.example.blog.post;
+
+<span class="k">import</span> org.springframework.http.<span class="t">HttpStatus</span>;
+<span class="k">import</span> org.springframework.web.bind.annotation.*;
+<span class="k">import</span> org.springframework.web.server.<span class="t">ResponseStatusException</span>;
+
+<span class="k">import</span> java.util.<span class="t">List</span>;
+
+<span class="a">@CrossOrigin</span>(origins = <span class="s">&quot;http://localhost:5173&quot;</span>)   <span class="c">// React 개발 서버의 요청 허용 (2부에서 필요)</span>
+<span class="a">@RequestMapping</span>(<span class="s">&quot;/api/posts&quot;</span>)                     <span class="c">// 이 컨트롤러의 공통 주소</span>
+<span class="a">@RestController</span>                                   <span class="c">// 반환값을 JSON으로 응답</span>
+<span class="k">public</span> <span class="k">class</span> <span class="t">PostController</span> {
+
+    <span class="k">private</span> <span class="k">final</span> <span class="t">PostRepository</span> postRepository;
+
+    <span class="c">// 생성자가 하나면 @Autowired 없이 자동 주입된다</span>
+    <span class="k">public</span> <span class="f">PostController</span>(<span class="t">PostRepository</span> postRepository){
+        <span class="k">this</span>.postRepository = postRepository;
+    }
+
+    <span class="c">// 목록 → GET /api/posts</span>
+    <span class="a">@GetMapping</span>
+    <span class="k">public</span> <span class="t">List</span>&lt;<span class="t">Post</span>&gt; <span class="f">list</span>(){
+        <span class="k">return</span> postRepository.<span class="f">findAll</span>();
+    }
+
+    <span class="c">// 상세 → GET /api/posts/1</span>
+    <span class="a">@GetMapping</span>(<span class="s">&quot;/{id}&quot;</span>)
+    <span class="k">public</span> <span class="t">Post</span> <span class="f">get</span>(<span class="a">@PathVariable</span> <span class="t">Long</span> id){
+        <span class="k">return</span> postRepository.<span class="f">findById</span>(id)
+                .<span class="f">orElseThrow</span>(() -&gt; <span class="k">new</span> <span class="f">ResponseStatusException</span>(<span class="t">HttpStatus</span>.<span class="t">NOT_FOUND</span>));   <span class="c">// 없으면 404</span>
+    }
+
+    <span class="c">// 등록 → POST /api/posts</span>
+    <span class="a">@PostMapping</span>
+    <span class="a">@ResponseStatus</span>(<span class="t">HttpStatus</span>.<span class="t">CREATED</span>)                    <span class="c">// 성공하면 200 대신 201</span>
+    <span class="k">public</span> <span class="t">Post</span> <span class="f">create</span>(<span class="a">@RequestBody</span> <span class="t">PostRequest</span> request){  <span class="c">// 본문 JSON → PostRequest</span>
+        <span class="k">return</span> postRepository.<span class="f">save</span>(<span class="k">new</span> <span class="f">Post</span>(request.<span class="f">title</span>(), request.<span class="f">content</span>()));
+    }
+}</pre></div><table><thead><tr><th>코드</th><th>의미</th></tr></thead><tbody><tr><td><code>@RestController</code></td><td><code>@Controller</code> + <code>@ResponseBody</code>. 화면(HTML)이 아니라 <b>데이터(JSON)</b>를 돌려준다</td></tr><tr><td><code>@RequestMapping(&quot;/api/posts&quot;)</code></td><td>아래 메서드 주소 앞에 공통으로 붙는다</td></tr><tr><td><code>@PathVariable Long id</code></td><td>주소 <code>/api/posts/<b>1</b></code>의 1을 꺼낸다</td></tr><tr><td><code>@RequestBody</code></td><td>요청 본문 JSON을 객체로 바꾼다. 요청 헤더에 <code>Content-Type: application/json</code>이 있어야 한다</td></tr><tr><td><code>ResponseStatusException(NOT_FOUND)</code></td><td>예외를 던지면 Spring이 <b>404</b> 응답으로 바꿔 준다</td></tr><tr><td><code>@ResponseStatus(CREATED)</code></td><td>새로 만들었다는 뜻의 <b>201 Created</b>로 응답</td></tr></tbody></table><div class="concept"><h3 class="blk">📖 HTTP 메서드 · 상태 코드</h3><table><thead><tr><th>메서드</th><th>뜻</th><th>이 프로젝트</th></tr></thead><tbody><tr><td><span class="method m-get">GET</span></td><td>조회</td><td>목록 · 상세 · 회원 목록 · 내 정보</td></tr><tr><td><span class="method m-post">POST</span></td><td>생성 · 동작</td><td>글 등록 · 회원가입 · 로그인 · 로그아웃</td></tr><tr><td><span class="method m-put">PUT</span></td><td>수정</td><td>(실습) 글 수정</td></tr><tr><td><span class="method m-del">DELETE</span></td><td>삭제</td><td>(실습) 글 삭제</td></tr></tbody></table><table><thead><tr><th>코드</th><th>뜻</th><th>언제</th></tr></thead><tbody><tr><td><code>200 OK</code></td><td>성공</td><td>조회 · 로그인</td></tr><tr><td><code>201 Created</code></td><td>만들기 성공</td><td>글 등록 · 회원가입</td></tr><tr><td><code>400 Bad Request</code></td><td>요청이 잘못됨</td><td>아이디 중복 · 빈 값 · 깨진 JSON</td></tr><tr><td><code>401 Unauthorized</code></td><td>로그인 필요 · 로그인 실패</td><td>3부</td></tr><tr><td><code>404 Not Found</code></td><td>없음</td><td>없는 글 번호</td></tr><tr><td><code>415 Unsupported Media Type</code></td><td>본문 형식이 JSON이 아님</td><td>Postman에서 Text로 보냈을 때</td></tr></tbody></table></div><div class="concept"><h3 class="blk">📖 CORS와 @CrossOrigin</h3><p>브라우저는 <b>출처(프로토콜 + 주소 + 포트)</b>가 다른 서버로 보낸 요청의 응답을 기본적으로 막는다. React는 <code>localhost:<b>5173</b></code>, 서버는 <code>localhost:<b>8080</b></code>이라 출처가 다르다. <code>@CrossOrigin(origins = "http://localhost:5173")</code>을 붙이면 서버가 “5173은 허용”이라는 응답 헤더(<code>Access-Control-Allow-Origin</code>)를 보내 준다.</p><div class="note"><span class="lbl">📌 Postman은 상관없다</span> CORS는 <b>브라우저만</b> 검사한다. Postman은 브라우저가 아니라서 @CrossOrigin이 없어도 응답을 받는다. 그래서 “Postman은 되는데 화면에서 안 된다”면 CORS를 먼저 의심한다.</div></div><div class="note"><span class="lbl">💡 엔티티를 그대로 응답해도 될까?</span> 지금은 간단하게 <code>Post</code> 엔티티를 그대로 JSON으로 돌려준다. 엔티티에 비밀번호처럼 숨길 필드가 생기면 응답 전용 DTO를 만든다. 3부의 <code>UserResponse</code>가 그 예다.</div></section><section class="module" id="c1m4"><h2><span class="num">4</span> Postman으로 게시글 API 테스트</h2><div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>Postman에 컬렉션 · 환경 변수를 만들어 요청을 저장할 수 있다.</li><li>GET · POST 요청을 보내고 상태 코드와 응답 JSON을 확인할 수 있다.</li><li>Post-response 스크립트로 응답을 자동 검사할 수 있다.</li></ul></div><h3 class="part">4-1. Postman 준비</h3><table><thead><tr><th>순서</th><th>할 일</th></tr></thead><tbody><tr><td>1</td><td><code>https://www.postman.com/downloads/</code>에서 데스크톱 앱 설치 · 로그인 (또는 Lightweight API Client로 사용)</td></tr><tr><td>2</td><td>왼쪽 <b>Collections</b> → <b>+</b> → 이름 <code>BoardWeb</code></td></tr><tr><td>3</td><td>왼쪽 <b>Environments</b> → <b>+</b> → 이름 <code>local</code> → 변수 <code>baseUrl</code> = <code>http://localhost:8080</code> → Save</td></tr><tr><td>4</td><td>오른쪽 위 환경 선택 상자에서 <b>local</b> 선택</td></tr><tr><td>5</td><td>컬렉션에서 <b>Add request</b> → 주소 칸에 <code>{{baseUrl}}/api/posts</code>처럼 변수로 입력</td></tr></tbody></table><div class="note"><span class="lbl">💡 왜 환경 변수?</span> 서버 주소가 바뀌어도(예: 배포 서버) 환경만 바꾸면 모든 요청이 새 주소로 간다. 요청마다 주소를 고칠 필요가 없다.</div><h3 class="part">4-2. 요청 보내 보기</h3><table><thead><tr><th>#</th><th>요청</th><th>본문 · 설정</th><th>기대 결과</th></tr></thead><tbody><tr><td>1</td><td><span class="method m-get">GET</span> <code>{{baseUrl}}/api/posts</code></td><td>—</td><td><code>200</code> · 글 2개 배열</td></tr><tr><td>2</td><td><span class="method m-get">GET</span> <code>{{baseUrl}}/api/posts/1</code></td><td>—</td><td><code>200</code> · 1번 글</td></tr><tr><td>3</td><td><span class="method m-get">GET</span> <code>{{baseUrl}}/api/posts/999</code></td><td>—</td><td><code>404 Not Found</code></td></tr><tr><td>4</td><td><span class="method m-post">POST</span> <code>{{baseUrl}}/api/posts</code></td><td><b>Body</b> → <b>raw</b> → <b>JSON</b><br><code>{"title":"Postman 글","content":"Postman에서 등록"}</code></td><td><code>201 Created</code> · id 3인 글</td></tr><tr><td>5</td><td><span class="method m-get">GET</span> <code>{{baseUrl}}/api/posts</code></td><td>—</td><td><code>200</code> · 글 3개</td></tr><tr><td>6</td><td><span class="method m-post">POST</span> <code>{{baseUrl}}/api/posts</code></td><td>Body → raw → <b>Text</b>로 같은 내용</td><td><code>415</code> — JSON이 아니라서</td></tr></tbody></table><div class="ex"><div class="lbl">💡 1. GET /api/posts — 응답</div><pre>[
+  { <span class="s">&quot;id&quot;</span>: <span class="n">1</span>, <span class="s">&quot;title&quot;</span>: <span class="s">&quot;첫 글&quot;</span>, <span class="s">&quot;content&quot;</span>: <span class="s">&quot;안녕하세요. 팀 블로그입니다.&quot;</span> },
+  { <span class="s">&quot;id&quot;</span>: <span class="n">2</span>, <span class="s">&quot;title&quot;</span>: <span class="s">&quot;두 번째 글&quot;</span>, <span class="s">&quot;content&quot;</span>: <span class="s">&quot;React와 Spring Boot로 만들었습니다.&quot;</span> }
+]</pre></div><div class="ex"><div class="lbl">💡 4. POST /api/posts — 요청과 응답</div><pre><span class="k">POST</span> <span class="s">{{baseUrl}}/api/posts</span>
+<span class="t">Content-Type</span>: application/json
+
+{ <span class="s">&quot;title&quot;</span>: <span class="s">&quot;Postman 글&quot;</span>, <span class="s">&quot;content&quot;</span>: <span class="s">&quot;Postman에서 등록&quot;</span> }
+
+→ <span class="n">201</span> Created
+{ <span class="s">&quot;id&quot;</span>: <span class="n">3</span>, <span class="s">&quot;title&quot;</span>: <span class="s">&quot;Postman 글&quot;</span>, <span class="s">&quot;content&quot;</span>: <span class="s">&quot;Postman에서 등록&quot;</span> }</pre></div><div class="note"><span class="lbl">📌 Content-Type은 자동</span> Body에서 <b>raw + JSON</b>을 고르면 Postman이 <code>Content-Type: application/json</code> 헤더를 자동으로 붙인다. Headers 탭(hidden 헤더 보기)에서 확인할 수 있다.</div><div class="note"><span class="lbl">📌 요청 저장</span> 각 요청은 <b>Ctrl + S</b>로 <code>BoardWeb</code> 컬렉션에 이름(예: <code>글 목록</code>, <code>글 등록</code>)을 붙여 저장해 둔다. 3부에서 회원 요청을 같은 컬렉션에 추가한다.</div><h3 class="part">4-3. 응답 자동 검사 — Post-response 스크립트</h3><p>요청의 <b>Scripts</b> 탭 → <b>Post-response</b>에 아래처럼 적으면, Send할 때마다 결과가 <b>Test Results</b> 탭에 PASS · FAIL로 나온다.</p><div class="ex"><div class="lbl">💡 글 등록 요청 — Scripts › Post-response</div><pre>pm.<span class="f">test</span>(<span class="s">&quot;201 Created&quot;</span>, () =&gt; {
+  pm.response.to.have.<span class="f">status</span>(<span class="n">201</span>);
+});
+
+pm.<span class="f">test</span>(<span class="s">&quot;보낸 제목이 그대로 저장됨&quot;</span>, () =&gt; {
+  <span class="k">const</span> body = pm.response.<span class="f">json</span>();
+  pm.<span class="f">expect</span>(body.title).to.<span class="f">eql</span>(<span class="s">&quot;Postman 글&quot;</span>);
+  pm.<span class="f">expect</span>(body.id).to.be.<span class="f">a</span>(<span class="s">&quot;number&quot;</span>);
+});</pre></div><div class="note"><span class="lbl">💡 컬렉션 한 번에 실행</span> 컬렉션 이름 옆 <b>⋯</b> → <b>Run collection</b>을 누르면 저장한 요청을 순서대로 모두 보내고 테스트 결과를 모아 보여 준다.</div><h3 class="part">4-4. 자주 나는 오류</h3><table><thead><tr><th>증상</th><th>원인</th><th>해결</th></tr></thead><tbody><tr><td><code>Could not send request</code> · ECONNREFUSED</td><td>서버가 꺼져 있음</td><td><code>.\gradlew bootRun</code> 실행 후 로그에 <code>Started BlogApplication</code> 확인</td></tr><tr><td><code>404</code> (모든 요청)</td><td>주소 오타 (<code>/api/post</code> 등) · 환경 선택 안 함 (<code>{{baseUrl}}</code>이 빨간색)</td><td>주소 확인 · 오른쪽 위 환경 <b>local</b> 선택</td></tr><tr><td><code>415</code></td><td>Body 형식이 Text</td><td>raw → <b>JSON</b> 선택</td></tr><tr><td><code>400</code></td><td>JSON 문법 오류 (쉼표 · 따옴표)</td><td>키와 문자열은 반드시 큰따옴표 <code>"</code></td></tr><tr><td><code>500</code> · title NULL</td><td><code>title</code> 없이 등록 → NOT NULL 위반</td><td>본문에 title 넣기</td></tr></tbody></table><div class="lab"><div class="lbl">✍️ 실습</div><h4>글 수정(PUT) · 삭제(DELETE) API 추가하기</h4><p>프로젝트에는 아직 수정 · 삭제가 없다. 아래 두 API를 직접 만들고 Postman으로 확인해 보자.</p><table><thead><tr><th>API</th><th>결과</th></tr></thead><tbody><tr><td><span class="method m-put">PUT</span> <code>/api/posts/{id}</code> 본문 <code>{"title","content"}</code></td><td><code>200</code> · 수정된 글</td></tr><tr><td><span class="method m-del">DELETE</span> <code>/api/posts/{id}</code></td><td><code>204 No Content</code></td></tr></tbody></table><details><summary>힌트 보기</summary><div class="ex"><div class="lbl">💡 Post.java — 메서드 추가</div><pre>    <span class="k">public</span> <span class="k">void</span> <span class="f">update</span>(<span class="t">String</span> title, <span class="t">String</span> content){
+        <span class="k">this</span>.title = title;
+        <span class="k">this</span>.content = content;
+    }</pre></div><div class="ex"><div class="lbl">💡 PostController.java — 메서드 추가</div><pre>    <span class="a">@PutMapping</span>(<span class="s">&quot;/{id}&quot;</span>)
+    <span class="a">@Transactional</span>   <span class="c">// org.springframework.transaction.annotation.Transactional</span>
+    <span class="k">public</span> <span class="t">Post</span> <span class="f">update</span>(<span class="a">@PathVariable</span> <span class="t">Long</span> id, <span class="a">@RequestBody</span> <span class="t">PostRequest</span> request){
+        <span class="t">Post</span> post = postRepository.<span class="f">findById</span>(id)
+                .<span class="f">orElseThrow</span>(() -&gt; <span class="k">new</span> <span class="f">ResponseStatusException</span>(<span class="t">HttpStatus</span>.<span class="t">NOT_FOUND</span>));
+        post.<span class="f">update</span>(request.<span class="f">title</span>(), request.<span class="f">content</span>());   <span class="c">// 변경 감지 → 트랜잭션이 끝날 때 UPDATE</span>
+        <span class="k">return</span> post;
+    }
+
+    <span class="a">@DeleteMapping</span>(<span class="s">&quot;/{id}&quot;</span>)
+    <span class="a">@ResponseStatus</span>(<span class="t">HttpStatus</span>.<span class="t">NO_CONTENT</span>)
+    <span class="k">public</span> <span class="k">void</span> <span class="f">delete</span>(<span class="a">@PathVariable</span> <span class="t">Long</span> id){
+        postRepository.<span class="f">deleteById</span>(id);
+    }</pre></div></details></div></section><div class="pnav"><button class="pn next" data-go="2">2부 게시글 화면 (React) →</button></div></div>
+<div class="panel" id="c2" data-ch="2"><div class="chapter"><div class="eye">PART 2 · 단원 5~10</div><h2>2부. 게시글 화면 — React · TypeScript</h2><p>Vite 프로젝트 · .env → axios 인스턴스 → 레이아웃 · 라우팅 → 목록 · 상세 · 글쓰기 화면 — 1부 API를 화면에 붙인다</p></div><nav class="toc"><h2>📚 2부. 게시글 화면 — React · TypeScript 목차</h2><ol start="5"><li><a href="#c2m5">React 프로젝트 만들기 · .env</a></li><li><a href="#c2m6">axios 인스턴스 — api/api.ts</a></li><li><a href="#c2m7">레이아웃 · 라우팅 — Header · Main · App</a></li><li><a href="#c2m8">PostList.tsx — 글 목록</a></li><li><a href="#c2m9">PostDetail.tsx — 글 상세</a></li><li><a href="#c2m10">PostWrite.tsx — 글쓰기 · 실행 확인</a></li></ol></nav><section class="module" id="c2m5"><h2><span class="num">5</span> React 프로젝트 만들기 · .env</h2><div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>Vite로 React + TypeScript 프로젝트를 만들고 필요한 라이브러리를 설치할 수 있다.</li><li>.env의 VITE_ 변수로 서버 주소를 한곳에서 관리할 수 있다.</li></ul></div><h3 class="part">5-1. 프로젝트 만들기</h3><div class="ex"><div class="lbl">💡 터미널 (blog-project 폴더)</div><pre><span class="c"># ① Vite 템플릿으로 React + TypeScript 프로젝트 생성</span>
+npm create vite<span class="a">@latest</span> frontend -- --template react-ts
+
+<span class="c"># ② 폴더로 이동 후 기본 패키지 설치</span>
+cd frontend
+npm install
+
+<span class="c"># ③ 게시판에 필요한 라이브러리 추가</span>
+npm install axios react-router-dom bootstrap</pre></div><table><thead><tr><th>라이브러리</th><th>역할</th></tr></thead><tbody><tr><td><code>axios</code></td><td>서버에 HTTP 요청 · JSON 자동 변환 · 공통 설정(인스턴스)</td></tr><tr><td><code>react-router-dom</code></td><td>주소(<code>/posts</code>, <code>/posts/1</code>)에 따라 다른 화면을 보여 준다</td></tr><tr><td><code>bootstrap</code></td><td>클래스 이름만으로 버튼 · 폼 · 정렬 스타일 적용</td></tr></tbody></table><h3 class="part">5-2. 템플릿 정리 · main.tsx</h3><table><thead><tr><th>파일</th><th>처리</th></tr></thead><tbody><tr><td><code>src/App.tsx</code></td><td>템플릿 내용을 지우고 7단원 코드로 바꾼다</td></tr><tr><td><code>src/App.css</code> · <code>src/index.css</code> · <code>src/assets/</code></td><td>Bootstrap을 쓰므로 내용을 비우거나 삭제 (지우면 <code>import</code> 줄도 함께 삭제)</td></tr><tr><td><code>src/main.tsx</code></td><td>아래처럼 Bootstrap CSS를 불러온다</td></tr></tbody></table><div class="ex"><div class="lbl">💡 src/main.tsx</div><pre><span class="k">import</span> { <span class="t">StrictMode</span> } <span class="k">from</span> <span class="s">&#x27;react&#x27;</span>
+<span class="k">import</span> { createRoot } <span class="k">from</span> <span class="s">&#x27;react-dom/client&#x27;</span>
+<span class="k">import</span> <span class="s">&#x27;bootstrap/dist/css/bootstrap.min.css&#x27;</span>   <span class="c">// Bootstrap 스타일 전체 적용</span>
+<span class="k">import</span> <span class="t">App</span> <span class="k">from</span> <span class="s">&#x27;./App.tsx&#x27;</span>
+
+<span class="f">createRoot</span>(document.<span class="f">getElementById</span>(<span class="s">&#x27;root&#x27;</span>)!).<span class="f">render</span>(
+  &lt;<span class="t">StrictMode</span>&gt;
+    &lt;<span class="t">App</span> /&gt;
+  &lt;/<span class="t">StrictMode</span>&gt;,
+)</pre></div><h3 class="part">5-3. .env — 서버 주소</h3><div class="ex"><div class="lbl">💡 frontend/.env</div><pre>VITE_API_URL=http://localhost:<span class="n">8080</span></pre></div><div class="ex"><div class="lbl">💡 frontend/.env.example (Git에 올리는 견본)</div><pre>VITE_API_URL=http://localhost:<span class="n">8080</span></pre></div><table><thead><tr><th>규칙</th><th>설명</th></tr></thead><tbody><tr><td><code>VITE_</code>로 시작</td><td>Vite는 <code>VITE_</code>로 시작하는 변수만 화면 코드에 넘긴다. 코드에서는 <code>import.meta.env.VITE_API_URL</code>로 읽는다</td></tr><tr><td>수정 후 재시작</td><td><code>.env</code>를 고치면 <code>npm run dev</code>를 <b>멈췄다가(Ctrl+C) 다시</b> 실행해야 반영된다</td></tr><tr><td><code>.env</code> vs <code>.env.example</code></td><td><code>.env</code>는 PC마다 다를 수 있어 <code>.gitignore</code>에 넣고, 어떤 변수가 필요한지는 <code>.env.example</code>로 알려 준다</td></tr><tr><td>비밀값 금지</td><td>화면 코드에 들어간 값은 브라우저에서 누구나 볼 수 있다. API 키 · 비밀번호는 넣지 않는다</td></tr></tbody></table><h3 class="part">5-4. 실행</h3><div class="ex"><div class="lbl">💡 터미널 (frontend 폴더)</div><pre>npm run dev
+<span class="c"># → http://localhost:5173  (Spring Boot 서버도 켜 둔다)</span></pre></div></section><section class="module" id="c2m6"><h2><span class="num">6</span> axios 인스턴스 — api/api.ts</h2><div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>서버 주소 · 공통 설정을 가진 axios 인스턴스를 만들 수 있다.</li><li>요청 실패 시 화면에 보여 줄 오류 메시지를 한 함수로 뽑을 수 있다.</li></ul></div><h3 class="part">6-1. api.ts (2부 버전)</h3><div class="ex"><div class="lbl">💡 src/api/api.ts</div><pre><span class="k">import</span> axios <span class="k">from</span> <span class="s">&quot;axios&quot;</span>;
+
+<span class="c">// .env 가 없어서 VITE_API_URL 이 비어 있으면 &quot;undefined/api&quot; 로 요청이 가서</span>
+<span class="c">// Vite 의 index.html 이 응답으로 돌아온다. 이를 막기 위해 기본값을 둔다.</span>
+<span class="k">const</span> <span class="t">API_URL</span> = <span class="k">import</span>.meta.env.<span class="t">VITE_API_URL</span> ?? <span class="s">&quot;http://localhost:8080&quot;</span>;
+
+<span class="k">const</span> api = axios.<span class="f">create</span>({
+  baseURL: <span class="s">`${API_URL}/api`</span>,   <span class="c">// api.get(&quot;/posts&quot;) → http://localhost:8080/api/posts</span>
+});
+
+<span class="c">// 에러 처리 — 화면에 보여 줄 메시지 하나로 정리</span>
+<span class="k">export</span> <span class="k">function</span> <span class="f">getErrorMessage</span>(err: unknown): string{
+  <span class="k">if</span>(axios.<span class="f">isAxiosError</span>(err)){
+    <span class="k">return</span> err.response?.data?.message ?? err.message;
+  }
+  <span class="k">return</span> <span class="s">&quot;알 수 없는 오류가 발생했습니다.&quot;</span>
+}
+
+<span class="k">export</span> <span class="k">default</span> api;</pre></div><table><thead><tr><th>코드</th><th>의미</th></tr></thead><tbody><tr><td><code>axios.create({ baseURL })</code></td><td>공통 주소를 가진 axios를 하나 만든다. 이후 <code>api.get("/posts")</code>처럼 <b>뒷부분만</b> 적는다</td></tr><tr><td><code>import.meta.env.VITE_API_URL</code></td><td>5단원 <code>.env</code> 값</td></tr><tr><td><code>?? &quot;http://localhost:8080&quot;</code></td><td>값이 없을 때(<code>undefined</code>) 쓸 기본값</td></tr><tr><td><code>err: unknown</code></td><td>catch로 들어온 값은 무엇인지 모르므로 <code>unknown</code>. <code>axios.isAxiosError()</code>로 확인한 뒤에 <code>err.response</code>를 쓸 수 있다</td></tr><tr><td><code>err.response?.data?.message</code></td><td><code>?.</code> — 앞이 없으면 오류 대신 <code>undefined</code>. 서버 응답이 아예 없을 때(서버 꺼짐)도 안전</td></tr></tbody></table><div class="note"><span class="lbl">📌 4부에서 완성</span> 4부(17단원)에서 세션 쿠키를 보내는 <code>withCredentials</code>와 401 확인 함수 <code>isUnauthorized()</code>를 추가한다.</div></section><section class="module" id="c2m7"><h2><span class="num">7</span> 레이아웃 · 라우팅 — Header · Main · App</h2><div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>BrowserRouter · Routes · Route로 주소별 화면을 나눌 수 있다.</li><li>Link로 새로고침 없이 화면을 이동할 수 있다.</li></ul></div><h3 class="part">7-1. Header.tsx — 머리글 (2부 버전)</h3><div class="ex"><div class="lbl">💡 src/layouts/Header.tsx</div><pre><span class="k">import</span> { <span class="t">Link</span> } <span class="k">from</span> <span class="s">&quot;react-router-dom&quot;</span>;
+
+<span class="k">const</span> <span class="t">Header</span> = () =&gt; {
+
+  <span class="k">return</span>(
+    &lt;div className=<span class="s">&quot;p-5 mb-4 text-center bg-light&quot;</span>&gt;
+      &lt;h1 className=<span class="s">&quot;mb-0&quot;</span>&gt;
+        &lt;<span class="t">Link</span> to=<span class="s">&#x27;/&#x27;</span>
+          className=<span class="s">&quot;text-reset text-decoration-none&quot;</span>&gt;
+            <span class="t">My</span> <span class="t">Board</span>
+        &lt;/<span class="t">Link</span>&gt;
+      &lt;/h1&gt;
+    &lt;/div&gt;
+  )
+}
+
+<span class="k">export</span> <span class="k">default</span> <span class="t">Header</span>;</pre></div><h3 class="part">7-2. Main.tsx — 첫 화면</h3><div class="ex"><div class="lbl">💡 src/layouts/Main.tsx</div><pre><span class="k">import</span> { <span class="t">Link</span> } <span class="k">from</span> <span class="s">&quot;react-router-dom&quot;</span>;
+
+<span class="k">const</span> <span class="t">Main</span> = () =&gt; {
+
+  <span class="k">return</span>(
+    &lt;div className=<span class="s">&quot;text-center py-4&quot;</span>&gt;
+      &lt;p className=<span class="s">&quot;lead&quot;</span>&gt;<span class="t">Blog</span> <span class="t">Project</span>&lt;/p&gt;
+      &lt;div className=<span class="s">&quot;d-flex justify-content-center gap-2 mt-4&quot;</span>&gt;
+        &lt;<span class="t">Link</span> to=<span class="s">&#x27;/posts&#x27;</span> className=<span class="s">&quot;btn btn-primary&quot;</span>&gt;글목록&lt;/<span class="t">Link</span>&gt;
+        &lt;<span class="t">Link</span> to=<span class="s">&#x27;/post/new&#x27;</span> className=<span class="s">&quot;btn btn-primary&quot;</span>&gt;글등록&lt;/<span class="t">Link</span>&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  )
+}
+
+<span class="k">export</span> <span class="k">default</span> <span class="t">Main</span>;</pre></div><h3 class="part">7-3. App.tsx — 라우팅 (2부 버전)</h3><div class="ex"><div class="lbl">💡 src/App.tsx</div><pre><span class="k">import</span> { <span class="t">BrowserRouter</span>, <span class="t">Routes</span>, <span class="t">Route</span> } <span class="k">from</span> <span class="s">&#x27;react-router-dom&#x27;</span>
+<span class="k">import</span> <span class="t">PostList</span> <span class="k">from</span> <span class="s">&#x27;./post/PostList&#x27;</span>
+<span class="k">import</span> <span class="t">PostWrite</span> <span class="k">from</span> <span class="s">&#x27;./post/PostWrite&#x27;</span>
+<span class="k">import</span> <span class="t">Header</span> <span class="k">from</span> <span class="s">&#x27;./layouts/Header&#x27;</span>
+<span class="k">import</span> <span class="t">Main</span> <span class="k">from</span> <span class="s">&#x27;./layouts/Main&#x27;</span>
+<span class="k">import</span> <span class="t">PostDetail</span> <span class="k">from</span> <span class="s">&#x27;./post/PostDetail&#x27;</span>
+
+<span class="k">function</span> <span class="f">App</span>() {
+
+  <span class="k">return</span> (
+    &lt;<span class="t">BrowserRouter</span>&gt;
+      &lt;<span class="t">Header</span> /&gt;                                  <span class="c">{/* 모든 화면 위에 공통으로 */}</span>
+      &lt;main className=<span class="s">&#x27;container pb-5&#x27;</span>&gt;
+        &lt;<span class="t">Routes</span>&gt;
+          &lt;<span class="t">Route</span> path=<span class="s">&#x27;/&#x27;</span> element={&lt;<span class="t">Main</span> /&gt;} /&gt;
+          &lt;<span class="t">Route</span> path=<span class="s">&#x27;/posts&#x27;</span> element={&lt;<span class="t">PostList</span> /&gt;} /&gt;
+          &lt;<span class="t">Route</span> path=<span class="s">&#x27;/post/new&#x27;</span> element={&lt;<span class="t">PostWrite</span> /&gt;} /&gt;
+          &lt;<span class="t">Route</span> path=<span class="s">&#x27;/posts/:id&#x27;</span> element={&lt;<span class="t">PostDetail</span> /&gt;} /&gt;   <span class="c">{/* :id → useParams() */}</span>
+        &lt;/<span class="t">Routes</span>&gt;
+      &lt;/main&gt;
+    &lt;/<span class="t">BrowserRouter</span>&gt;
+  )
+}
+
+<span class="k">export</span> <span class="k">default</span> <span class="t">App</span></pre></div><table><thead><tr><th>화면 주소</th><th>컴포넌트</th><th>부르는 API</th></tr></thead><tbody><tr><td><code>/</code></td><td><code>Main</code></td><td>—</td></tr><tr><td><code>/posts</code></td><td><code>PostList</code></td><td><span class="method m-get">GET</span> <code>/api/posts</code></td></tr><tr><td><code>/posts/1</code></td><td><code>PostDetail</code></td><td><span class="method m-get">GET</span> <code>/api/posts/1</code></td></tr><tr><td><code>/post/new</code></td><td><code>PostWrite</code></td><td><span class="method m-post">POST</span> <code>/api/posts</code></td></tr></tbody></table><div class="concept"><h3 class="blk">📖 화면 주소와 API 주소는 다르다</h3><p><code>/posts</code>는 <b>React가 보여 주는 화면 주소</b>(5173), <code>/api/posts</code>는 <b>서버의 데이터 주소</b>(8080)다. 이름이 비슷해도 서로 다른 곳이다. <code>&lt;a href&gt;</code> 대신 <code>&lt;Link to&gt;</code>를 쓰면 페이지 전체를 새로 받지 않고 React가 화면만 바꾼다.</p></div><div class="note"><span class="lbl">💡 /post/new</span> 이 프로젝트는 글쓰기 주소가 <code>/post/new</code>(단수)다. <code>/posts/new</code>로 바꾸고 싶다면 <code>Main.tsx</code>의 링크와 <code>App.tsx</code>의 Route를 함께 고친다. React Router v6 이후는 고정 경로(<code>/posts/new</code>)를 <code>/posts/:id</code>보다 먼저 고르므로 <code>new</code>가 id로 잡히지 않는다.</div></section><section class="module" id="c2m8"><h2><span class="num">8</span> PostList.tsx — 글 목록</h2><div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>useEffect로 화면이 처음 열릴 때 API를 부를 수 있다.</li><li>응답 배열을 map으로 목록 화면에 그릴 수 있다.</li></ul></div><h3 class="part">8-1. PostList.tsx</h3><div class="ex"><div class="lbl">💡 src/post/PostList.tsx</div><pre><span class="k">import</span> { useEffect, useState } <span class="k">from</span> <span class="s">&quot;react&quot;</span>;
+<span class="k">import</span> api, { getErrorMessage } <span class="k">from</span> <span class="s">&quot;../api/api&quot;</span>;
+<span class="k">import</span> { <span class="t">Link</span> } <span class="k">from</span> <span class="s">&quot;react-router-dom&quot;</span>;
+
+<span class="c">// 서버 Post 엔티티와 필드 이름이 같아야 한다</span>
+<span class="k">export</span> <span class="k">interface</span> <span class="t">Post</span> {
+  id: number;
+  title: string;
+  content: string;
+}
+
+<span class="k">const</span> <span class="t">PostList</span> = () =&gt; {
+  <span class="k">const</span> [posts, setPosts] = useState&lt;<span class="t">Post</span>[]&gt;([]);              <span class="c">// 글 목록</span>
+  <span class="k">const</span> [error, setError] = useState&lt;string | <span class="k">null</span>&gt;(<span class="k">null</span>);     <span class="c">// 오류 메시지</span>
+
+  <span class="f">useEffect</span>(() =&gt; {
+    api.get&lt;<span class="t">Post</span>[]&gt;(<span class="s">&quot;/posts&quot;</span>)                    <span class="c">// GET http://localhost:8080/api/posts</span>
+      .<span class="f">then</span>(res =&gt; <span class="f">setPosts</span>(res.data))           <span class="c">// 성공 → 목록 저장 → 다시 그리기</span>
+      .<span class="k">catch</span>(err =&gt; <span class="f">setError</span>(<span class="f">getErrorMessage</span>(err)));
+  }, [])                                         <span class="c">// [] → 처음 한 번만 실행</span>
+
+  <span class="k">if</span> (error) <span class="k">return</span> &lt;p&gt;글을 불러오지 못했습니다.: {error}&lt;/p&gt;
+  <span class="k">if</span> (posts.length === <span class="n">0</span>) <span class="k">return</span> &lt;p&gt;글이 없습니다.&lt;/p&gt;
+
+  <span class="k">return</span>(
+    &lt;div className=<span class="s">&quot;container&quot;</span>&gt;
+      &lt;ul&gt;
+        {posts.<span class="f">map</span>(post =&gt; (
+          &lt;li key={post.id}&gt;
+            &lt;b&gt;&lt;<span class="t">Link</span> to={<span class="s">`/posts/${post.id}`</span>}&gt;{post.title}&lt;/<span class="t">Link</span>&gt; &lt;/b&gt; -
+            &lt;span style={{whiteSpace: <span class="s">&#x27;pre-line&#x27;</span>}}&gt;{post.content}&lt;/span&gt;
+          &lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  )
+}
+
+<span class="k">export</span> <span class="k">default</span> <span class="t">PostList</span>;</pre></div><table><thead><tr><th>코드</th><th>의미</th></tr></thead><tbody><tr><td><code>export interface Post</code></td><td>응답 JSON의 모양. 상세 화면에서도 <code>import type { Post }</code>로 다시 쓴다</td></tr><tr><td><code>useState&lt;Post[]&gt;([])</code></td><td>처음에는 빈 배열 → 응답이 오면 <code>setPosts</code>로 바꾸고 화면이 다시 그려진다</td></tr><tr><td><code>useEffect(..., [])</code></td><td>컴포넌트가 처음 화면에 나타날 때 한 번 실행 (API 호출 자리)</td></tr><tr><td><code>api.get&lt;Post[]&gt;()</code></td><td>응답 <code>res.data</code>의 타입이 <code>Post[]</code>라고 알려 준다</td></tr><tr><td><code>key={post.id}</code></td><td>목록의 각 항목을 구분하는 값. 없으면 콘솔에 경고</td></tr><tr><td><code>whiteSpace: &#x27;pre-line&#x27;</code></td><td>내용의 줄바꿈(<code>\n</code>)을 화면에서도 줄바꿈으로</td></tr></tbody></table><div class="concept"><h3 class="blk">📖 화면이 그려지는 순서</h3><div class="flow"><span class="box">처음 렌더링<br><small>posts = []</small></span><span class="arr">→</span><span class="box">"글이 없습니다." 잠깐 표시</span><span class="arr">→</span><span class="box">useEffect → GET /api/posts</span><span class="arr">→</span><span class="box">setPosts(응답)</span><span class="arr">→</span><span class="box">다시 렌더링<br><small>목록 표시</small></span></div></div><div class="note"><span class="lbl">💡 개발 모드에서 요청이 두 번?</span> <code>main.tsx</code>의 <code>&lt;StrictMode&gt;</code>는 개발 중에 useEffect를 일부러 두 번 실행해 실수를 찾게 해 준다. 네트워크 탭에 요청이 2번 보여도 정상이며, 빌드한 결과에서는 한 번만 실행된다.</div></section><section class="module" id="c2m9"><h2><span class="num">9</span> PostDetail.tsx — 글 상세</h2><div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>useParams로 주소의 id를 꺼내 상세 API를 부를 수 있다.</li><li>불러오는 중 · 오류 · 성공 세 가지 상태를 나눠 그릴 수 있다.</li></ul></div><h3 class="part">9-1. PostDetail.tsx</h3><div class="ex"><div class="lbl">💡 src/post/PostDetail.tsx</div><pre><span class="k">import</span> { useEffect, useState } <span class="k">from</span> <span class="s">&quot;react&quot;</span>;
+<span class="k">import</span> { <span class="t">Link</span>, useParams } <span class="k">from</span> <span class="s">&quot;react-router-dom&quot;</span>;
+<span class="k">import</span> <span class="k">type</span> { <span class="t">Post</span> } <span class="k">from</span> <span class="s">&quot;./PostList&quot;</span>;
+<span class="k">import</span> api, { getErrorMessage } <span class="k">from</span> <span class="s">&quot;../api/api&quot;</span>;
+
+<span class="k">const</span> <span class="t">PostDetail</span> = () =&gt; {
+  <span class="k">const</span> {id} = <span class="f">useParams</span>();                                   <span class="c">// /posts/1 → id = &quot;1&quot;</span>
+  <span class="k">const</span> [post, setPost] = useState&lt;<span class="t">Post</span> | <span class="k">null</span>&gt;(<span class="k">null</span>);
+  <span class="k">const</span> [error, setError] = useState&lt;string | <span class="k">null</span>&gt;(<span class="k">null</span>);
+
+  <span class="f">useEffect</span>(() =&gt; {
+    api.get&lt;<span class="t">Post</span>&gt;(<span class="s">`/posts/${id}`</span>)
+      .<span class="f">then</span>(res =&gt; <span class="f">setPost</span>(res.data))
+      .<span class="k">catch</span>(err =&gt; <span class="f">setError</span>(<span class="f">getErrorMessage</span>(err)));
+  }, [id]);                                                   <span class="c">// id가 바뀌면 다시 불러온다</span>
+
+  <span class="k">if</span>(error) <span class="k">return</span> &lt;p className=<span class="s">&quot;text-danger&quot;</span>&gt;{error}&lt;/p&gt;
+  <span class="k">if</span>(!post) <span class="k">return</span> &lt;p className=<span class="s">&quot;text-muted&quot;</span>&gt;불러오는 중...&lt;/p&gt;
+
+  <span class="k">return</span>(
+    &lt;div className=<span class="s">&quot;mx-auto&quot;</span> style={{maxWidth: <span class="n">640</span>}}&gt;
+      &lt;article className=<span class="s">&quot;border rounded p-4&quot;</span>&gt;
+        &lt;header className=<span class="s">&quot;mb-4&quot;</span>&gt;
+          &lt;h2&gt;{post.title}&lt;/h2&gt;
+        &lt;/header&gt;
+
+        &lt;section className=<span class="s">&quot;mb-5&quot;</span>&gt;
+          &lt;p className=<span class="s">&quot;fs-5&quot;</span> style={{whiteSpace: <span class="s">&#x27;pre-line&#x27;</span>}}&gt;{post.content}&lt;/p&gt;
+        &lt;/section&gt;
+
+        &lt;<span class="t">Link</span> to=<span class="s">&#x27;/posts&#x27;</span> className=<span class="s">&quot;btn btn-secondary btn-sm me-1&quot;</span>&gt;목록&lt;/<span class="t">Link</span>&gt;
+      &lt;/article&gt;
+
+    &lt;/div&gt;
+  )
+}
+
+<span class="k">export</span> <span class="k">default</span> <span class="t">PostDetail</span>;</pre></div><table><thead><tr><th>상태</th><th>조건</th><th>화면</th></tr></thead><tbody><tr><td>오류</td><td><code>error</code>에 값이 있음 (예: 없는 글 → 404)</td><td>빨간 글씨 메시지</td></tr><tr><td>불러오는 중</td><td><code>post === null</code></td><td>불러오는 중...</td></tr><tr><td>성공</td><td><code>post</code>에 값이 있음</td><td>제목 · 내용 · 목록 버튼</td></tr></tbody></table><div class="warn"><span class="lbl">⚠️ 쓰지 않는 변수는 빌드 오류</span> <code>tsconfig.app.json</code>에 <code>"noUnusedLocals": true</code>가 켜져 있다. 프로젝트 코드처럼 <code>const navigate = useNavigate();</code>를 선언만 하고 쓰지 않으면 <code>npm run dev</code>는 되지만 <code>npm run build</code>(tsc)는 <b>오류로 멈춘다</b>. 쓰지 않는 import · 변수는 지운다.</div><div class="note"><span class="lbl">💡 import type</span> <code>Post</code>는 타입이라 실행 코드에는 남지 않는다. <code>verbatimModuleSyntax</code> 설정 때문에 타입만 가져올 때는 <code>import type</code>을 써야 한다.</div></section><section class="module" id="c2m10"><h2><span class="num">10</span> PostWrite.tsx — 글쓰기 · 실행 확인</h2><div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>제어 컴포넌트(value + onChange)로 폼 입력값을 관리할 수 있다.</li><li>POST 요청으로 글을 등록하고 목록으로 이동할 수 있다.</li></ul></div><h3 class="part">10-1. PostWrite.tsx (2부 버전)</h3><div class="ex"><div class="lbl">💡 src/post/PostWrite.tsx</div><pre><span class="k">import</span> { useState, <span class="k">type</span> <span class="t">ChangeEvent</span>, <span class="k">type</span> <span class="t">FormEvent</span> } <span class="k">from</span> <span class="s">&quot;react&quot;</span>;
+<span class="k">import</span> { useNavigate } <span class="k">from</span> <span class="s">&quot;react-router-dom&quot;</span>;
+<span class="k">import</span> api <span class="k">from</span> <span class="s">&quot;../api/api&quot;</span>;
+
+<span class="k">interface</span> <span class="t">PostForm</span>{
+  title: string;
+  content: string;
+}
+
+<span class="k">const</span> <span class="t">PostWrite</span> = () =&gt; {
+  <span class="k">const</span> [form, setForm] = useState&lt;<span class="t">PostForm</span>&gt;({
+    title: <span class="s">&#x27;&#x27;</span>,
+    content: <span class="s">&#x27;&#x27;</span>
+  });
+
+  <span class="k">const</span> navigate = <span class="f">useNavigate</span>();
+
+  <span class="c">// input · textarea 공통 — name 속성으로 어느 칸인지 구분</span>
+  <span class="k">const</span> handleChange = (e: <span class="t">ChangeEvent</span>&lt;<span class="t">HTMLInputElement</span> | <span class="t">HTMLTextAreaElement</span>&gt;) =&gt; {
+    <span class="k">const</span> { name, value } = e.target;
+    <span class="f">setForm</span>(prev =&gt; ({...prev, [name]: value}))
+  }
+
+  <span class="k">const</span> handleSubmit = <span class="k">async</span> (e: <span class="t">FormEvent</span>&lt;<span class="t">HTMLFormElement</span>&gt;) =&gt; {
+    e.<span class="f">preventDefault</span>();                       <span class="c">// 폼 기본 동작(페이지 새로고침) 막기</span>
+    <span class="k">if</span>(!form.title.<span class="f">trim</span>()){
+      <span class="f">alert</span>(<span class="s">&quot;제목을 입력하세요.&quot;</span>);
+      <span class="k">return</span>;
+    }
+
+    <span class="k">try</span>{
+      <span class="k">await</span> api.<span class="f">post</span>(<span class="s">&#x27;/posts&#x27;</span>, form);         <span class="c">// 본문 {title, content} → JSON</span>
+      <span class="f">alert</span>(<span class="s">&quot;등록되었습니다.&quot;</span>);
+      <span class="f">navigate</span>(<span class="s">&#x27;/posts&#x27;</span>);
+    }<span class="k">catch</span>(err){
+      <span class="f">alert</span>(<span class="s">&quot;글 등록 중 오류 발생!&quot;</span>)
+    }
+  }
+
+  <span class="k">return</span>(
+    &lt;div className=<span class="s">&quot;mx-auto&quot;</span> style={{maxWidth: <span class="n">640</span>}}&gt;
+      &lt;h2&gt;글쓰기&lt;/h2&gt;
+      &lt;form onSubmit={handleSubmit}&gt;
+        &lt;div className=<span class="s">&quot;mb-3&quot;</span>&gt;
+          &lt;label htmlFor=<span class="s">&quot;title&quot;</span> className=<span class="s">&quot;form-label&quot;</span>&gt;제목&lt;/label&gt;
+          &lt;input id=<span class="s">&#x27;title&#x27;</span> name=<span class="s">&quot;title&quot;</span> className=<span class="s">&quot;form-control&quot;</span>
+              value={form.title} onChange={handleChange} /&gt;
+        &lt;/div&gt;
+        &lt;div className=<span class="s">&quot;mb-3&quot;</span>&gt;
+          &lt;label htmlFor=<span class="s">&quot;content&quot;</span> className=<span class="s">&quot;form-label&quot;</span>&gt;글내용&lt;/label&gt;
+          &lt;textarea id=<span class="s">&#x27;content&#x27;</span> name=<span class="s">&quot;content&quot;</span> className=<span class="s">&quot;form-control&quot;</span>
+              value={form.content} onChange={handleChange} /&gt;
+        &lt;/div&gt;
+        &lt;button <span class="k">type</span>=<span class="s">&quot;submit&quot;</span> className=<span class="s">&quot;btn btn-primary me-1&quot;</span>&gt;등록&lt;/button&gt;
+        &lt;button <span class="k">type</span>=<span class="s">&quot;button&quot;</span> className=<span class="s">&quot;btn btn-secondary&quot;</span> onClick={() =&gt; <span class="f">navigate</span>(-<span class="n">1</span>)}&gt;취소&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/div&gt;
+  )
+}
+
+<span class="k">export</span> <span class="k">default</span> <span class="t">PostWrite</span>;</pre></div><table><thead><tr><th>코드</th><th>의미</th></tr></thead><tbody><tr><td><code>value={form.title} onChange={handleChange}</code></td><td><b>제어 컴포넌트</b> — 입력값을 state가 갖고, 입력할 때마다 state를 바꾼다</td></tr><tr><td><code>[name]: value</code></td><td>계산된 속성 이름. <code>name="title"</code>이면 <code>{...prev, title: value}</code></td></tr><tr><td><code>prev =&gt; ({...prev, …})</code></td><td>이전 값을 펼쳐 복사한 뒤 한 칸만 바꾼다 (state는 직접 고치지 않는다)</td></tr><tr><td><code>e.preventDefault()</code></td><td><code>&lt;form&gt;</code> 제출 시 브라우저가 페이지를 새로 고치는 것을 막는다</td></tr><tr><td><code>navigate(-1)</code></td><td>브라우저 뒤로 가기와 같다</td></tr></tbody></table><div class="warn"><span class="lbl">⚠️ 취소 버튼에는 type="button"</span> <code>&lt;form&gt;</code> 안의 <code>&lt;button&gt;</code>은 type을 적지 않으면 <b>submit</b>이다. 현재 프로젝트 코드의 취소 버튼에는 type이 빠져 있어 <b>취소를 눌러도 handleSubmit이 실행</b>된다(제목이 있으면 글이 등록됨). 위 코드처럼 <code>type="button"</code>을 꼭 넣는다.</div><h3 class="part">10-2. 실행 확인</h3><table><thead><tr><th>#</th><th>할 일</th><th>결과</th></tr></thead><tbody><tr><td>1</td><td>서버(<code>.\gradlew bootRun</code>)와 화면(<code>npm run dev</code>)을 모두 실행</td><td>8080 · 5173</td></tr><tr><td>2</td><td><code>http://localhost:5173</code> → <b>글목록</b></td><td>글 2개 (+ Postman에서 등록한 글)</td></tr><tr><td>3</td><td>제목 클릭</td><td><code>/posts/1</code> 상세 화면</td></tr><tr><td>4</td><td>주소창에 <code>/posts/999</code></td><td>빨간 오류 메시지 (404)</td></tr><tr><td>5</td><td><b>글등록</b> → 제목 · 내용 입력 → 등록</td><td>알림 후 목록에 새 글</td></tr><tr><td>6</td><td>F12 → <b>Network</b> 탭</td><td><code>posts</code> 요청 · 상태 코드 · 응답 JSON 확인</td></tr></tbody></table><h3 class="part">10-3. 자주 나는 오류</h3><table><thead><tr><th>증상</th><th>원인</th><th>해결</th></tr></thead><tbody><tr><td>콘솔에 <code>CORS policy</code> · 목록에 Network Error</td><td>서버에 <code>@CrossOrigin</code> 없음 · 주소 오타(<code>127.0.0.1:5173</code>로 접속 등)</td><td>3단원 <code>@CrossOrigin(origins = "http://localhost:5173")</code> · 주소창은 <code>localhost</code>로</td></tr><tr><td>목록이 이상한 HTML · <code>posts.map is not a function</code></td><td><code>.env</code> 없음 → <code>undefined/api/posts</code>로 요청 → Vite가 index.html 응답</td><td><code>.env</code> 만들기 · <code>npm run dev</code> 재시작 (api.ts의 기본값으로도 막는다)</td></tr><tr><td><code>Network Error</code> (CORS 메시지 없음)</td><td>서버가 꺼져 있음</td><td>서버 실행</td></tr><tr><td>등록 후 서버 재시작하면 글이 사라짐</td><td>H2 메모리 DB</td><td>정상. 유지하려면 MySQL이나 H2 파일 모드 사용</td></tr></tbody></table><div class="lab"><div class="lbl">✍️ 실습</div><h4>목록을 Bootstrap 표로 바꾸기</h4><p><code>PostList</code>의 <code>&lt;ul&gt;</code>을 <code>&lt;table className="table table-hover"&gt;</code>로 바꿔 <b>번호 · 제목</b> 두 칸으로 보여 주고, 위쪽에 <code>/post/new</code>로 가는 <b>글쓰기</b> 버튼을 달아 보자.</p></div></section><div class="pnav"><button class="pn" data-go="1">← 1부 게시글 API (Spring Boot)</button><button class="pn next" data-go="3">3부 회원 API · 세션 로그인 (Spring Boot) →</button></div></div>
+<div class="panel" id="c3" data-ch="3"><div class="chapter"><div class="eye">PART 3 · 단원 11~16</div><h2>3부. 회원 API — Spring Security 세션 로그인 · Postman</h2><p>Security 추가 → User 엔티티 · DTO → SecurityConfig → 회원가입 · 회원 목록 → 로그인 · 내 정보 · 로그아웃 → Postman으로 쿠키까지 확인</p></div><nav class="toc"><h2>📚 3부. 회원 API — Spring Security 세션 로그인 · Postman 목차</h2><ol start="11"><li><a href="#c3m11">개요 · Spring Security 추가</a></li><li><a href="#c3m12">User 엔티티 · Repository · DTO</a></li><li><a href="#c3m13">SecurityConfig — 인가 규칙 · CORS · 401 JSON · 로그아웃</a></li><li><a href="#c3m14">UserService · UserController — 회원가입 · 회원 목록</a></li><li><a href="#c3m15">auth 패키지 — 로그인 · 내 정보 API</a></li><li><a href="#c3m16">Postman으로 회원 · 로그인 테스트</a></li></ol></nav><section class="module" id="c3m11"><h2><span class="num">11</span> 개요 · Spring Security 추가</h2><div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>세션 로그인이 어떻게 “로그인한 사람”을 기억하는지 설명할 수 있다.</li><li>Spring Security를 추가했을 때 기본으로 일어나는 일을 확인할 수 있다.</li></ul></div><h3 class="part">11-1. 세션 로그인의 흐름</h3><div class="concept"><h3 class="blk">📖 서버가 기억하고, 브라우저는 번호표(쿠키)를 낸다</h3><p>로그인에 성공하면 서버는 <b>세션</b>(서버 메모리의 사물함)에 “이 사람은 hong”이라고 적고, 사물함 번호를 <b>쿠키 <code>JSESSIONID</code></b>로 내려 준다. 이후 요청마다 브라우저(또는 Postman)가 이 쿠키를 자동으로 보내고, 서버는 번호로 사물함을 열어 누구인지 안다.</p><div class="flow"><span class="box">① POST /api/auth/login<br><small>{username, password}</small></span><span class="arr">→</span><span class="box">② 비밀번호 확인 (BCrypt)</span><span class="arr">→</span><span class="box">③ 세션에 인증 정보 저장</span><span class="arr">→</span><span class="box">④ 응답 + <b>Set-Cookie: JSESSIONID</b></span></div><div class="flow"><span class="box">⑤ 다음 요청<br><small>Cookie: JSESSIONID=…</small></span><span class="arr">→</span><span class="box">⑥ 세션에서 사용자 꺼냄</span><span class="arr">→</span><span class="box">⑦ 로그인한 사람만 되는 API 허용</span></div></div><table><thead><tr><th></th><th>세션 방식 (이 프로젝트)</th><th>참고: JWT 방식</th></tr></thead><tbody><tr><td>로그인 정보 저장</td><td><b>서버</b> 세션</td><td>브라우저가 가진 토큰</td></tr><tr><td>요청마다 보내는 것</td><td>쿠키 <code>JSESSIONID</code> (자동)</td><td><code>Authorization: Bearer 토큰</code> (직접)</td></tr><tr><td>로그아웃</td><td>서버가 세션 삭제</td><td>토큰 삭제</td></tr><tr><td>React에서 필요한 것</td><td>axios <code>withCredentials: true</code> · 서버 CORS <code>allowCredentials</code></td><td>토큰을 붙이는 인터셉터</td></tr></tbody></table><h3 class="part">11-2. 의존성 추가</h3><div class="ex"><div class="lbl">💡 backend/build.gradle — dependencies에 한 줄 추가</div><pre>	<span class="k">implementation</span> <span class="s">&#x27;org.springframework.boot:spring-boot-starter-security&#x27;</span> </pre></div><p>Gradle을 새로고침(IntelliJ 🐘 Reload)하고 서버를 다시 켠다. <b>아직 SecurityConfig가 없는 상태</b>에서 어떤 일이 일어나는지 먼저 확인해 보자.</p><div class="out">Using generated security password: 7a3f9c1e-....
+This generated password is for development use only.</div><table><thead><tr><th>확인</th><th>결과</th><th>이유</th></tr></thead><tbody><tr><td>Postman <span class="method m-get">GET</span> <code>/api/posts</code></td><td><code>401 Unauthorized</code></td><td>Security는 기본으로 <b>모든 요청에 로그인</b>을 요구한다</td></tr><tr><td>브라우저 <code>localhost:8080/api/posts</code></td><td>기본 로그인 페이지로 이동</td><td>기본 formLogin (아이디 <code>user</code> · 로그에 찍힌 비밀번호)</td></tr><tr><td>React 목록 화면</td><td>오류</td><td>같은 이유 + CORS</td></tr></tbody></table><div class="note"><span class="lbl">📌 그래서 SecurityConfig</span> React와 JSON으로 주고받으려면 ① 로그인 페이지 · 리다이렉트를 끄고 ② 누구나 볼 수 있는 주소를 열고 ③ 실패를 JSON(401)으로 응답하도록 직접 설정해야 한다. 13단원에서 한다.</div><h3 class="part">11-3. 3부에서 만드는 파일</h3><table><thead><tr><th>패키지</th><th>파일</th><th>역할</th><th>단원</th></tr></thead><tbody><tr><td><code>user</code></td><td><code>User</code> · <code>UserRepository</code> · <code>AddUserRequest</code> · <code>UserResponse</code></td><td>회원 테이블 · 요청 · 응답</td><td>12</td></tr><tr><td><code>config</code></td><td><code>SecurityConfig</code></td><td>인가 규칙 · CORS · 401 JSON · 로그아웃 · 비밀번호 암호화</td><td>13</td></tr><tr><td><code>user</code></td><td><code>UserService</code> · <code>UserController</code></td><td>회원가입 · 회원 목록 API</td><td>14</td></tr><tr><td><code>auth</code></td><td><code>CustomUserDetailsService</code> · <code>LoginRequest</code> · <code>AuthController</code></td><td>로그인 · 내 정보 API</td><td>15</td></tr><tr><td><code>post</code></td><td><code>PostController</code></td><td><code>@CrossOrigin</code> 삭제 (CORS는 SecurityConfig가 맡는다)</td><td>13</td></tr></tbody></table></section><section class="module" id="c3m12"><h2><span class="num">12</span> User 엔티티 · Repository · DTO</h2><div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>users 테이블을 엔티티로 만들고 가입일을 자동으로 기록할 수 있다.</li><li>요청 DTO와 응답 DTO를 나누고, 응답에서 비밀번호를 뺄 수 있다.</li></ul></div><h3 class="part">12-1. User 엔티티</h3><div class="ex"><div class="lbl">💡 user/User.java</div><pre><span class="k">package</span> com.example.blog.user;
+
+<span class="k">import</span> jakarta.persistence.*;
+<span class="k">import</span> lombok.<span class="t">AccessLevel</span>;
+<span class="k">import</span> lombok.<span class="t">Builder</span>;
+<span class="k">import</span> lombok.<span class="t">Getter</span>;
+<span class="k">import</span> lombok.<span class="t">NoArgsConstructor</span>;
+<span class="k">import</span> org.springframework.data.annotation.<span class="t">CreatedDate</span>;
+<span class="k">import</span> org.springframework.data.jpa.domain.support.<span class="t">AuditingEntityListener</span>;
+
+<span class="k">import</span> java.time.<span class="t">LocalDateTime</span>;
+
+<span class="a">@NoArgsConstructor</span>(access = <span class="t">AccessLevel</span>.<span class="t">PROTECTED</span>)
+<span class="a">@EntityListeners</span>(<span class="t">AuditingEntityListener</span>.<span class="k">class</span>)   <span class="c">// 저장할 때 @CreatedDate 자동 기록</span>
+<span class="a">@Getter</span>
+<span class="a">@Table</span>(name = <span class="s">&quot;users&quot;</span>)                            <span class="c">// user는 DB 예약어라 users로</span>
+<span class="a">@Entity</span>
+<span class="k">public</span> <span class="k">class</span> <span class="t">User</span> {
+    <span class="a">@Id</span>
+    <span class="a">@GeneratedValue</span>(strategy = <span class="t">GenerationType</span>.<span class="t">IDENTITY</span>)
+    <span class="k">private</span> <span class="t">Long</span> id;
+
+    <span class="a">@Column</span>(length = <span class="n">30</span>, nullable = <span class="k">false</span>, unique = <span class="k">true</span>)   <span class="c">// 아이디 중복 불가</span>
+    <span class="k">private</span> <span class="t">String</span> username;
+
+    <span class="a">@Column</span>(nullable = <span class="k">false</span>)                   <span class="c">// BCrypt로 암호화한 값 (약 60자)</span>
+    <span class="k">private</span> <span class="t">String</span> password;
+
+    <span class="a">@Column</span>(length = <span class="n">20</span>, nullable = <span class="k">false</span>)      <span class="c">// USER / ADMIN</span>
+    <span class="k">private</span> <span class="t">String</span> role;
+
+    <span class="a">@CreatedDate</span>
+    <span class="k">private</span> <span class="t">LocalDateTime</span> createdAt;            <span class="c">// 가입일</span>
+
+    <span class="a">@Builder</span>
+    <span class="k">public</span> <span class="f">User</span>(<span class="t">String</span> username, <span class="t">String</span> password, <span class="t">String</span> role){
+        <span class="k">this</span>.username = username;
+        <span class="k">this</span>.password = password;
+        <span class="k">this</span>.role = role;
+    }
+}</pre></div><div class="ex"><div class="lbl">💡 BlogApplication.java — @EnableJpaAuditing 추가</div><pre><span class="a">@EnableJpaAuditing</span>        <span class="c">// @CreatedDate · @LastModifiedDate 동작 켜기</span>
+<span class="a">@SpringBootApplication</span>
+<span class="k">public</span> <span class="k">class</span> <span class="t">BlogApplication</span> {
+
+	<span class="k">public</span> <span class="k">static</span> <span class="k">void</span> <span class="f">main</span>(<span class="t">String</span>[] args) {
+		<span class="t">SpringApplication</span>.<span class="f">run</span>(<span class="t">BlogApplication</span>.<span class="k">class</span>, args);
+	}
+
+}</pre></div><table><thead><tr><th>코드</th><th>의미</th></tr></thead><tbody><tr><td><code>@Table(name = &quot;users&quot;)</code></td><td>H2 · MySQL 등에서 <code>user</code>는 예약어라 테이블 이름을 바꾼다</td></tr><tr><td><code>unique = true</code></td><td>같은 아이디로 두 번 가입하면 DB가 막는다 (서비스에서도 먼저 검사)</td></tr><tr><td><code>@CreatedDate</code> + <code>@EnableJpaAuditing</code></td><td>둘 다 있어야 <code>createdAt</code>이 채워진다. 하나라도 빠지면 <code>null</code></td></tr><tr><td><code>@Builder</code></td><td><code>User.builder().username(..).password(..).role(..).build()</code> — 순서를 몰라도 이름으로 값을 넣는다</td></tr></tbody></table><h3 class="part">12-2. UserRepository</h3><div class="ex"><div class="lbl">💡 user/UserRepository.java</div><pre><span class="k">package</span> com.example.blog.user;
+
+<span class="k">import</span> org.springframework.data.jpa.repository.<span class="t">JpaRepository</span>;
+
+<span class="k">import</span> java.util.<span class="t">Optional</span>;
+
+<span class="k">public</span> <span class="k">interface</span> <span class="t">UserRepository</span> <span class="k">extends</span> <span class="t">JpaRepository</span>&lt;<span class="t">User</span>, <span class="t">Long</span>&gt; {
+    <span class="t">Optional</span>&lt;<span class="t">User</span>&gt; <span class="f">findByUsername</span>(<span class="t">String</span> username);   <span class="c">// 로그인 · 내 정보</span>
+    <span class="k">boolean</span> <span class="f">existsByUsername</span>(<span class="t">String</span> username);        <span class="c">// 가입 시 중복 검사</span>
+}</pre></div><div class="note"><span class="lbl">💡 쿼리 메서드</span> 메서드 이름만 규칙대로 지으면 Spring Data JPA가 SQL을 만든다. <code>findByUsername</code> → <code>WHERE username = ?</code>, <code>existsByUsername</code> → 있으면 <code>true</code>.</div><h3 class="part">12-3. AddUserRequest — 회원가입 요청</h3><div class="ex"><div class="lbl">💡 user/AddUserRequest.java</div><pre><span class="k">package</span> com.example.blog.user;
+
+<span class="k">import</span> lombok.<span class="t">Getter</span>;
+<span class="k">import</span> lombok.<span class="t">NoArgsConstructor</span>;
+<span class="k">import</span> lombok.<span class="t">Setter</span>;
+
+<span class="a">@NoArgsConstructor</span>
+<span class="a">@Getter</span>
+<span class="a">@Setter</span>
+<span class="k">public</span> <span class="k">class</span> <span class="t">AddUserRequest</span> {
+    <span class="k">private</span> <span class="t">String</span> username;
+    <span class="k">private</span> <span class="t">String</span> password;
+}</pre></div><h3 class="part">12-4. UserResponse — 응답 DTO</h3><div class="ex"><div class="lbl">💡 user/UserResponse.java</div><pre><span class="k">package</span> com.example.blog.user;
+
+<span class="k">import</span> java.time.<span class="t">LocalDateTime</span>;
+
+<span class="c">// 비밀번호를 뺀 회원 정보만 응답한다</span>
+<span class="k">public</span> <span class="k">record</span> <span class="f">UserResponse</span>(<span class="t">Long</span> id, <span class="t">String</span> username, <span class="t">String</span> role, <span class="t">LocalDateTime</span> createdAt) {
+
+    <span class="k">public</span> <span class="k">static</span> <span class="t">UserResponse</span> <span class="f">from</span>(<span class="t">User</span> user){
+        <span class="k">return</span> <span class="k">new</span> <span class="f">UserResponse</span>(user.<span class="f">getId</span>(), user.<span class="f">getUsername</span>(), user.<span class="f">getRole</span>(), user.<span class="f">getCreatedAt</span>());
+    }
+}</pre></div><div class="concept"><h3 class="blk">📖 왜 User를 그대로 응답하지 않나</h3><p><code>User</code> 엔티티를 그대로 JSON으로 보내면 <code>password</code>(암호화 값)까지 나간다. 응답 전용 <code>UserResponse</code>를 두면 <b>보여 줄 필드만</b> 고를 수 있다. <code>from(user)</code>처럼 변환 메서드를 DTO 안에 두면 <code>.map(UserResponse::from)</code>으로 짧게 쓸 수 있다.</p><table><thead><tr><th></th><th>AddUserRequest</th><th>UserResponse</th></tr></thead><tbody><tr><td>방향</td><td>요청 (React → 서버)</td><td>응답 (서버 → React)</td></tr><tr><td>형태</td><td>Lombok 클래스 (@Getter · @Setter)</td><td>record</td></tr><tr><td>필드</td><td>username · password</td><td>id · username · role · createdAt (<b>password 없음</b>)</td></tr></tbody></table></div></section><section class="module" id="c3m13"><h2><span class="num">13</span> SecurityConfig — 인가 규칙 · CORS · 401 JSON · 로그아웃</h2><div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>주소별로 누구나 / 로그인한 사람만 접근하도록 규칙을 정할 수 있다.</li><li>세션 쿠키를 주고받는 CORS 설정과 JSON 오류 응답을 만들 수 있다.</li></ul></div><h3 class="part">13-1. SecurityConfig</h3><div class="ex"><div class="lbl">💡 config/SecurityConfig.java</div><pre><span class="k">package</span> com.example.blog.config;
+
+<span class="k">import</span> org.springframework.context.annotation.<span class="t">Bean</span>;
+<span class="k">import</span> org.springframework.context.annotation.<span class="t">Configuration</span>;
+<span class="k">import</span> org.springframework.http.<span class="t">HttpMethod</span>;
+<span class="k">import</span> org.springframework.http.<span class="t">HttpStatus</span>;
+<span class="k">import</span> org.springframework.http.<span class="t">MediaType</span>;
+<span class="k">import</span> org.springframework.security.authentication.<span class="t">AuthenticationManager</span>;
+<span class="k">import</span> org.springframework.security.authentication.<span class="t">ProviderManager</span>;
+<span class="k">import</span> org.springframework.security.authentication.dao.<span class="t">DaoAuthenticationProvider</span>;
+<span class="k">import</span> org.springframework.security.config.annotation.web.builders.<span class="t">HttpSecurity</span>;
+<span class="k">import</span> org.springframework.security.config.annotation.web.configuration.<span class="t">EnableWebSecurity</span>;
+<span class="k">import</span> org.springframework.security.config.annotation.web.configurers.<span class="t">AbstractHttpConfigurer</span>;
+<span class="k">import</span> org.springframework.security.core.userdetails.<span class="t">UserDetailsService</span>;
+<span class="k">import</span> org.springframework.security.crypto.bcrypt.<span class="t">BCryptPasswordEncoder</span>;
+<span class="k">import</span> org.springframework.security.crypto.password.<span class="t">PasswordEncoder</span>;
+<span class="k">import</span> org.springframework.security.web.<span class="t">SecurityFilterChain</span>;
+<span class="k">import</span> org.springframework.security.web.context.<span class="t">HttpSessionSecurityContextRepository</span>;
+<span class="k">import</span> org.springframework.security.web.context.<span class="t">SecurityContextRepository</span>;
+<span class="k">import</span> org.springframework.web.cors.<span class="t">CorsConfiguration</span>;
+<span class="k">import</span> org.springframework.web.cors.<span class="t">CorsConfigurationSource</span>;
+<span class="k">import</span> org.springframework.web.cors.<span class="t">UrlBasedCorsConfigurationSource</span>;
+
+<span class="k">import</span> jakarta.servlet.http.<span class="t">HttpServletResponse</span>;
+<span class="k">import</span> java.io.<span class="t">IOException</span>;
+<span class="k">import</span> java.util.<span class="t">List</span>;
+
+<span class="a">@Configuration</span>
+<span class="a">@EnableWebSecurity</span>
+<span class="k">public</span> <span class="k">class</span> <span class="t">SecurityConfig</span> {
+
+    <span class="k">private</span> <span class="k">static</span> <span class="k">final</span> <span class="t">String</span> <span class="t">FRONTEND_ORIGIN</span> = <span class="s">&quot;http://localhost:5173&quot;</span>;
+
+    <span class="a">@Bean</span>
+    <span class="k">public</span> <span class="t">SecurityFilterChain</span> <span class="f">filterChain</span>(<span class="t">HttpSecurity</span> http) {
+        http
+                .<span class="f">csrf</span>(<span class="t">AbstractHttpConfigurer</span>::disable)                       <span class="c">// ① CSRF 끔</span>
+                .<span class="f">cors</span>(cors -&gt; cors.<span class="f">configurationSource</span>(<span class="f">corsConfigurationSource</span>()))  <span class="c">// ② CORS</span>
+                .<span class="f">formLogin</span>(<span class="t">AbstractHttpConfigurer</span>::disable)                  <span class="c">// ③ 기본 로그인 페이지 끔</span>
+                .<span class="f">httpBasic</span>(<span class="t">AbstractHttpConfigurer</span>::disable)
+                .<span class="f">securityContext</span>(sc -&gt; sc.<span class="f">securityContextRepository</span>(<span class="f">securityContextRepository</span>()))
+                .<span class="f">authorizeHttpRequests</span>(auth -&gt; auth                          <span class="c">// ④ 인가 규칙 (위에서부터)</span>
+                        .<span class="f">requestMatchers</span>(<span class="t">HttpMethod</span>.<span class="t">OPTIONS</span>, <span class="s">&quot;/**&quot;</span>).<span class="f">permitAll</span>()
+                        .<span class="f">requestMatchers</span>(<span class="s">&quot;/&quot;</span>, <span class="s">&quot;/error&quot;</span>).<span class="f">permitAll</span>()
+                        .<span class="f">requestMatchers</span>(<span class="s">&quot;/api/auth/login&quot;</span>, <span class="s">&quot;/api/signup&quot;</span>, <span class="s">&quot;/api/users&quot;</span>).<span class="f">permitAll</span>()
+                        .<span class="f">requestMatchers</span>(<span class="t">HttpMethod</span>.<span class="t">GET</span>, <span class="s">&quot;/api/posts/**&quot;</span>).<span class="f">permitAll</span>()
+                        .<span class="f">anyRequest</span>().<span class="f">authenticated</span>()
+                )
+                .<span class="f">exceptionHandling</span>(ex -&gt; ex                                  <span class="c">// ⑤ 실패 응답을 JSON으로</span>
+                        <span class="c">// 로그인 안 된 상태 → 401 JSON (로그인 페이지로 리다이렉트하지 않음)</span>
+                        .<span class="f">authenticationEntryPoint</span>((req, res, e) -&gt;
+                                <span class="f">writeJson</span>(res, <span class="t">HttpStatus</span>.<span class="t">UNAUTHORIZED</span>, <span class="s">&quot;로그인이 필요합니다.&quot;</span>))
+                        <span class="c">// 권한 부족 → 403 JSON</span>
+                        .<span class="f">accessDeniedHandler</span>((req, res, e) -&gt;
+                                <span class="f">writeJson</span>(res, <span class="t">HttpStatus</span>.<span class="t">FORBIDDEN</span>, <span class="s">&quot;권한이 없습니다.&quot;</span>))
+                )
+                .<span class="f">logout</span>(logout -&gt; logout                                     <span class="c">// ⑥ 로그아웃</span>
+                        .<span class="f">logoutUrl</span>(<span class="s">&quot;/api/auth/logout&quot;</span>)
+                        .<span class="f">invalidateHttpSession</span>(<span class="k">true</span>)
+                        .<span class="f">deleteCookies</span>(<span class="s">&quot;JSESSIONID&quot;</span>)
+                        .<span class="f">logoutSuccessHandler</span>((req, res, auth) -&gt;
+                                <span class="f">writeJson</span>(res, <span class="t">HttpStatus</span>.<span class="t">OK</span>, <span class="k">null</span>))
+                );
+        <span class="k">return</span> http.<span class="f">build</span>();
+    }
+
+    <span class="c">/** 로그인 시 인증 정보를 어디에 저장할지. 지금은 세션. */</span>
+    <span class="a">@Bean</span>
+    <span class="k">public</span> <span class="t">SecurityContextRepository</span> <span class="f">securityContextRepository</span>() {
+        <span class="k">return</span> <span class="k">new</span> <span class="f">HttpSessionSecurityContextRepository</span>();
+    }
+
+    <span class="c">/** 아이디 · 비밀번호를 검사하는 관리자 (15단원 AuthController가 사용) */</span>
+    <span class="a">@Bean</span>
+    <span class="k">public</span> <span class="t">AuthenticationManager</span> <span class="f">authenticationManager</span>(<span class="t">UserDetailsService</span> userDetailsService,
+                                                       <span class="t">PasswordEncoder</span> passwordEncoder) {
+        <span class="t">DaoAuthenticationProvider</span> provider = <span class="k">new</span> <span class="f">DaoAuthenticationProvider</span>(userDetailsService);
+        provider.<span class="f">setPasswordEncoder</span>(passwordEncoder);
+        <span class="k">return</span> <span class="k">new</span> <span class="f">ProviderManager</span>(provider);
+    }
+
+    <span class="a">@Bean</span>
+    <span class="k">public</span> <span class="t">PasswordEncoder</span> <span class="f">passwordEncoder</span>() {
+        <span class="k">return</span> <span class="k">new</span> <span class="f">BCryptPasswordEncoder</span>();
+    }
+
+    <span class="c">/** 세션 쿠키를 주고받으려면 allowCredentials=true 가 필요하다. */</span>
+    <span class="a">@Bean</span>
+    <span class="k">public</span> <span class="t">CorsConfigurationSource</span> <span class="f">corsConfigurationSource</span>() {
+        <span class="t">CorsConfiguration</span> config = <span class="k">new</span> <span class="f">CorsConfiguration</span>();
+        config.<span class="f">setAllowedOrigins</span>(<span class="t">List</span>.<span class="f">of</span>(<span class="t">FRONTEND_ORIGIN</span>));
+        config.<span class="f">setAllowedMethods</span>(<span class="t">List</span>.<span class="f">of</span>(<span class="s">&quot;GET&quot;</span>, <span class="s">&quot;POST&quot;</span>, <span class="s">&quot;PUT&quot;</span>, <span class="s">&quot;PATCH&quot;</span>, <span class="s">&quot;DELETE&quot;</span>, <span class="s">&quot;OPTIONS&quot;</span>));
+        config.<span class="f">setAllowedHeaders</span>(<span class="t">List</span>.<span class="f">of</span>(<span class="s">&quot;*&quot;</span>));
+        config.<span class="f">setAllowCredentials</span>(<span class="k">true</span>);
+        <span class="t">UrlBasedCorsConfigurationSource</span> source = <span class="k">new</span> <span class="f">UrlBasedCorsConfigurationSource</span>();
+        source.<span class="f">registerCorsConfiguration</span>(<span class="s">&quot;/api/**&quot;</span>, config);
+        <span class="k">return</span> source;
+    }
+
+    <span class="k">private</span> <span class="k">static</span> <span class="k">void</span> <span class="f">writeJson</span>(<span class="t">HttpServletResponse</span> res, <span class="t">HttpStatus</span> status, <span class="t">String</span> error) <span class="k">throws</span> <span class="t">IOException</span> {
+        res.<span class="f">setStatus</span>(status.<span class="f">value</span>());
+        res.<span class="f">setContentType</span>(<span class="t">MediaType</span>.<span class="t">APPLICATION_JSON_VALUE</span>);
+        res.<span class="f">setCharacterEncoding</span>(<span class="s">&quot;UTF-8&quot;</span>);
+        res.<span class="f">getWriter</span>().<span class="f">write</span>(error == <span class="k">null</span> ? <span class="s">&quot;{}&quot;</span> : <span class="s">&quot;{\&quot;error\&quot;:\&quot;&quot;</span> + error + <span class="s">&quot;\&quot;}&quot;</span>);
+    }
+}</pre></div><h3 class="part">13-2. 설정 하나씩 보기</h3><table><thead><tr><th>번호</th><th>설정</th><th>이유</th></tr></thead><tbody><tr><td>①</td><td><code>csrf(disable)</code></td><td>CSRF는 쿠키를 자동으로 보내는 점을 악용하는 공격을 막는 토큰이다. 수업에서는 Postman · React를 단순하게 하려고 끈다. <b>실서비스에서는 켜고</b> CSRF 토큰을 함께 보내는 것을 권장한다</td></tr><tr><td>②</td><td><code>cors(...)</code></td><td>Security 필터가 컨트롤러보다 먼저 동작하므로 CORS도 여기서 처리한다. 그래서 <code>PostController</code>의 <code>@CrossOrigin</code>은 지운다</td></tr><tr><td>③</td><td><code>formLogin · httpBasic disable</code></td><td>HTML 로그인 페이지 · 브라우저 팝업 대신 우리가 만든 JSON 로그인 API(15단원)를 쓴다</td></tr><tr><td>④</td><td><code>authorizeHttpRequests</code></td><td><b>위에서부터 처음 맞는 규칙</b>이 적용된다. 아래 표 참고</td></tr><tr><td>⑤</td><td><code>exceptionHandling</code></td><td>로그인 안 됨 → <code>401 {"error":"로그인이 필요합니다."}</code>, 권한 없음 → <code>403</code></td></tr><tr><td>⑥</td><td><code>logout</code></td><td><code>POST /api/auth/logout</code> → 세션 삭제 · 쿠키 삭제 · <code>200 {}</code>. 컨트롤러를 만들지 않아도 된다</td></tr></tbody></table><table><thead><tr><th>요청</th><th>규칙</th><th>결과</th></tr></thead><tbody><tr><td><span class="method m-get">GET</span> <code>/api/posts</code> · <code>/api/posts/1</code></td><td>GET <code>/api/posts/**</code> permitAll</td><td>누구나</td></tr><tr><td><span class="method m-post">POST</span> <code>/api/posts</code></td><td>anyRequest().authenticated()</td><td><b>로그인 필요</b> (아니면 401)</td></tr><tr><td><span class="method m-post">POST</span> <code>/api/signup</code> · <span class="method m-get">GET</span> <code>/api/users</code></td><td>permitAll</td><td>누구나</td></tr><tr><td><span class="method m-post">POST</span> <code>/api/auth/login</code></td><td>permitAll</td><td>누구나</td></tr><tr><td><span class="method m-get">GET</span> <code>/api/auth/me</code></td><td>anyRequest().authenticated()</td><td>로그인 필요</td></tr><tr><td>OPTIONS (모든 주소)</td><td>permitAll</td><td>브라우저의 CORS 사전 요청(preflight) 통과</td></tr></tbody></table><div class="concept"><h3 class="blk">📖 CORS + 쿠키 = allowCredentials</h3><p>브라우저는 다른 출처로 요청할 때 기본적으로 <b>쿠키를 보내지 않는다</b>. 쿠키를 보내려면 양쪽이 모두 허락해야 한다.</p><table><thead><tr><th>쪽</th><th>설정</th></tr></thead><tbody><tr><td>React (axios)</td><td><code>withCredentials: true</code> — 4부 17단원</td></tr><tr><td>Spring (CORS)</td><td><code>setAllowCredentials(true)</code> + <code>setAllowedOrigins(정확한 주소)</code></td></tr></tbody></table><div class="warn"><span class="lbl">⚠️ allowedOrigins에 * 불가</span> <code>allowCredentials(true)</code>일 때 <code>allowedOrigins("*")</code>는 쓸 수 없다(서버 시작 시 오류). <code>http://localhost:5173</code>처럼 정확히 적는다.</div></div><h3 class="part">13-3. PostController — @CrossOrigin 삭제</h3><div class="ex"><div class="lbl">💡 post/PostController.java — 클래스 위쪽</div><pre><span class="a">@RequestMapping</span>(<span class="s">&quot;/api/posts&quot;</span>)       <span class="c">// @CrossOrigin 줄 삭제</span>
+<span class="a">@RestController</span>
+<span class="k">public</span> <span class="k">class</span> <span class="t">PostController</span> {</pre></div><div class="note"><span class="lbl">💡 H2 콘솔도 막힌다 (선택)</span> Security를 넣으면 <code>/h2-console</code>도 <code>anyRequest().authenticated()</code>에 걸리고, 콘솔이 iframe을 써서 화면도 깨진다. 콘솔을 계속 쓰려면 아래 두 줄을 추가한다 (프로젝트 코드에는 없음, 개발용).<pre>        .<span class="f">requestMatchers</span>(<span class="s">&quot;/h2-console/**&quot;</span>).<span class="f">permitAll</span>()          <span class="c">// authorizeHttpRequests 안에</span>
+        ...
+        .<span class="f">headers</span>(h -&gt; h.<span class="f">frameOptions</span>(f -&gt; f.<span class="f">sameOrigin</span>()))      <span class="c">// http 설정에 추가</span></pre></div></section><section class="module" id="c3m14"><h2><span class="num">14</span> UserService · UserController — 회원가입 · 회원 목록</h2><div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>비밀번호를 BCrypt로 암호화해 회원을 저장할 수 있다.</li><li>잘못된 요청을 400 JSON으로 응답할 수 있다.</li></ul></div><h3 class="part">14-1. UserService</h3><div class="ex"><div class="lbl">💡 user/UserService.java</div><pre><span class="k">package</span> com.example.blog.user;
+
+<span class="k">import</span> lombok.<span class="t">RequiredArgsConstructor</span>;
+<span class="k">import</span> org.springframework.security.crypto.password.<span class="t">PasswordEncoder</span>;
+<span class="k">import</span> org.springframework.stereotype.<span class="t">Service</span>;
+
+<span class="a">@RequiredArgsConstructor</span>           <span class="c">// final 필드 생성자 자동 생성 → 주입</span>
+<span class="a">@Service</span>
+<span class="k">public</span> <span class="k">class</span> <span class="t">UserService</span> {
+    <span class="k">private</span> <span class="k">final</span> <span class="t">UserRepository</span> userRepository;
+    <span class="k">private</span> <span class="k">final</span> <span class="t">PasswordEncoder</span> passwordEncoder;     <span class="c">// 13단원 @Bean BCryptPasswordEncoder</span>
+
+    <span class="k">public</span> <span class="t">Long</span> <span class="f">save</span>(<span class="t">AddUserRequest</span> request){
+        <span class="c">// ① 빈 값 검사</span>
+        <span class="k">if</span>(request.<span class="f">getUsername</span>() == <span class="k">null</span> || request.<span class="f">getUsername</span>().<span class="f">isBlank</span>()
+                || request.<span class="f">getPassword</span>() == <span class="k">null</span> || request.<span class="f">getPassword</span>().<span class="f">isBlank</span>()){
+            <span class="k">throw</span> <span class="k">new</span> <span class="f">IllegalArgumentException</span>(<span class="s">&quot;아이디와 비밀번호를 입력하세요.&quot;</span>);
+        }
+        <span class="c">// ② 중복 검사</span>
+        <span class="k">if</span>(userRepository.<span class="f">existsByUsername</span>(request.<span class="f">getUsername</span>())){
+            <span class="k">throw</span> <span class="k">new</span> <span class="f">IllegalArgumentException</span>(<span class="s">&quot;이미 사용 중인 아이디입니다.&quot;</span>);
+        }
+        <span class="c">// ③ 암호화해서 저장 (기본 권한 USER)</span>
+        <span class="t">User</span> user = <span class="t">User</span>.<span class="f">builder</span>()
+                .<span class="f">username</span>(request.<span class="f">getUsername</span>())
+                .<span class="f">password</span>(passwordEncoder.<span class="f">encode</span>(request.<span class="f">getPassword</span>()))
+                .<span class="f">role</span>(<span class="s">&quot;USER&quot;</span>)
+                .<span class="f">build</span>();
+        <span class="k">return</span> userRepository.<span class="f">save</span>(user).<span class="f">getId</span>();
+    }
+}</pre></div><div class="concept"><h3 class="blk">📖 BCrypt — 되돌릴 수 없는 암호화</h3><p><code>passwordEncoder.encode("1234")</code>는 <code>$2a$10$Xk…</code> 같은 60자 문자열을 만든다. 같은 1234라도 매번 다른 값(솔트)이 나오고, <b>원래 비밀번호로 되돌릴 수 없다</b>. 로그인할 때는 되돌리는 대신 <code>matches(입력값, 저장값)</code>으로 비교한다 — 15단원에서 Security가 대신 해 준다.</p></div><h3 class="part">14-2. UserController</h3><div class="ex"><div class="lbl">💡 user/UserController.java</div><pre><span class="k">package</span> com.example.blog.user;
+
+<span class="k">import</span> lombok.<span class="t">RequiredArgsConstructor</span>;
+<span class="k">import</span> org.springframework.http.<span class="t">HttpStatus</span>;
+<span class="k">import</span> org.springframework.http.<span class="t">ResponseEntity</span>;
+<span class="k">import</span> org.springframework.web.bind.annotation.*;
+
+<span class="k">import</span> java.util.<span class="t">List</span>;
+<span class="k">import</span> java.util.<span class="t">Map</span>;
+
+<span class="a">@RequestMapping</span>(<span class="s">&quot;/api&quot;</span>)
+<span class="a">@RequiredArgsConstructor</span>
+<span class="a">@RestController</span>
+<span class="k">public</span> <span class="k">class</span> <span class="t">UserController</span> {
+    <span class="k">private</span> <span class="k">final</span> <span class="t">UserService</span> userService;
+    <span class="k">private</span> <span class="k">final</span> <span class="t">UserRepository</span> userRepository;
+
+    <span class="c">// 회원가입 → POST /api/signup</span>
+    <span class="a">@PostMapping</span>(<span class="s">&quot;/signup&quot;</span>)
+    <span class="k">public</span> <span class="t">ResponseEntity</span>&lt;?&gt; <span class="f">signup</span>(<span class="a">@RequestBody</span> <span class="t">AddUserRequest</span> request){
+        <span class="k">try</span>{
+            <span class="t">Long</span> id = userService.<span class="f">save</span>(request);
+            <span class="k">return</span> <span class="t">ResponseEntity</span>.<span class="f">status</span>(<span class="t">HttpStatus</span>.<span class="t">CREATED</span>).<span class="f">body</span>(<span class="t">Map</span>.<span class="f">of</span>(<span class="s">&quot;id&quot;</span>, id));   <span class="c">// 201 {&quot;id&quot;: 1}</span>
+        }<span class="k">catch</span> (<span class="t">IllegalArgumentException</span> e){
+            <span class="k">return</span> <span class="t">ResponseEntity</span>.<span class="f">badRequest</span>().<span class="f">body</span>(<span class="t">Map</span>.<span class="f">of</span>(<span class="s">&quot;error&quot;</span>, e.<span class="f">getMessage</span>()));  <span class="c">// 400 {&quot;error&quot;: &quot;...&quot;}</span>
+        }
+    }
+
+    <span class="c">// 회원 목록 → GET /api/users (비밀번호 제외)</span>
+    <span class="a">@GetMapping</span>(<span class="s">&quot;/users&quot;</span>)
+    <span class="k">public</span> <span class="t">List</span>&lt;<span class="t">UserResponse</span>&gt; <span class="f">list</span>(){
+        <span class="k">return</span> userRepository.<span class="f">findAll</span>().<span class="f">stream</span>()
+                .<span class="f">map</span>(<span class="t">UserResponse</span>::from)
+                .<span class="f">toList</span>();
+    }
+}</pre></div><table><thead><tr><th>코드</th><th>의미</th></tr></thead><tbody><tr><td><code>ResponseEntity&lt;?&gt;</code></td><td>상태 코드 · 본문을 직접 정한다. 성공/실패 본문 모양이 달라서 <code>?</code></td></tr><tr><td><code>Map.of(&quot;error&quot;, e.getMessage())</code></td><td><code>{"error":"이미 사용 중인 아이디입니다."}</code> — SecurityConfig의 401 응답과 같은 키 <code>error</code>를 써서 React가 한 가지 방법으로 읽는다</td></tr><tr><td><code>.map(UserResponse::from)</code></td><td><code>User</code> 목록 → <code>UserResponse</code> 목록 (비밀번호가 빠진다)</td></tr></tbody></table><div class="note"><span class="lbl">📌 @RequiredArgsConstructor</span> 1부 <code>PostController</code>는 생성자를 직접 썼고, 여기서는 Lombok이 <code>final</code> 필드로 생성자를 만들어 준다. 둘은 같은 <b>생성자 주입</b>이다.</div><div class="warn"><span class="lbl">⚠️ 회원 목록은 누구나 볼 수 있다</span> 지금 <code>/api/users</code>는 permitAll이라 로그인하지 않아도 회원 아이디를 모두 볼 수 있다. 학습용이며, 실서비스라면 관리자(ADMIN)만 보도록 막는다 (16단원 실습).</div></section><section class="module" id="c3m15"><h2><span class="num">15</span> auth 패키지 — 로그인 · 내 정보 API</h2><div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>DB의 회원을 Spring Security가 이해하는 UserDetails로 바꿀 수 있다.</li><li>AuthenticationManager로 아이디 · 비밀번호를 확인하고 인증 정보를 세션에 저장할 수 있다.</li><li>Authentication으로 현재 로그인한 사람을 꺼낼 수 있다.</li></ul></div><h3 class="part">15-1. CustomUserDetailsService</h3><div class="ex"><div class="lbl">💡 auth/CustomUserDetailsService.java</div><pre><span class="k">package</span> com.example.blog.auth;
+
+<span class="k">import</span> com.example.blog.user.<span class="t">User</span>;
+<span class="k">import</span> com.example.blog.user.<span class="t">UserRepository</span>;
+<span class="k">import</span> lombok.<span class="t">RequiredArgsConstructor</span>;
+<span class="k">import</span> org.springframework.security.core.userdetails.<span class="t">UserDetails</span>;
+<span class="k">import</span> org.springframework.security.core.userdetails.<span class="t">UserDetailsService</span>;
+<span class="k">import</span> org.springframework.security.core.userdetails.<span class="t">UsernameNotFoundException</span>;
+<span class="k">import</span> org.springframework.stereotype.<span class="t">Service</span>;
+
+<span class="c">/**
+ * DB의 User 를 Spring Security 가 이해하는 UserDetails 로 변환한다.
+ */</span>
+<span class="a">@RequiredArgsConstructor</span>
+<span class="a">@Service</span>
+<span class="k">public</span> <span class="k">class</span> <span class="t">CustomUserDetailsService</span> <span class="k">implements</span> <span class="t">UserDetailsService</span> {
+    <span class="k">private</span> <span class="k">final</span> <span class="t">UserRepository</span> userRepository;
+
+    <span class="a">@Override</span>
+    <span class="k">public</span> <span class="t">UserDetails</span> <span class="f">loadUserByUsername</span>(<span class="t">String</span> username) <span class="k">throws</span> <span class="t">UsernameNotFoundException</span> {
+        <span class="t">User</span> user = userRepository.<span class="f">findByUsername</span>(username)
+                .<span class="f">orElseThrow</span>(() -&gt; <span class="k">new</span> <span class="f">UsernameNotFoundException</span>(username));
+        <span class="k">return</span> org.springframework.security.core.userdetails.<span class="t">User</span>   <span class="c">// 이름이 같은 Security의 User</span>
+                .<span class="f">withUsername</span>(user.<span class="f">getUsername</span>())
+                .<span class="f">password</span>(user.<span class="f">getPassword</span>())       <span class="c">// 암호화된 값</span>
+                .<span class="f">roles</span>(user.<span class="f">getRole</span>())              <span class="c">// &quot;USER&quot; → 권한 ROLE_USER</span>
+                .<span class="f">build</span>();
+    }
+}</pre></div><div class="note"><span class="lbl">💡 User가 두 개</span> 우리 엔티티 <code>com.example.blog.user.User</code>와 Security의 <code>org.springframework.security.core.userdetails.User</code>는 이름이 같다. 그래서 Security 쪽은 패키지 이름까지 전부 적었다.</div><h3 class="part">15-2. LoginRequest</h3><div class="ex"><div class="lbl">💡 auth/LoginRequest.java</div><pre><span class="k">package</span> com.example.blog.auth;
+
+<span class="k">public</span> <span class="k">record</span> <span class="f">LoginRequest</span>(<span class="t">String</span> username, <span class="t">String</span> password) {
+}</pre></div><h3 class="part">15-3. AuthController — 로그인 · 내 정보</h3><div class="ex"><div class="lbl">💡 auth/AuthController.java</div><pre><span class="k">package</span> com.example.blog.auth;
+
+<span class="k">import</span> com.example.blog.user.<span class="t">UserRepository</span>;
+<span class="k">import</span> com.example.blog.user.<span class="t">UserResponse</span>;
+<span class="k">import</span> jakarta.servlet.http.<span class="t">HttpServletRequest</span>;
+<span class="k">import</span> jakarta.servlet.http.<span class="t">HttpServletResponse</span>;
+<span class="k">import</span> lombok.<span class="t">RequiredArgsConstructor</span>;
+<span class="k">import</span> org.springframework.http.<span class="t">HttpStatus</span>;
+<span class="k">import</span> org.springframework.http.<span class="t">ResponseEntity</span>;
+<span class="k">import</span> org.springframework.security.authentication.<span class="t">AuthenticationManager</span>;
+<span class="k">import</span> org.springframework.security.authentication.<span class="t">UsernamePasswordAuthenticationToken</span>;
+<span class="k">import</span> org.springframework.security.core.<span class="t">Authentication</span>;
+<span class="k">import</span> org.springframework.security.core.<span class="t">AuthenticationException</span>;
+<span class="k">import</span> org.springframework.security.core.context.<span class="t">SecurityContext</span>;
+<span class="k">import</span> org.springframework.security.core.context.<span class="t">SecurityContextHolder</span>;
+<span class="k">import</span> org.springframework.security.web.context.<span class="t">SecurityContextRepository</span>;
+<span class="k">import</span> org.springframework.web.bind.annotation.*;
+
+<span class="k">import</span> java.util.<span class="t">Map</span>;
+
+<span class="c">/**
+ * 로그인 / 현재 사용자 조회 API.
+ * 로그아웃은 SecurityConfig 의 logout 설정(POST /api/auth/logout)이 처리한다.
+ */</span>
+<span class="a">@RequestMapping</span>(<span class="s">&quot;/api/auth&quot;</span>)
+<span class="a">@RequiredArgsConstructor</span>
+<span class="a">@RestController</span>
+<span class="k">public</span> <span class="k">class</span> <span class="t">AuthController</span> {
+    <span class="k">private</span> <span class="k">final</span> <span class="t">AuthenticationManager</span> authenticationManager;
+    <span class="k">private</span> <span class="k">final</span> <span class="t">SecurityContextRepository</span> securityContextRepository;
+    <span class="k">private</span> <span class="k">final</span> <span class="t">UserRepository</span> userRepository;
+
+    <span class="a">@PostMapping</span>(<span class="s">&quot;/login&quot;</span>)
+    <span class="k">public</span> <span class="t">ResponseEntity</span>&lt;?&gt; <span class="f">login</span>(<span class="a">@RequestBody</span> <span class="t">LoginRequest</span> request,
+                                   <span class="t">HttpServletRequest</span> httpRequest,
+                                   <span class="t">HttpServletResponse</span> httpResponse) {
+        <span class="c">// ① 아이디 · 비밀번호 확인</span>
+        <span class="t">Authentication</span> authentication;
+        <span class="k">try</span> {
+            authentication = authenticationManager.<span class="f">authenticate</span>(
+                    <span class="t">UsernamePasswordAuthenticationToken</span>.<span class="f">unauthenticated</span>(request.<span class="f">username</span>(), request.<span class="f">password</span>()));
+        } <span class="k">catch</span> (<span class="t">AuthenticationException</span> e) {
+            <span class="k">return</span> <span class="t">ResponseEntity</span>.<span class="f">status</span>(<span class="t">HttpStatus</span>.<span class="t">UNAUTHORIZED</span>)
+                    .<span class="f">body</span>(<span class="t">Map</span>.<span class="f">of</span>(<span class="s">&quot;error&quot;</span>, <span class="s">&quot;아이디 또는 비밀번호가 올바르지 않습니다.&quot;</span>));
+        }
+
+        <span class="c">// ② 세션 고정 공격 방지: 로그인 전 세션이 있었다면 세션 ID를 새로 발급</span>
+        <span class="k">if</span> (httpRequest.<span class="f">getSession</span>(<span class="k">false</span>) != <span class="k">null</span>) {
+            httpRequest.<span class="f">changeSessionId</span>();
+        }
+        <span class="c">// ③ 인증 정보를 SecurityContext 에 담고 세션에 저장 (세션 방식의 핵심)</span>
+        <span class="t">SecurityContext</span> context = <span class="t">SecurityContextHolder</span>.<span class="f">createEmptyContext</span>();
+        context.<span class="f">setAuthentication</span>(authentication);
+        <span class="t">SecurityContextHolder</span>.<span class="f">setContext</span>(context);
+        securityContextRepository.<span class="f">saveContext</span>(context, httpRequest, httpResponse);
+        <span class="c">// ④ 로그인한 회원 정보 응답</span>
+        <span class="k">return</span> <span class="t">ResponseEntity</span>.<span class="f">ok</span>(<span class="f">findUser</span>(authentication.<span class="f">getName</span>()));
+    }
+
+    <span class="c">// 내 정보 → GET /api/auth/me (로그인 안 했으면 SecurityConfig가 401)</span>
+    <span class="a">@GetMapping</span>(<span class="s">&quot;/me&quot;</span>)
+    <span class="k">public</span> <span class="t">UserResponse</span> <span class="f">me</span>(<span class="t">Authentication</span> authentication) {
+        <span class="k">return</span> <span class="f">findUser</span>(authentication.<span class="f">getName</span>());
+    }
+
+    <span class="k">private</span> <span class="t">UserResponse</span> <span class="f">findUser</span>(<span class="t">String</span> username) {
+        <span class="k">return</span> userRepository.<span class="f">findByUsername</span>(username)
+                .<span class="f">map</span>(<span class="t">UserResponse</span>::from)
+                .<span class="f">orElseThrow</span>();
+    }
+}</pre></div><div class="concept"><h3 class="blk">📖 login()이 하는 일</h3><div class="flow"><span class="box">LoginRequest</span><span class="arr">→</span><span class="box">AuthenticationManager<br><small>.authenticate()</small></span><span class="arr">→</span><span class="box">CustomUserDetailsService<br><small>DB에서 회원 조회</small></span><span class="arr">→</span><span class="box">PasswordEncoder<br><small>matches() 비교</small></span><span class="arr">→</span><span class="box">성공 → Authentication</span></div><div class="flow"><span class="box">SecurityContext에 담기</span><span class="arr">→</span><span class="box">SecurityContextRepository<br><small>.saveContext()</small></span><span class="arr">→</span><span class="box">HttpSession에 저장</span><span class="arr">→</span><span class="box">Set-Cookie: JSESSIONID</span></div><table><thead><tr><th>코드</th><th>의미</th></tr></thead><tbody><tr><td><code>UsernamePasswordAuthenticationToken.unauthenticated(…)</code></td><td>“아직 확인 안 된” 아이디 · 비밀번호 묶음</td></tr><tr><td><code>authenticationManager.authenticate()</code></td><td>13단원 Bean — 회원 조회 + 비밀번호 비교. 틀리면 <code>AuthenticationException</code></td></tr><tr><td><code>changeSessionId()</code></td><td>로그인 전에 쓰던 세션 번호를 새 번호로 바꾼다. 누군가 미리 심어 둔 세션 번호로 로그인되는 <b>세션 고정 공격</b>을 막는다</td></tr><tr><td><code>saveContext(…)</code></td><td>인증 정보를 세션에 저장 → 다음 요청부터 Security가 세션에서 꺼내 “로그인됨”으로 처리</td></tr><tr><td><code>Authentication authentication</code> (me)</td><td>Security가 현재 로그인한 사람을 넣어 준다. <code>getName()</code> → 아이디</td></tr><tr><td>같은 실패 문구</td><td>아이디가 없는지 비밀번호가 틀렸는지 알려 주지 않는다 (아이디 존재 여부 노출 방지)</td></tr></tbody></table></div><div class="note"><span class="lbl">📌 formLogin을 쓰지 않는 이유</span> 기본 formLogin은 <code>username=..&amp;password=..</code> 형식의 폼 데이터를 받고 성공하면 페이지를 <b>리다이렉트</b>한다. React는 JSON으로 보내고 JSON 응답을 받아야 하므로 로그인 API를 직접 만들었다.</div></section><section class="module" id="c3m16"><h2><span class="num">16</span> Postman으로 회원 · 로그인 테스트</h2><div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>회원가입 · 회원 목록 · 로그인 · 내 정보 · 로그아웃을 Postman으로 확인할 수 있다.</li><li>Postman 쿠키 저장소로 세션 쿠키가 오가는 모습을 확인할 수 있다.</li></ul></div><h3 class="part">16-1. 요청 순서</h3><p>1부에서 만든 <code>BoardWeb</code> 컬렉션에 <code>회원</code> 폴더를 만들고 아래 순서대로 요청을 저장한다. 서버를 막 켠 상태(회원 없음)에서 시작한다.</p><table><thead><tr><th>#</th><th>요청</th><th>본문 (raw · JSON)</th><th>기대 결과</th></tr></thead><tbody><tr><td>1</td><td><span class="method m-post">POST</span> <code>/api/signup</code></td><td><code>{&quot;username&quot;:&quot;hong&quot;,&quot;password&quot;:&quot;1234&quot;}</code></td><td><code>201</code> <code>{"id":1}</code></td></tr><tr><td>2</td><td><span class="method m-post">POST</span> <code>/api/signup</code></td><td>1번과 같음</td><td><code>400</code> <code>{"error":"이미 사용 중인 아이디입니다."}</code></td></tr><tr><td>3</td><td><span class="method m-post">POST</span> <code>/api/signup</code></td><td><code>{&quot;username&quot;:&quot;&quot;,&quot;password&quot;:&quot;&quot;}</code></td><td><code>400</code> <code>{"error":"아이디와 비밀번호를 입력하세요."}</code></td></tr><tr><td>4</td><td><span class="method m-get">GET</span> <code>/api/users</code></td><td>—</td><td><code>200</code> 회원 배열 (<b>password 없음</b>)</td></tr><tr><td>5</td><td><span class="method m-get">GET</span> <code>/api/auth/me</code></td><td>—</td><td><code>401</code> <code>{"error":"로그인이 필요합니다."}</code></td></tr><tr><td>6</td><td><span class="method m-post">POST</span> <code>/api/posts</code></td><td><code>{&quot;title&quot;:&quot;로그인 전&quot;,&quot;content&quot;:&quot;...&quot;}</code></td><td><code>401</code> — 이제 글 등록은 로그인 필요</td></tr><tr><td>7</td><td><span class="method m-post">POST</span> <code>/api/auth/login</code></td><td><code>{&quot;username&quot;:&quot;hong&quot;,&quot;password&quot;:&quot;0000&quot;}</code></td><td><code>401</code> <code>{"error":"아이디 또는 비밀번호가 올바르지 않습니다."}</code></td></tr><tr><td>8</td><td><span class="method m-post">POST</span> <code>/api/auth/login</code></td><td><code>{&quot;username&quot;:&quot;hong&quot;,&quot;password&quot;:&quot;1234&quot;}</code></td><td><code>200</code> 회원 정보 + 쿠키 <code>JSESSIONID</code></td></tr><tr><td>9</td><td><span class="method m-get">GET</span> <code>/api/auth/me</code></td><td>—</td><td><code>200</code> hong 정보 (쿠키가 자동으로 감)</td></tr><tr><td>10</td><td><span class="method m-post">POST</span> <code>/api/posts</code></td><td><code>{&quot;title&quot;:&quot;가입인사&quot;,&quot;content&quot;:&quot;반갑습니다&quot;}</code></td><td><code>201</code></td></tr><tr><td>11</td><td><span class="method m-post">POST</span> <code>/api/auth/logout</code></td><td>—</td><td><code>200</code> <code>{}</code></td></tr><tr><td>12</td><td><span class="method m-get">GET</span> <code>/api/auth/me</code></td><td>—</td><td><code>401</code> — 세션이 사라짐</td></tr></tbody></table><div class="ex"><div class="lbl">💡 8. 로그인 성공 — 응답</div><pre><span class="k">POST</span> <span class="s">{{baseUrl}}/api/auth/login</span>
+<span class="t">Content-Type</span>: application/json
+
+{ <span class="s">&quot;username&quot;</span>: <span class="s">&quot;hong&quot;</span>, <span class="s">&quot;password&quot;</span>: <span class="s">&quot;1234&quot;</span> }
+
+→ <span class="n">200</span> OK
+<span class="t">Set-Cookie</span>: JSESSIONID=8C1F0E5A9B…; Path=/; HttpOnly
+
+{ <span class="s">&quot;id&quot;</span>: <span class="n">1</span>, <span class="s">&quot;username&quot;</span>: <span class="s">&quot;hong&quot;</span>, <span class="s">&quot;role&quot;</span>: <span class="s">&quot;USER&quot;</span>, <span class="s">&quot;createdAt&quot;</span>: <span class="s">&quot;2026-12-06T20:15:30.123456&quot;</span> }</pre></div><div class="ex"><div class="lbl">💡 4. 회원 목록 — 응답</div><pre>[
+  { <span class="s">&quot;id&quot;</span>: <span class="n">1</span>, <span class="s">&quot;username&quot;</span>: <span class="s">&quot;hong&quot;</span>, <span class="s">&quot;role&quot;</span>: <span class="s">&quot;USER&quot;</span>, <span class="s">&quot;createdAt&quot;</span>: <span class="s">&quot;2026-12-06T20:14:02.517331&quot;</span> }
+]</pre></div><h3 class="part">16-2. 쿠키 확인하기</h3><table><thead><tr><th>어디서</th><th>보는 법</th></tr></thead><tbody><tr><td>응답의 쿠키</td><td>8번 요청 응답 영역의 <b>Cookies</b> 탭 → <code>JSESSIONID</code> · Domain <code>localhost</code> · HttpOnly</td></tr><tr><td>Postman 쿠키 저장소</td><td><b>Send</b> 버튼 아래 <b>Cookies</b> 링크 → <code>localhost</code> → <code>JSESSIONID</code>. 같은 도메인으로 가는 다음 요청에 <b>자동으로</b> 붙는다</td></tr><tr><td>요청에 붙었는지</td><td>9번 요청 후 아래쪽 <b>Console</b>(Ctrl+Alt+C) → Request Headers의 <code>Cookie: JSESSIONID=…</code></td></tr></tbody></table><div class="note"><span class="lbl">💡 로그인 안 한 상태 만들기</span> 쿠키 저장소에서 <code>JSESSIONID</code>를 지우거나(✕) 서버를 재시작하면 로그인이 풀린다. 서버 재시작 시 세션(메모리)과 H2 데이터가 모두 사라지므로 <b>1번 회원가입부터 다시</b> 해야 한다.</div><h3 class="part">16-3. 자동 검사 스크립트</h3><div class="ex"><div class="lbl">💡 8. 로그인 — Scripts › Post-response</div><pre>pm.<span class="f">test</span>(<span class="s">&quot;로그인 성공 200&quot;</span>, () =&gt; pm.response.to.have.<span class="f">status</span>(<span class="n">200</span>));
+
+pm.<span class="f">test</span>(<span class="s">&quot;세션 쿠키 발급&quot;</span>, () =&gt; {
+  pm.<span class="f">expect</span>(pm.cookies.<span class="f">has</span>(<span class="s">&quot;JSESSIONID&quot;</span>)).to.be.<span class="k">true</span>;
+});
+
+pm.<span class="f">test</span>(<span class="s">&quot;비밀번호는 응답에 없다&quot;</span>, () =&gt; {
+  <span class="k">const</span> body = pm.response.<span class="f">json</span>();
+  pm.<span class="f">expect</span>(body.username).to.<span class="f">eql</span>(<span class="s">&quot;hong&quot;</span>);
+  pm.<span class="f">expect</span>(body).to.not.have.<span class="f">property</span>(<span class="s">&quot;password&quot;</span>);
+});</pre></div><div class="note"><span class="lbl">💡 Run collection 순서</span> <b>Run collection</b>으로 1~12번을 순서대로 돌리면 회원가입부터 로그아웃까지 한 번에 검사된다. 단, 1번은 처음 한 번만 201이므로 서버를 재시작한 직후에 돌린다.</div><h3 class="part">16-4. 자주 나는 오류</h3><table><thead><tr><th>증상</th><th>원인</th><th>해결</th></tr></thead><tbody><tr><td>로그인 200인데 me가 401</td><td>요청 <b>Settings</b> 탭의 <b>Disable cookie jar</b>가 켜짐 ·주소를 <code>localhost</code>와 <code>127.0.0.1</code>로 섞어 씀 (쿠키는 도메인별)</td><td><code>{{baseUrl}}</code> 하나로 통일 · Cookies 저장소 확인</td></tr><tr><td>모든 요청 401 · 로그에 generated password</td><td>SecurityConfig가 적용 안 됨 (패키지 위치 · <code>@Configuration</code> 누락)</td><td><code>com.example.blog</code> 아래 <code>config</code> 패키지에 두기</td></tr><tr><td>회원가입 403 또는 401</td><td>CSRF가 켜져 있음 · <code>/api/signup</code>을 permitAll에 안 넣음</td><td>13단원 ①, ④ 확인</td></tr><tr><td><code>createdAt</code>이 null</td><td><code>@EnableJpaAuditing</code> 누락</td><td>12단원 BlogApplication</td></tr><tr><td>로그인 시 500 · <code>There is no PasswordEncoder</code></td><td><code>PasswordEncoder</code> Bean 없음</td><td>13단원 <code>passwordEncoder()</code></td></tr></tbody></table><div class="lab"><div class="lbl">✍️ 실습</div><h4>회원 목록은 관리자만 보게 하기</h4><p><code>/api/users</code>를 permitAll에서 빼고 <b>ADMIN</b> 권한만 볼 수 있게 바꿔 보자. hong으로 로그인해서 요청하면 <code>403 {"error":"권한이 없습니다."}</code>가 나와야 한다.</p><details><summary>힌트 보기</summary><pre>        .<span class="f">requestMatchers</span>(<span class="s">&quot;/api/auth/login&quot;</span>, <span class="s">&quot;/api/signup&quot;</span>).<span class="f">permitAll</span>()
+        .<span class="f">requestMatchers</span>(<span class="s">&quot;/api/users&quot;</span>).<span class="f">hasRole</span>(<span class="s">&quot;ADMIN&quot;</span>)     <span class="c">// role 컬럼 &quot;ADMIN&quot; → ROLE_ADMIN</span></pre><p>H2 콘솔에서 <code>UPDATE USERS SET ROLE = 'ADMIN' WHERE USERNAME = 'hong';</code>로 권한을 바꾼 뒤 <b>다시 로그인</b>하면 200이 나온다 (권한은 로그인할 때 세션에 저장되기 때문).</p></details></div></section><div class="pnav"><button class="pn" data-go="2">← 2부 게시글 화면 (React)</button><button class="pn next" data-go="4">4부 회원 화면 (React) →</button></div></div>
+<div class="panel" id="c4" data-ch="4"><div class="chapter"><div class="eye">PART 4 · 단원 17~22</div><h2>4부. 회원 화면 — 회원가입 · 로그인 · 로그인 상태</h2><p>api.ts 완성 · authApi → AuthContext · AuthProvider → 회원가입 · 로그인 화면 → Header · RequireAuth · 글쓰기 보호 → 실행 확인</p></div><nav class="toc"><h2>📚 4부. 회원 화면 — 회원가입 · 로그인 · 로그인 상태 목차</h2><ol start="17"><li><a href="#c4m17">api.ts 완성 · authApi.ts</a></li><li><a href="#c4m18">로그인 상태 — AuthContext · AuthProvider</a></li><li><a href="#c4m19">Signup.tsx — 회원가입 화면</a></li><li><a href="#c4m20">Login.tsx — 로그인 화면</a></li><li><a href="#c4m21">Header · RequireAuth · App — 로그인 상태를 화면에 반영</a></li><li><a href="#c4m22">실행 확인 · 자주 나는 오류 · 더 해 보기</a></li></ol></nav><section class="module" id="c4m17"><h2><span class="num">17</span> api.ts 완성 · authApi.ts</h2><div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>axios가 세션 쿠키를 함께 보내도록 설정할 수 있다.</li><li>인증 API 호출을 한 파일(authApi)에 모을 수 있다.</li></ul></div><h3 class="part">17-1. api.ts — withCredentials · 오류 처리 (완성)</h3><div class="ex"><div class="lbl">💡 src/api/api.ts — 완성</div><pre><span class="k">import</span> axios <span class="k">from</span> <span class="s">&quot;axios&quot;</span>;
+
+<span class="c">// .env 가 없어서 VITE_API_URL 이 비어 있으면 &quot;undefined/api&quot; 로 요청이 가서</span>
+<span class="c">// Vite 의 index.html 이 응답으로 돌아온다. 이를 막기 위해 기본값을 둔다.</span>
+<span class="k">const</span> <span class="t">API_URL</span> = <span class="k">import</span>.meta.env.<span class="t">VITE_API_URL</span> ?? <span class="s">&quot;http://localhost:8080&quot;</span>;
+
+<span class="k">const</span> api = axios.<span class="f">create</span>({
+  baseURL: <span class="s">`${API_URL}/api`</span>,
+  <span class="c">// 세션 쿠키(JSESSIONID)를 함께 보내기 위해 필요.</span>
+  <span class="c">// JWT 로 바꾸면 이 옵션 대신 Authorization 헤더를 붙이는 인터셉터를 추가하면 된다.</span>
+  withCredentials: <span class="k">true</span>,
+});
+
+<span class="c">// 에러 처리 — 서버가 보낸 {&quot;error&quot;: &quot;...&quot;} 를 먼저 읽는다</span>
+<span class="k">export</span> <span class="k">function</span> <span class="f">getErrorMessage</span>(err: unknown): string{
+  <span class="k">if</span>(axios.<span class="f">isAxiosError</span>(err)){
+    <span class="k">return</span> err.response?.data?.error ?? err.response?.data?.message ?? err.message;
+  }
+  <span class="k">return</span> <span class="s">&quot;알 수 없는 오류가 발생했습니다.&quot;</span>
+}
+
+<span class="c">// 401(로그인 필요)인지 확인</span>
+<span class="k">export</span> <span class="k">function</span> <span class="f">isUnauthorized</span>(err: unknown): boolean{
+  <span class="k">return</span> axios.<span class="f">isAxiosError</span>(err) &amp;&amp; err.response?.status === <span class="n">401</span>;
+}
+
+<span class="k">export</span> <span class="k">default</span> api;</pre></div><table><thead><tr><th>바뀐 곳</th><th>이유</th></tr></thead><tbody><tr><td><code>withCredentials: true</code></td><td>다른 출처(8080)로 요청할 때도 <b>쿠키를 보내고, 응답의 Set-Cookie를 저장</b>한다. 없으면 로그인해도 다음 요청에 쿠키가 안 가서 계속 401</td></tr><tr><td><code>data?.error</code></td><td>3부 서버의 오류 응답 키가 <code>error</code>다 (<code>{"error":"이미 사용 중인 아이디입니다."}</code>)</td></tr><tr><td><code>isUnauthorized()</code></td><td>글쓰기에서 401이면 로그인 화면으로 보내기 위해 (21단원)</td></tr></tbody></table><h3 class="part">17-2. authApi.ts — 타입 · 인증 API</h3><div class="ex"><div class="lbl">💡 src/auth/authApi.ts</div><pre><span class="k">import</span> api <span class="k">from</span> <span class="s">&quot;../api/api&quot;</span>;
+
+<span class="c">// 서버 UserResponse 와 같은 모양</span>
+<span class="k">export</span> <span class="k">interface</span> <span class="t">User</span> {
+  id: number;
+  username: string;
+  role: string;
+  createdAt: string;      <span class="c">// LocalDateTime → &quot;2026-12-06T20:15:30.123&quot; 문자열</span>
+}
+
+<span class="c">// 로그인 · 회원가입 요청 본문</span>
+<span class="k">export</span> <span class="k">interface</span> <span class="t">LoginForm</span> {
+  username: string;
+  password: string;
+}
+
+<span class="c">// 인증 관련 API 호출은 이 파일에만 모아 둔다. (JWT 전환 시 여기와 api.ts 만 수정)</span>
+<span class="k">export</span> <span class="k">const</span> authApi = {
+  login: (form: <span class="t">LoginForm</span>) =&gt; api.post&lt;<span class="t">User</span>&gt;(<span class="s">&quot;/auth/login&quot;</span>, form).<span class="f">then</span>(res =&gt; res.data),
+  logout: () =&gt; api.<span class="f">post</span>(<span class="s">&quot;/auth/logout&quot;</span>),
+  signup: (form: <span class="t">LoginForm</span>) =&gt; api.post&lt;{ id: number }&gt;(<span class="s">&quot;/signup&quot;</span>, form).<span class="f">then</span>(res =&gt; res.data),
+  me: () =&gt; api.get&lt;<span class="t">User</span>&gt;(<span class="s">&quot;/auth/me&quot;</span>).<span class="f">then</span>(res =&gt; res.data),
+};</pre></div><table><thead><tr><th>함수</th><th>API</th><th>돌려주는 값</th></tr></thead><tbody><tr><td><code>authApi.signup(form)</code></td><td><span class="method m-post">POST</span> <code>/api/signup</code></td><td><code>{ id }</code></td></tr><tr><td><code>authApi.login(form)</code></td><td><span class="method m-post">POST</span> <code>/api/auth/login</code></td><td><code>User</code> + 쿠키 저장</td></tr><tr><td><code>authApi.me()</code></td><td><span class="method m-get">GET</span> <code>/api/auth/me</code></td><td><code>User</code> (로그인 안 했으면 401 오류)</td></tr><tr><td><code>authApi.logout()</code></td><td><span class="method m-post">POST</span> <code>/api/auth/logout</code></td><td>—</td></tr></tbody></table><div class="note"><span class="lbl">💡 .then(res => res.data)</span> 화면에서는 응답 전체가 아니라 <b>본문만</b> 필요하다. 여기서 꺼내 두면 화면 코드가 <code>const user = await authApi.login(form)</code>처럼 짧아진다.</div></section><section class="module" id="c4m18"><h2><span class="num">18</span> 로그인 상태 — AuthContext · AuthProvider</h2><div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>Context로 로그인한 사용자 정보를 모든 화면에서 함께 쓸 수 있다.</li><li>새로고침해도 /api/auth/me로 로그인 상태를 되살릴 수 있다.</li></ul></div><div class="concept"><h3 class="blk">📖 왜 Context?</h3><p>로그인한 사용자 정보는 <b>Header</b>(아이디 · 로그아웃 버튼), <b>Login</b>(로그인 후 저장), <b>RequireAuth</b>(글쓰기 보호)가 모두 필요하다. props로 하나하나 넘기는 대신 <b>Context</b>에 두면 어느 컴포넌트에서든 <code>useAuth()</code> 한 줄로 꺼낸다.</p><div class="flow"><span class="box">AuthProvider<br><small>user · login · logout</small></span><span class="arr">→</span><span class="box">AuthContext (통로)</span><span class="arr">→</span><span class="box">useAuth()<br><small>Header · Login · RequireAuth</small></span></div></div><h3 class="part">18-1. AuthContext.ts — 통로와 useAuth()</h3><div class="ex"><div class="lbl">💡 src/auth/AuthContext.ts</div><pre><span class="k">import</span> { createContext, useContext } <span class="k">from</span> <span class="s">&quot;react&quot;</span>;
+<span class="k">import</span> <span class="k">type</span> { <span class="t">LoginForm</span>, <span class="t">User</span> } <span class="k">from</span> <span class="s">&quot;./authApi&quot;</span>;
+
+<span class="k">export</span> <span class="k">interface</span> <span class="t">AuthContextValue</span> {
+  user: <span class="t">User</span> | <span class="k">null</span>;                            <span class="c">// 로그인 안 했으면 null</span>
+  loading: boolean;                             <span class="c">// 처음 me 확인 중이면 true</span>
+  login: (form: <span class="t">LoginForm</span>) =&gt; <span class="t">Promise</span>&lt;void&gt;;
+  logout: () =&gt; <span class="t">Promise</span>&lt;void&gt;;
+}
+
+<span class="k">export</span> <span class="k">const</span> <span class="t">AuthContext</span> = createContext&lt;<span class="t">AuthContextValue</span> | <span class="k">null</span>&gt;(<span class="k">null</span>);
+
+<span class="k">export</span> <span class="k">function</span> <span class="f">useAuth</span>(): <span class="t">AuthContextValue</span> {
+  <span class="k">const</span> ctx = <span class="f">useContext</span>(<span class="t">AuthContext</span>);
+  <span class="k">if</span> (!ctx) <span class="k">throw</span> <span class="k">new</span> <span class="f">Error</span>(<span class="s">&quot;useAuth 는 AuthProvider 안에서만 사용할 수 있습니다.&quot;</span>);
+  <span class="k">return</span> ctx;
+}</pre></div><h3 class="part">18-2. AuthProvider.tsx — me · login · logout</h3><div class="ex"><div class="lbl">💡 src/auth/AuthProvider.tsx</div><pre><span class="k">import</span> { useCallback, useEffect, useState, <span class="k">type</span> <span class="t">ReactNode</span> } <span class="k">from</span> <span class="s">&quot;react&quot;</span>;
+<span class="k">import</span> { authApi, <span class="k">type</span> <span class="t">LoginForm</span>, <span class="k">type</span> <span class="t">User</span> } <span class="k">from</span> <span class="s">&quot;./authApi&quot;</span>;
+<span class="k">import</span> { <span class="t">AuthContext</span> } <span class="k">from</span> <span class="s">&quot;./AuthContext&quot;</span>;
+
+<span class="k">const</span> <span class="t">AuthProvider</span> = ({ children }: { children: <span class="t">ReactNode</span> }) =&gt; {
+  <span class="k">const</span> [user, setUser] = useState&lt;<span class="t">User</span> | <span class="k">null</span>&gt;(<span class="k">null</span>);
+  <span class="k">const</span> [loading, setLoading] = <span class="f">useState</span>(<span class="k">true</span>);
+
+  <span class="c">// 새로고침해도 세션이 살아 있으면 로그인 상태를 복원</span>
+  <span class="f">useEffect</span>(() =&gt; {
+    authApi.<span class="f">me</span>()
+      .<span class="f">then</span>(setUser)                    <span class="c">// 200 → 로그인 상태</span>
+      .<span class="k">catch</span>(() =&gt; <span class="f">setUser</span>(<span class="k">null</span>))       <span class="c">// 401 → 로그인 안 한 상태</span>
+      .<span class="k">finally</span>(() =&gt; <span class="f">setLoading</span>(<span class="k">false</span>));
+  }, []);
+
+  <span class="k">const</span> login = <span class="f">useCallback</span>(<span class="k">async</span> (form: <span class="t">LoginForm</span>) =&gt; {
+    <span class="f">setUser</span>(<span class="k">await</span> authApi.<span class="f">login</span>(form)); <span class="c">// 실패하면 오류가 그대로 Login 화면으로 전달된다</span>
+  }, []);
+
+  <span class="k">const</span> logout = <span class="f">useCallback</span>(<span class="k">async</span> () =&gt; {
+    <span class="k">await</span> authApi.<span class="f">logout</span>();
+    <span class="f">setUser</span>(<span class="k">null</span>);
+  }, []);
+
+  <span class="k">return</span> (
+    &lt;<span class="t">AuthContext</span>.<span class="t">Provider</span> value={{ user, loading, login, logout }}&gt;
+      {children}
+    &lt;/<span class="t">AuthContext</span>.<span class="t">Provider</span>&gt;
+  );
+};
+
+<span class="k">export</span> <span class="k">default</span> <span class="t">AuthProvider</span>;</pre></div><div class="concept"><h3 class="blk">📖 새로고침하면 왜 me를 부르나</h3><p>React의 state(<code>user</code>)는 <b>새로고침하면 사라진다</b>. 하지만 서버의 세션과 브라우저의 쿠키는 남아 있다. 그래서 앱이 시작될 때 <code>GET /api/auth/me</code>를 보내 “나 아직 로그인돼 있어?”를 물어본다.</p><div class="flow"><span class="box">새로고침</span><span class="arr">→</span><span class="box">user = null · loading = true</span><span class="arr">→</span><span class="box">GET /api/auth/me<br><small>Cookie: JSESSIONID</small></span><span class="arr">→</span><span class="box">200 → setUser(hong)<br>401 → setUser(null)</span><span class="arr">→</span><span class="box">loading = false</span></div><div class="note"><span class="lbl">📌 loading이 필요한 이유</span> me 응답이 오기 전에는 로그인 여부를 아직 모른다. 이때 바로 “로그인 안 함”으로 판단하면 로그인한 사용자도 글쓰기 화면에서 로그인 화면으로 튕긴다. 그래서 <code>loading</code>인 동안은 판단을 미룬다 (21단원 RequireAuth).</div></div><div class="note"><span class="lbl">💡 파일을 둘로 나눈 이유</span> Vite의 빠른 새로고침(Fast Refresh)은 <b>컴포넌트만 내보내는 파일</b>에서 잘 동작한다. 그래서 Context · 훅(<code>AuthContext.ts</code>)과 컴포넌트(<code>AuthProvider.tsx</code>)를 나눴다.</div></section><section class="module" id="c4m19"><h2><span class="num">19</span> Signup.tsx — 회원가입 화면</h2><div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>비밀번호 확인 · 빈 값 검사를 한 뒤 회원가입 API를 부를 수 있다.</li><li>가입 후 로그인 화면으로 이동하면서 아이디를 넘겨줄 수 있다.</li></ul></div><h3 class="part">19-1. Signup.tsx</h3><div class="ex"><div class="lbl">💡 src/auth/Signup.tsx</div><pre><span class="k">import</span> { useState, <span class="k">type</span> <span class="t">ChangeEvent</span>, <span class="k">type</span> <span class="t">FormEvent</span> } <span class="k">from</span> <span class="s">&quot;react&quot;</span>;
+<span class="k">import</span> { <span class="t">Link</span>, useNavigate } <span class="k">from</span> <span class="s">&quot;react-router-dom&quot;</span>;
+<span class="k">import</span> { getErrorMessage } <span class="k">from</span> <span class="s">&quot;../api/api&quot;</span>;
+<span class="k">import</span> { authApi } <span class="k">from</span> <span class="s">&quot;./authApi&quot;</span>;
+
+<span class="k">interface</span> <span class="t">SignupForm</span> {
+  username: string;
+  password: string;
+  passwordConfirm: string;     <span class="c">// 화면에서만 쓰는 값 (서버로 보내지 않음)</span>
+}
+
+<span class="k">const</span> <span class="t">Signup</span> = () =&gt; {
+  <span class="k">const</span> [form, setForm] = useState&lt;<span class="t">SignupForm</span>&gt;({ username: <span class="s">&#x27;&#x27;</span>, password: <span class="s">&#x27;&#x27;</span>, passwordConfirm: <span class="s">&#x27;&#x27;</span> });
+  <span class="k">const</span> [error, setError] = useState&lt;string | <span class="k">null</span>&gt;(<span class="k">null</span>);
+  <span class="k">const</span> [submitting, setSubmitting] = <span class="f">useState</span>(<span class="k">false</span>);      <span class="c">// 중복 클릭 방지</span>
+  <span class="k">const</span> navigate = <span class="f">useNavigate</span>();
+
+  <span class="k">const</span> handleChange = (e: <span class="t">ChangeEvent</span>&lt;<span class="t">HTMLInputElement</span>&gt;) =&gt; {
+    <span class="k">const</span> { name, value } = e.target;
+    <span class="f">setForm</span>(prev =&gt; ({ ...prev, [name]: value }));
+  }
+
+  <span class="k">const</span> handleSubmit = <span class="k">async</span> (e: <span class="t">FormEvent</span>&lt;<span class="t">HTMLFormElement</span>&gt;) =&gt; {
+    e.<span class="f">preventDefault</span>();
+    <span class="k">if</span> (!form.username.<span class="f">trim</span>() || !form.password) {
+      <span class="f">setError</span>(<span class="s">&quot;아이디와 비밀번호를 입력하세요.&quot;</span>);
+      <span class="k">return</span>;
+    }
+    <span class="k">if</span> (form.password !== form.passwordConfirm) {
+      <span class="f">setError</span>(<span class="s">&quot;비밀번호가 일치하지 않습니다.&quot;</span>);
+      <span class="k">return</span>;
+    }
+    <span class="f">setSubmitting</span>(<span class="k">true</span>);
+    <span class="k">try</span> {
+      <span class="k">await</span> authApi.<span class="f">signup</span>({ username: form.username.<span class="f">trim</span>(), password: form.password });
+      <span class="c">// 가입 성공 → 로그인 페이지로 이동하면서 아이디를 미리 채워 준다</span>
+      <span class="f">navigate</span>(<span class="s">&#x27;/login&#x27;</span>, { replace: <span class="k">true</span>, state: { signedUp: form.username.<span class="f">trim</span>() } });
+    } <span class="k">catch</span> (err) {
+      <span class="c">// 서버가 보낸 { error } 메시지(예: 이미 사용 중인 아이디입니다.)를 그대로 보여 준다</span>
+      <span class="f">setError</span>(<span class="f">getErrorMessage</span>(err));
+    } <span class="k">finally</span> {
+      <span class="f">setSubmitting</span>(<span class="k">false</span>);
+    }
+  }
+
+  <span class="k">return</span> (
+    &lt;div className=<span class="s">&quot;mx-auto&quot;</span> style={{ maxWidth: <span class="n">400</span> }}&gt;
+      &lt;h2&gt;회원가입&lt;/h2&gt;
+      {error &amp;&amp; &lt;div className=<span class="s">&quot;alert alert-danger&quot;</span>&gt;{error}&lt;/div&gt;}
+      &lt;form onSubmit={handleSubmit}&gt;
+        &lt;div className=<span class="s">&quot;mb-3&quot;</span>&gt;
+          &lt;label htmlFor=<span class="s">&quot;username&quot;</span> className=<span class="s">&quot;form-label&quot;</span>&gt;아이디&lt;/label&gt;
+          &lt;input id=<span class="s">&quot;username&quot;</span> name=<span class="s">&quot;username&quot;</span> className=<span class="s">&quot;form-control&quot;</span> autoComplete=<span class="s">&quot;username&quot;</span>
+            maxLength={<span class="n">30</span>} value={form.username} onChange={handleChange} /&gt;
+        &lt;/div&gt;
+        &lt;div className=<span class="s">&quot;mb-3&quot;</span>&gt;
+          &lt;label htmlFor=<span class="s">&quot;password&quot;</span> className=<span class="s">&quot;form-label&quot;</span>&gt;비밀번호&lt;/label&gt;
+          &lt;input id=<span class="s">&quot;password&quot;</span> name=<span class="s">&quot;password&quot;</span> <span class="k">type</span>=<span class="s">&quot;password&quot;</span> className=<span class="s">&quot;form-control&quot;</span> autoComplete=<span class="s">&quot;new-password&quot;</span>
+            value={form.password} onChange={handleChange} /&gt;
+        &lt;/div&gt;
+        &lt;div className=<span class="s">&quot;mb-3&quot;</span>&gt;
+          &lt;label htmlFor=<span class="s">&quot;passwordConfirm&quot;</span> className=<span class="s">&quot;form-label&quot;</span>&gt;비밀번호 확인&lt;/label&gt;
+          &lt;input id=<span class="s">&quot;passwordConfirm&quot;</span> name=<span class="s">&quot;passwordConfirm&quot;</span> <span class="k">type</span>=<span class="s">&quot;password&quot;</span> className=<span class="s">&quot;form-control&quot;</span> autoComplete=<span class="s">&quot;new-password&quot;</span>
+            value={form.passwordConfirm} onChange={handleChange} /&gt;
+        &lt;/div&gt;
+        &lt;button <span class="k">type</span>=<span class="s">&quot;submit&quot;</span> className=<span class="s">&quot;btn btn-primary w-100&quot;</span> disabled={submitting}&gt;회원가입&lt;/button&gt;
+      &lt;/form&gt;
+
+      &lt;p className=<span class="s">&quot;mt-3&quot;</span>&gt;
+        이미 계정이 있으신가요? &lt;<span class="t">Link</span> to=<span class="s">&#x27;/login&#x27;</span>&gt;로그인&lt;/<span class="t">Link</span>&gt;
+      &lt;/p&gt;
+    &lt;/div&gt;
+  )
+}
+
+<span class="k">export</span> <span class="k">default</span> <span class="t">Signup</span>;</pre></div><table><thead><tr><th>코드</th><th>의미</th></tr></thead><tbody><tr><td><code>maxLength={30}</code></td><td>서버 <code>User.username</code>의 <code>length = 30</code>과 맞춘다</td></tr><tr><td><code>autoComplete=&quot;new-password&quot;</code></td><td>브라우저 비밀번호 관리자가 “새 비밀번호”로 알아듣는다</td></tr><tr><td><code>submitting</code> · <code>disabled</code></td><td>요청 중에는 버튼을 막아 두 번 가입 요청이 가지 않게 한다</td></tr><tr><td><code>navigate(&#x27;/login&#x27;, { replace, state })</code></td><td><code>replace</code> — 뒤로 가기로 가입 화면에 돌아오지 않게. <code>state</code> — 다음 화면에 값 전달 (주소에는 안 보임)</td></tr><tr><td><code>{error &amp;&amp; …}</code></td><td><code>error</code>가 있을 때만 빨간 알림을 그린다</td></tr></tbody></table><div class="note"><span class="lbl">📌 검사는 양쪽에서</span> 화면의 검사는 <b>사용자 편의</b>(빠른 안내)이고, 진짜 검사는 서버(14단원 UserService)가 한다. 화면 검사는 개발자 도구로 쉽게 건너뛸 수 있기 때문이다.</div></section><section class="module" id="c4m20"><h2><span class="num">20</span> Login.tsx — 로그인 화면</h2><div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>useAuth().login으로 로그인하고 원래 가려던 화면으로 돌아갈 수 있다.</li><li>location.state로 앞 화면이 넘긴 값을 받을 수 있다.</li></ul></div><h3 class="part">20-1. Login.tsx</h3><div class="ex"><div class="lbl">💡 src/auth/Login.tsx</div><pre><span class="k">import</span> { useState, <span class="k">type</span> <span class="t">ChangeEvent</span>, <span class="k">type</span> <span class="t">FormEvent</span> } <span class="k">from</span> <span class="s">&quot;react&quot;</span>;
+<span class="k">import</span> { useLocation, useNavigate, <span class="t">Link</span> } <span class="k">from</span> <span class="s">&quot;react-router-dom&quot;</span>;
+<span class="k">import</span> { getErrorMessage } <span class="k">from</span> <span class="s">&quot;../api/api&quot;</span>;
+<span class="k">import</span> { useAuth } <span class="k">from</span> <span class="s">&quot;./AuthContext&quot;</span>;
+<span class="k">import</span> <span class="k">type</span> { <span class="t">LoginForm</span> } <span class="k">from</span> <span class="s">&quot;./authApi&quot;</span>;
+
+<span class="k">const</span> <span class="t">Login</span> = () =&gt; {
+  <span class="k">const</span> location = <span class="f">useLocation</span>();
+  <span class="c">// from: 로그인이 필요해서 넘어온 경우 돌아갈 주소 / signedUp: 회원가입 직후 넘어온 아이디</span>
+  <span class="k">const</span> state = location.state <span class="k">as</span> { <span class="k">from</span>?: string, signedUp?: string } | <span class="k">null</span>;
+  <span class="k">const</span> [form, setForm] = useState&lt;<span class="t">LoginForm</span>&gt;({ username: state?.signedUp ?? <span class="s">&#x27;&#x27;</span>, password: <span class="s">&#x27;&#x27;</span> });
+  <span class="k">const</span> [error, setError] = useState&lt;string | <span class="k">null</span>&gt;(<span class="k">null</span>);
+  <span class="k">const</span> { login } = <span class="f">useAuth</span>();
+  <span class="k">const</span> navigate = <span class="f">useNavigate</span>();
+  <span class="c">// 로그인이 필요해서 넘어온 경우, 로그인 후 원래 페이지로 돌려보낸다</span>
+  <span class="k">const</span> <span class="k">from</span> = state?.<span class="k">from</span> ?? <span class="s">&#x27;/&#x27;</span>;
+
+  <span class="k">const</span> handleChange = (e: <span class="t">ChangeEvent</span>&lt;<span class="t">HTMLInputElement</span>&gt;) =&gt; {
+    <span class="k">const</span> { name, value } = e.target;
+    <span class="f">setForm</span>(prev =&gt; ({ ...prev, [name]: value }));
+  }
+
+  <span class="k">const</span> handleSubmit = <span class="k">async</span> (e: <span class="t">FormEvent</span>&lt;<span class="t">HTMLFormElement</span>&gt;) =&gt; {
+    e.<span class="f">preventDefault</span>();
+    <span class="k">if</span> (!form.username.<span class="f">trim</span>() || !form.password) {
+      <span class="f">setError</span>(<span class="s">&quot;아이디와 비밀번호를 입력하세요.&quot;</span>);
+      <span class="k">return</span>;
+    }
+    <span class="k">try</span> {
+      <span class="k">await</span> <span class="f">login</span>(form);                        <span class="c">// AuthProvider.login → user 저장</span>
+      <span class="f">navigate</span>(<span class="k">from</span>, { replace: <span class="k">true</span> });
+    } <span class="k">catch</span> (err) {
+      <span class="f">setError</span>(<span class="f">getErrorMessage</span>(err));           <span class="c">// 401 → &quot;아이디 또는 비밀번호가 올바르지 않습니다.&quot;</span>
+    }
+  }
+
+  <span class="k">return</span> (
+    &lt;div className=<span class="s">&quot;mx-auto&quot;</span> style={{ maxWidth: <span class="n">400</span> }}&gt;
+      &lt;h2&gt;로그인&lt;/h2&gt;
+      {state?.signedUp &amp;&amp; !error &amp;&amp; &lt;div className=<span class="s">&quot;alert alert-success&quot;</span>&gt;회원가입이 완료되었습니다. 로그인해 주세요.&lt;/div&gt;}
+      {error &amp;&amp; &lt;div className=<span class="s">&quot;alert alert-danger&quot;</span>&gt;{error}&lt;/div&gt;}
+      &lt;form onSubmit={handleSubmit}&gt;
+        &lt;div className=<span class="s">&quot;mb-3&quot;</span>&gt;
+          &lt;label htmlFor=<span class="s">&quot;username&quot;</span> className=<span class="s">&quot;form-label&quot;</span>&gt;아이디&lt;/label&gt;
+          &lt;input id=<span class="s">&quot;username&quot;</span> name=<span class="s">&quot;username&quot;</span> className=<span class="s">&quot;form-control&quot;</span> autoComplete=<span class="s">&quot;username&quot;</span>
+            value={form.username} onChange={handleChange} /&gt;
+        &lt;/div&gt;
+        &lt;div className=<span class="s">&quot;mb-3&quot;</span>&gt;
+          &lt;label htmlFor=<span class="s">&quot;password&quot;</span> className=<span class="s">&quot;form-label&quot;</span>&gt;비밀번호&lt;/label&gt;
+          &lt;input id=<span class="s">&quot;password&quot;</span> name=<span class="s">&quot;password&quot;</span> <span class="k">type</span>=<span class="s">&quot;password&quot;</span> className=<span class="s">&quot;form-control&quot;</span> autoComplete=<span class="s">&quot;current-password&quot;</span>
+            value={form.password} onChange={handleChange} /&gt;
+        &lt;/div&gt;
+        &lt;button <span class="k">type</span>=<span class="s">&quot;submit&quot;</span> className=<span class="s">&quot;btn btn-primary w-100&quot;</span>&gt;로그인&lt;/button&gt;
+      &lt;/form&gt;
+
+      <span class="c">{/* 회원 가입 링크 */}</span>
+      &lt;p className=<span class="s">&quot;signup-link mt-3&quot;</span>&gt;
+        아직 계정이 없으신가요? &lt;<span class="t">Link</span> to=<span class="s">&#x27;/signup&#x27;</span>&gt;회원가입&lt;/<span class="t">Link</span>&gt;
+      &lt;/p&gt;
+    &lt;/div&gt;
+  )
+}
+
+<span class="k">export</span> <span class="k">default</span> <span class="t">Login</span>;</pre></div><table><thead><tr><th>넘어온 경로</th><th>location.state</th><th>화면</th></tr></thead><tbody><tr><td>헤더의 <b>로그인</b> 버튼</td><td><code>null</code></td><td>빈 폼 · 로그인 후 <code>/</code></td></tr><tr><td>회원가입 성공 (19단원)</td><td><code>{ signedUp: "hong" }</code></td><td>초록 알림 · 아이디 칸에 hong · 로그인 후 <code>/</code></td></tr><tr><td>로그인 없이 <code>/post/new</code> (21단원)</td><td><code>{ from: "/post/new" }</code></td><td>로그인 후 <b>글쓰기 화면으로</b> 돌아감</td></tr></tbody></table><div class="note"><span class="lbl">💡 as로 타입 정하기</span> <code>location.state</code>는 무엇이든 올 수 있어 타입이 <code>unknown</code>이다. <code>as { from?: string, signedUp?: string } | null</code>로 “이런 모양일 것”이라고 알려 준다. <code>?</code>는 없을 수도 있다는 뜻이다.</div></section><section class="module" id="c4m21"><h2><span class="num">21</span> Header · RequireAuth · App — 로그인 상태를 화면에 반영</h2><div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>로그인 여부에 따라 머리글 메뉴를 바꿀 수 있다.</li><li>로그인한 사람만 들어갈 수 있는 화면(글쓰기)을 만들 수 있다.</li></ul></div><h3 class="part">21-1. Header.tsx — 로그인 상태 표시 (완성)</h3><div class="ex"><div class="lbl">💡 src/layouts/Header.tsx — 완성</div><pre><span class="k">import</span> { <span class="t">Link</span>, useNavigate } <span class="k">from</span> <span class="s">&quot;react-router-dom&quot;</span>;
+<span class="k">import</span> { useAuth } <span class="k">from</span> <span class="s">&quot;../auth/AuthContext&quot;</span>;
+
+<span class="k">const</span> <span class="t">Header</span> = () =&gt; {
+  <span class="k">const</span> { user, logout } = <span class="f">useAuth</span>();
+  <span class="k">const</span> navigate = <span class="f">useNavigate</span>();
+
+  <span class="k">const</span> handleLogout = <span class="k">async</span> () =&gt; {
+    <span class="k">await</span> <span class="f">logout</span>();
+    <span class="f">navigate</span>(<span class="s">&#x27;/&#x27;</span>);
+  }
+
+  <span class="k">return</span>(
+    &lt;div className=<span class="s">&quot;p-5 mb-4 text-center bg-light position-relative&quot;</span>&gt;
+      &lt;h1 className=<span class="s">&quot;mb-0&quot;</span>&gt;
+        &lt;<span class="t">Link</span> to=<span class="s">&#x27;/&#x27;</span>
+          className=<span class="s">&quot;text-reset text-decoration-none&quot;</span>&gt;
+            <span class="t">My</span> <span class="t">Board</span>
+        &lt;/<span class="t">Link</span>&gt;
+      &lt;/h1&gt;
+      &lt;div className=<span class="s">&quot;position-absolute top-0 end-0 p-3&quot;</span>&gt;
+        {user ? (
+          &lt;&gt;
+            &lt;span className=<span class="s">&quot;me-2&quot;</span>&gt;{user.username}님&lt;/span&gt;
+            &lt;button className=<span class="s">&quot;btn btn-sm btn-outline-secondary&quot;</span> onClick={handleLogout}&gt;로그아웃&lt;/button&gt;
+          &lt;/&gt;
+        ) : (
+          &lt;&gt;
+            &lt;<span class="t">Link</span> to=<span class="s">&#x27;/login&#x27;</span> className=<span class="s">&quot;btn btn-sm btn-outline-primary me-1&quot;</span>&gt;로그인&lt;/<span class="t">Link</span>&gt;
+            &lt;<span class="t">Link</span> to=<span class="s">&#x27;/signup&#x27;</span> className=<span class="s">&quot;btn btn-sm btn-primary&quot;</span>&gt;회원가입&lt;/<span class="t">Link</span>&gt;
+          &lt;/&gt;
+        )}
+      &lt;/div&gt;
+    &lt;/div&gt;
+  )
+}
+
+<span class="k">export</span> <span class="k">default</span> <span class="t">Header</span>;</pre></div><h3 class="part">21-2. RequireAuth.tsx — 로그인한 사람만</h3><div class="ex"><div class="lbl">💡 src/auth/RequireAuth.tsx</div><pre><span class="k">import</span> <span class="k">type</span> { <span class="t">ReactNode</span> } <span class="k">from</span> <span class="s">&quot;react&quot;</span>;
+<span class="k">import</span> { <span class="t">Navigate</span>, useLocation } <span class="k">from</span> <span class="s">&quot;react-router-dom&quot;</span>;
+<span class="k">import</span> { useAuth } <span class="k">from</span> <span class="s">&quot;./AuthContext&quot;</span>;
+
+<span class="c">// 로그인한 사용자만 볼 수 있는 페이지를 감싼다. 로그인 안 했으면 /login 으로 보냄</span>
+<span class="k">const</span> <span class="t">RequireAuth</span> = ({ children }: { children: <span class="t">ReactNode</span> }) =&gt; {
+  <span class="k">const</span> { user, loading } = <span class="f">useAuth</span>();
+  <span class="k">const</span> location = <span class="f">useLocation</span>();
+
+  <span class="k">if</span> (loading) <span class="k">return</span> <span class="k">null</span>;                     <span class="c">// me 확인 중 → 아직 판단하지 않음</span>
+  <span class="k">if</span> (!user) <span class="k">return</span> &lt;<span class="t">Navigate</span> to=<span class="s">&quot;/login&quot;</span> replace state={{ <span class="k">from</span>: location.pathname }} /&gt;;
+  <span class="k">return</span> &lt;&gt;{children}&lt;/&gt;;
+}
+
+<span class="k">export</span> <span class="k">default</span> <span class="t">RequireAuth</span>;</pre></div><h3 class="part">21-3. App.tsx — AuthProvider · 새 라우트 (완성)</h3><div class="ex"><div class="lbl">💡 src/App.tsx — 완성</div><pre><span class="k">import</span> { <span class="t">BrowserRouter</span>, <span class="t">Routes</span>, <span class="t">Route</span> } <span class="k">from</span> <span class="s">&#x27;react-router-dom&#x27;</span>
+<span class="k">import</span> <span class="t">PostList</span> <span class="k">from</span> <span class="s">&#x27;./post/PostList&#x27;</span>
+<span class="k">import</span> <span class="t">PostWrite</span> <span class="k">from</span> <span class="s">&#x27;./post/PostWrite&#x27;</span>
+<span class="k">import</span> <span class="t">Header</span> <span class="k">from</span> <span class="s">&#x27;./layouts/Header&#x27;</span>
+<span class="k">import</span> <span class="t">Main</span> <span class="k">from</span> <span class="s">&#x27;./layouts/Main&#x27;</span>
+<span class="k">import</span> <span class="t">PostDetail</span> <span class="k">from</span> <span class="s">&#x27;./post/PostDetail&#x27;</span>
+<span class="k">import</span> <span class="t">AuthProvider</span> <span class="k">from</span> <span class="s">&#x27;./auth/AuthProvider&#x27;</span>
+<span class="k">import</span> <span class="t">Login</span> <span class="k">from</span> <span class="s">&#x27;./auth/Login&#x27;</span>
+<span class="k">import</span> <span class="t">Signup</span> <span class="k">from</span> <span class="s">&#x27;./auth/Signup&#x27;</span>
+<span class="k">import</span> <span class="t">RequireAuth</span> <span class="k">from</span> <span class="s">&#x27;./auth/RequireAuth&#x27;</span>
+
+<span class="k">function</span> <span class="f">App</span>() {
+
+  <span class="k">return</span> (
+    &lt;<span class="t">AuthProvider</span>&gt;                                <span class="c">{/* 가장 바깥 — 모든 화면이 useAuth() 사용 */}</span>
+      &lt;<span class="t">BrowserRouter</span>&gt;
+        &lt;<span class="t">Header</span> /&gt;
+        &lt;main className=<span class="s">&#x27;container pb-5&#x27;</span>&gt;
+          &lt;<span class="t">Routes</span>&gt;
+            &lt;<span class="t">Route</span> path=<span class="s">&#x27;/&#x27;</span> element={&lt;<span class="t">Main</span> /&gt;} /&gt;
+            &lt;<span class="t">Route</span> path=<span class="s">&#x27;/login&#x27;</span> element={&lt;<span class="t">Login</span> /&gt;} /&gt;
+            &lt;<span class="t">Route</span> path=<span class="s">&#x27;/signup&#x27;</span> element={&lt;<span class="t">Signup</span> /&gt;} /&gt;
+            &lt;<span class="t">Route</span> path=<span class="s">&#x27;/posts&#x27;</span> element={&lt;<span class="t">PostList</span> /&gt;} /&gt;
+            &lt;<span class="t">Route</span> path=<span class="s">&#x27;/post/new&#x27;</span> element={&lt;<span class="t">RequireAuth</span>&gt;&lt;<span class="t">PostWrite</span> /&gt;&lt;/<span class="t">RequireAuth</span>&gt;} /&gt;
+            &lt;<span class="t">Route</span> path=<span class="s">&#x27;/posts/:id&#x27;</span> element={&lt;<span class="t">PostDetail</span> /&gt;} /&gt;
+          &lt;/<span class="t">Routes</span>&gt;
+        &lt;/main&gt;
+      &lt;/<span class="t">BrowserRouter</span>&gt;
+    &lt;/<span class="t">AuthProvider</span>&gt;
+  )
+}
+
+<span class="k">export</span> <span class="k">default</span> <span class="t">App</span></pre></div><h3 class="part">21-4. PostWrite.tsx — 401 처리 추가</h3><div class="ex"><div class="lbl">💡 src/post/PostWrite.tsx — import와 catch 부분만 변경</div><pre><span class="k">import</span> api, { isUnauthorized } <span class="k">from</span> <span class="s">&quot;../api/api&quot;</span>;
+
+    ...
+    <span class="k">try</span>{
+      <span class="k">await</span> api.<span class="f">post</span>(<span class="s">&#x27;/posts&#x27;</span>, form);
+      <span class="f">alert</span>(<span class="s">&quot;등록되었습니다.&quot;</span>);
+      <span class="f">navigate</span>(<span class="s">&#x27;/posts&#x27;</span>);
+
+    }<span class="k">catch</span>(err){
+      <span class="c">// 세션이 만료됐거나 서버가 재시작돼 로그인이 풀린 경우</span>
+      <span class="k">if</span>(<span class="f">isUnauthorized</span>(err)){
+        <span class="f">alert</span>(<span class="s">&quot;로그인이 필요합니다.&quot;</span>);
+        <span class="f">navigate</span>(<span class="s">&#x27;/login&#x27;</span>, { state: { <span class="k">from</span>: <span class="s">&#x27;/post/new&#x27;</span> } });
+        <span class="k">return</span>;
+      }
+      <span class="f">alert</span>(<span class="s">&quot;글 등록 중 오류 발생!&quot;</span>)
+    }</pre></div><div class="concept"><h3 class="blk">📖 두 겹으로 지킨다</h3><table><thead><tr><th>지키는 곳</th><th>언제</th><th>결과</th></tr></thead><tbody><tr><td><code>RequireAuth</code> (화면)</td><td>로그인 안 한 상태로 <code>/post/new</code> 접속</td><td>바로 로그인 화면으로</td></tr><tr><td><code>isUnauthorized</code> (요청)</td><td>화면에는 로그인돼 보였는데 서버 세션이 사라진 경우 (서버 재시작 · 세션 만료)</td><td>등록 시 401 → 로그인 화면으로</td></tr><tr><td>SecurityConfig (서버)</td><td>항상</td><td>로그인 안 한 POST /api/posts는 401 — <b>진짜 보안은 서버</b></td></tr></tbody></table></div></section><section class="module" id="c4m22"><h2><span class="num">22</span> 실행 확인 · 자주 나는 오류 · 더 해 보기</h2><div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>회원가입부터 로그아웃까지 전체 흐름을 브라우저에서 확인할 수 있다.</li><li>세션 쿠키 관련 오류의 원인을 찾을 수 있다.</li></ul></div><h3 class="part">22-1. 전체 시나리오</h3><table><thead><tr><th>#</th><th>할 일</th><th>결과</th></tr></thead><tbody><tr><td>1</td><td>서버 · 화면 실행 → <code>http://localhost:5173</code></td><td>오른쪽 위 <b>로그인 · 회원가입</b> 버튼</td></tr><tr><td>2</td><td><b>글등록</b> 클릭</td><td>로그인 화면으로 이동 (RequireAuth)</td></tr><tr><td>3</td><td><b>회원가입</b> → hong / 1234 / 1234</td><td>로그인 화면 · 초록 알림 · 아이디 hong 채워짐</td></tr><tr><td>4</td><td>같은 아이디로 다시 가입</td><td>빨간 알림 “이미 사용 중인 아이디입니다.”</td></tr><tr><td>5</td><td>비밀번호를 틀리게 로그인</td><td>“아이디 또는 비밀번호가 올바르지 않습니다.”</td></tr><tr><td>6</td><td>바르게 로그인</td><td>머리글에 <b>hong님 · 로그아웃</b></td></tr><tr><td>7</td><td><b>F5</b> 새로고침</td><td>여전히 hong님 (me로 복원)</td></tr><tr><td>8</td><td>글등록 → 등록</td><td>목록에 새 글</td></tr><tr><td>9</td><td>로그아웃 → 주소창에 <code>/post/new</code></td><td>로그인 화면으로</td></tr><tr><td>10</td><td>2번에서 로그인하면</td><td>로그인 후 <b>글쓰기 화면으로</b> 돌아옴 (from)</td></tr></tbody></table><h3 class="part">22-2. 개발자 도구로 쿠키 · 요청 보기</h3><table><thead><tr><th>F12 탭</th><th>확인할 것</th></tr></thead><tbody><tr><td><b>Network</b> → <code>login</code></td><td>Status 200 · Response Headers의 <code>Set-Cookie: JSESSIONID=…</code></td></tr><tr><td><b>Network</b> → <code>me</code></td><td>Request Headers에 <code>Cookie: JSESSIONID=…</code>가 붙어 있는지</td></tr><tr><td><b>Application</b> → Cookies → <code>http://localhost:8080</code></td><td><code>JSESSIONID</code> · HttpOnly ✓ (JavaScript로는 못 읽음)</td></tr></tbody></table><div class="concept"><h3 class="blk">📖 5173과 8080 — 쿠키는 왜 공유되나</h3><p>쿠키는 <b>포트를 구분하지 않고 도메인(localhost)</b>으로 저장된다. 또 <code>localhost:5173</code>과 <code>localhost:8080</code>은 출처(origin)는 다르지만 <b>같은 사이트(same-site)</b>로 취급되어 SameSite 제한에 걸리지 않는다. 그래서 <code>withCredentials</code> + <code>allowCredentials</code>만 맞추면 세션 쿠키가 오간다. 반대로 한쪽만 <code>127.0.0.1</code>로 열면 다른 사이트가 되어 쿠키가 안 간다.</p></div><h3 class="part">22-3. 자주 나는 오류</h3><table><thead><tr><th>증상</th><th>원인</th><th>해결</th></tr></thead><tbody><tr><td>로그인은 200인데 새로고침하면 로그아웃 상태 · 글 등록 401</td><td>axios <code>withCredentials</code> 없음 → 쿠키가 저장 · 전송 안 됨</td><td>17단원 api.ts</td></tr><tr><td>콘솔: <code>…Access-Control-Allow-Credentials…</code> CORS 오류</td><td>서버 <code>setAllowCredentials(true)</code> 없음 · <code>@CrossOrigin</code>과 SecurityConfig CORS가 섞임</td><td>13단원 corsConfigurationSource · @CrossOrigin 삭제</td></tr><tr><td>서버 시작 오류: allowedOrigins cannot contain "*"</td><td><code>allowCredentials(true)</code> + <code>*</code></td><td>정확한 주소 <code>http://localhost:5173</code></td></tr><tr><td>브라우저 주소 <code>127.0.0.1:5173</code>으로 접속하면 CORS · 쿠키 실패</td><td>허용한 출처는 <code>localhost:5173</code></td><td>주소창은 <code>localhost</code>로</td></tr><tr><td>서버를 재시작하면 로그아웃 · 회원도 사라짐</td><td>세션(메모리) · H2(메모리) 초기화</td><td>정상. 다시 가입 · 로그인</td></tr><tr><td><code>useAuth 는 AuthProvider 안에서만…</code></td><td>App.tsx에서 AuthProvider로 감싸지 않음</td><td>21-3 App.tsx</td></tr><tr><td>로그인 직후 새로고침 전까지 Header가 안 바뀜</td><td>Login에서 <code>authApi.login</code>을 직접 부름 (Context의 user가 안 바뀜)</td><td><code>useAuth().login</code> 사용</td></tr></tbody></table><h3 class="part">22-4. 더 해 보기</h3><div class="lab"><div class="lbl">✍️ 실습</div><h4>글쓴이 저장하기</h4><p><code>Post</code>에 <code>writer</code> 필드를 추가하고, 글 등록 API에서 로그인한 사람의 아이디를 넣어 보자. 목록 · 상세 화면에도 글쓴이를 보여 준다.</p><details><summary>힌트 보기</summary><pre>    <span class="a">@PostMapping</span>
+    <span class="a">@ResponseStatus</span>(<span class="t">HttpStatus</span>.<span class="t">CREATED</span>)
+    <span class="k">public</span> <span class="t">Post</span> <span class="f">create</span>(<span class="a">@RequestBody</span> <span class="t">PostRequest</span> request, <span class="t">Authentication</span> authentication){
+        <span class="c">// authentication.getName() → 로그인한 아이디 (세션에서 꺼냄)</span>
+        <span class="k">return</span> postRepository.<span class="f">save</span>(<span class="k">new</span> <span class="f">Post</span>(request.<span class="f">title</span>(), request.<span class="f">content</span>(), authentication.<span class="f">getName</span>()));
+    }</pre></details></div><div class="lab"><div class="lbl">✍️ 실습</div><h4>수정 · 삭제는 본인만</h4><p>1부 실습의 PUT · DELETE API에서 <code>post.getWriter()</code>와 <code>authentication.getName()</code>이 다르면 <code>403</code>을 응답하고, 상세 화면에서는 <code>user?.username === post.writer</code>일 때만 수정 · 삭제 버튼을 보여 주자.</p></div><div class="note"><span class="lbl">💡 JWT로 바꾼다면</span> 프로젝트 코드의 주석처럼 바뀌는 곳이 정해져 있다. 서버는 <code>SecurityConfig</code>(세션 → STATELESS · JWT 필터)와 <code>AuthController.login()</code>(세션 저장 → 토큰 응답), 화면은 <code>api.ts</code>(withCredentials → Authorization 헤더 인터셉터)와 <code>authApi.ts</code>만 고치면 나머지 화면 · API는 그대로다.</div></section><div class="pnav"><button class="pn" data-go="3">← 3부 회원 API · 세션 로그인 (Spring Boot)</button></div></div>
+</div>
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.tab'),panels=document.querySelectorAll('.panel');
+  function show(n,scroll){
+    n=String(n);
+    tabs.forEach(function(t){t.classList.toggle('on',t.dataset.ch===n);t.setAttribute('aria-selected',t.dataset.ch===n)});
+    panels.forEach(function(p){p.classList.toggle('on',p.dataset.ch===n)});
+    try{localStorage.setItem('boardwebTab',n)}catch(e){}
+    if(scroll){window.scrollTo({top:0,behavior:'smooth'})}
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){show(t.dataset.ch,true);history.replaceState(null,'','#c'+t.dataset.ch)})});
+  document.querySelectorAll('.pn').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.go,true);history.replaceState(null,'','#c'+b.dataset.go)})});
+  function fromHash(){
+    var m=location.hash.match(/^#c(\d+)/);if(m&&!document.getElementById('c'+m[1]))m=null;
+    if(m){show(m[1],false);var el=document.getElementById(location.hash.slice(1));if(el&&el.tagName==='SECTION')setTimeout(function(){el.scrollIntoView()},0);return true}
+    return false
+  }
+  window.addEventListener('hashchange',fromHash);
+  if(!fromHash()){var saved=null;try{saved=localStorage.getItem('boardwebTab')}catch(e){}if(!document.getElementById('c'+saved))saved='1';show(saved,false)}
+})();
+</script>
+<footer>BoardWeb 게시판 — Spring Boot API · React 화면 · 학습 교안<br><span class="muted">코드 기준: blog-project (backend: com.example.blog · frontend: Vite + React + TypeScript)</span></footer>
+</body>
+</html>
