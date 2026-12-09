@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BoardWeb 게시판 — H2에서 MySQL로 DB 바꾸기</title>
+<style>
+  :root{--bg:#f4f6f9;--card:#fff;--ink:#1f2933;--muted:#52606d;--line:#e4e7eb;--accent:#6db33f;--accent2:#2c3e50;--code-bg:#282c34;--goal:#eafaf1;--goal-line:#27ae60;--ex:#eef4ff;--ex-line:#5b8def;--lab:#fff5e9;--lab-line:#e76f00;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Malgun Gothic","맑은 고딕",-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.75;}
+  header.hero{background:linear-gradient(135deg,#6db33f,#2c3e50);color:#fff;padding:52px 24px;text-align:center;}
+  header.hero .eyebrow{letter-spacing:3px;font-size:.78rem;opacity:.9;text-transform:uppercase}
+  header.hero h1{margin:12px 0 8px;font-size:1.9rem}header.hero p{margin:0;opacity:.92}
+  header.hero .tags{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  header.hero .tags span{background:rgba(255,255,255,.16);border-radius:999px;padding:5px 13px;font-size:.82rem}
+  .wrap{max-width:920px;margin:0 auto;padding:32px 20px 80px}
+  nav.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin-bottom:34px;box-shadow:0 2px 10px rgba(0,0,0,.04);}
+  nav.toc h2{margin:0 0 12px;font-size:1.05rem;color:var(--accent2)}
+  nav.toc ol{margin:0;padding-left:22px;columns:2;column-gap:34px}
+  nav.toc a{color:var(--ink);text-decoration:none}nav.toc a:hover{color:var(--accent);text-decoration:underline}
+  section.module{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 30px;margin-bottom:26px;box-shadow:0 2px 10px rgba(0,0,0,.04);}
+  section.module > h2{margin:0 0 6px;font-size:1.4rem;color:var(--accent2);display:flex;align-items:center;gap:12px;}
+  section.module > h2 .num{background:var(--accent);color:#fff;font-size:.95rem;font-weight:800;padding:4px 12px;border-radius:10px;min-width:38px;text-align:center;}
+  h3.blk{font-size:1.02rem;margin:22px 0 8px;font-weight:800}
+  h3.part{font-size:1.15rem;margin:30px 0 12px;padding:8px 12px;background:#f0f7ea;border-left:5px solid var(--accent);border-radius:4px;color:var(--accent2)}
+  .goal{background:var(--goal);border-left:5px solid var(--goal-line);border-radius:0 10px 10px 0;padding:14px 20px;margin:14px 0}
+  .goal .lbl{font-weight:800;color:#1e874b}.goal ul{margin:8px 0 0}
+  .concept{margin:16px 0}
+  .concept h3.blk{color:var(--ink);border-left:4px solid var(--accent);padding-left:10px}
+  .ex{background:var(--ex);border-left:5px solid var(--ex-line);border-radius:0 10px 10px 0;padding:14px 20px;margin:16px 0}
+  .ex .lbl{font-weight:800;color:#2f5fc7}
+  .lab{background:var(--lab);border-left:5px solid var(--lab-line);border-radius:0 10px 10px 0;padding:14px 20px;margin:16px 0}
+  .lab .lbl{font-weight:800;color:#c85f00}.lab h4{margin:6px 0 6px;font-size:.98rem}
+  .note{background:#fffbea;border-left:5px solid #f0c000;border-radius:0 10px 10px 0;padding:12px 18px;margin:14px 0}
+  .note .lbl{font-weight:800;color:#a67c00}
+  ul{margin:8px 0}li{margin:5px 0}.muted{color:var(--muted)}
+  code{background:#eceef1;padding:2px 6px;border-radius:5px;font-size:.92em;font-family:Consolas,"D2Coding",monospace}
+  pre{background:var(--code-bg);color:#abb2bf;border-radius:10px;padding:16px 18px;overflow-x:auto;font-family:Consolas,"D2Coding",monospace;font-size:.9rem;line-height:1.6;margin:10px 0;white-space:pre-wrap;word-break:break-word}
+  pre .k{color:#c678dd}pre .t{color:#e5c07b}pre .s{color:#98c379}pre .c{color:#7f848e;font-style:italic}pre .f{color:#61afef}pre .n{color:#d19a66}pre .g{color:#56b6c2}pre .a{color:#e06c75}
+  .out{background:#1b1e24;color:#9fd18a;border-radius:8px;padding:10px 14px;font-family:Consolas,"D2Coding",monospace;font-size:.86rem;margin:6px 0 0;white-space:pre-wrap}
+  table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.93rem}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:#f0f4f8;color:var(--accent2)}td.c,th.c{text-align:center}
+  .method{font-weight:800;border-radius:6px;padding:2px 8px;font-size:.82rem;color:#fff}
+  .m-get{background:#2f8f4e}.m-post{background:#d98a00}.m-put{background:#2f5fc7}.m-del{background:#c0392b}
+  figure{margin:14px 0;text-align:center}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 20px}
+  .pill{display:inline-block;background:#eceef1;border-radius:6px;padding:2px 9px;margin:2px;font-size:.85rem}
+
+  details{margin:8px 0}summary{cursor:pointer;font-weight:700;color:#c85f00}
+  .flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+  .flow span.box{background:#f0f4f8;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:.88rem}
+  .flow span.arr{color:#e76f00;font-weight:800}
+  .warn{background:#fdecea;border-left:5px solid #c0392b;border-radius:0 10px 10px 0;padding:12px 18px;margin:14px 0}
+  .warn .lbl{font-weight:800;color:#a93226}
+  @media (max-width:640px){table{display:block;overflow-x:auto}code{word-break:break-all}nav.toc ol{columns:1}section.module{padding:20px 18px}header.hero h1{font-size:1.5rem}}
+
+  .chapter{margin:46px 0 22px;padding:22px 26px;border-radius:14px;background:linear-gradient(135deg,#2c3e50,#4a6274);color:#fff}
+  .chapter .eye{font-size:.8rem;letter-spacing:2px;opacity:.85}
+  .chapter h2{margin:6px 0 4px;font-size:1.55rem}
+  .chapter p{margin:0;opacity:.9;font-size:.95rem}
+  .tab-nav{display:flex;gap:0;border-bottom:3px solid var(--accent);margin:0 0 30px;flex-wrap:wrap}
+  .tab{padding:12px 26px;font-size:.95rem;font-weight:700;color:#666;background:#eef0f3;border:1px solid #dde1e6;border-bottom:none;cursor:pointer;border-radius:8px 8px 0 0;transition:all .2s;margin-right:4px;font-family:inherit;position:relative}
+  .tab .tno{color:var(--accent);margin-right:4px}
+  .tab:hover{background:#f0f7ea;color:var(--accent2)}
+  .tab.on{background:#fff;color:var(--accent2);border-color:var(--accent);border-bottom:3px solid #fff;margin-bottom:-3px;z-index:1}
+  @media (max-width:640px){.tab{padding:10px 14px;font-size:.88rem}}
+  .panel{display:none}.panel.on{display:block}
+  .chapter{margin-top:8px}
+  .pnav{display:flex;justify-content:space-between;gap:10px;margin:30px 0 10px}
+  .pn{border:1px solid var(--accent);background:#fff;color:var(--accent2);border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;font-family:inherit}
+  .pn.next{margin-left:auto}
+  .pn:hover{background:#f0f7ea}
+  section.module,.panel{scroll-margin-top:16px}
+  @media print{.tab-nav,.pnav{display:none}.panel{display:block!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="eyebrow">Spring Boot · BoardWeb · 학습 교안 (DB 전환) · 1 MySQL 준비 · 2 Spring Boot 연결 · 3 확인 · 문제 해결</div>
+  <h1>BoardWeb 게시판 — H2에서 MySQL로 DB 바꾸기</h1>
+  <p>메모리 DB(<b>H2</b>)로 만든 BoardWeb을 <b>MySQL</b>에 연결한다 — <b>자바 코드는 한 줄도 바꾸지 않고</b> 설정(<code>build.gradle</code> · <code>application-mysql.yaml</code>)만으로 DB를 바꾸고, 서버를 껐다 켜도 데이터가 남는 것을 확인한다</p>
+  <div class="tags"><span>🍃 Spring Boot 4</span><span>☕ Java 21</span><span>🐬 MySQL 9.7 LTS</span><span>🗄️ Spring Data JPA</span><span>🧩 Hibernate</span><span>🔀 Profile</span><span>🐳 Docker</span><span>🛠️ MySQL Workbench</span><span>📮 Postman</span></div>
+</header>
+<div class="wrap">
+  <div class="tab-nav" role="tablist"><button class="tab" data-ch="1" role="tab"><span class="tno">1부</span> MySQL 준비</button><button class="tab" data-ch="2" role="tab"><span class="tno">2부</span> Spring Boot 연결</button><button class="tab" data-ch="3" role="tab"><span class="tno">3부</span> 확인 · 문제 해결</button></div>
+
+<!-- ===================== 1부 ===================== -->
+<div class="panel" id="c1" data-ch="1"><div class="chapter"><div class="eye">PART 1 · 단원 1~3</div><h2>1부. MySQL 준비</h2><p>H2와 MySQL의 차이 → MySQL 설치(직접 설치 또는 Docker) → Workbench 접속 → Workbench에서 boarddb 데이터베이스 · 전용 사용자 만들기</p></div>
+<nav class="toc"><h2>📚 1부. MySQL 준비 목차</h2><ol start="1"><li><a href="#c1m1">개요 · 왜 MySQL로 바꾸나</a></li><li><a href="#c1m2">MySQL 설치 (직접 설치 · Docker) · Workbench 접속</a></li><li><a href="#c1m3">데이터베이스 · 사용자 만들기 (Workbench)</a></li></ol></nav>
+
+<section class="module" id="c1m1"><h2><span class="num">1</span> 개요 · 왜 MySQL로 바꾸나</h2>
+<div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>H2(메모리 DB)와 MySQL(서버 DB)의 차이를 설명할 수 있다.</li><li>JPA를 쓰면 DB를 바꿀 때 <b>코드가 아니라 설정</b>만 바뀌는 이유를 설명할 수 있다.</li><li>지금 프로젝트의 DB 설정이 어디에 있는지 찾을 수 있다.</li></ul></div>
+<h3 class="part">1-1. 지금 BoardWeb은 어떤 DB를 쓰나</h3>
+<div class="concept"><h3 class="blk">📖 현재 설정 — DB 주소가 어디에도 없다</h3><p>지금 <code>application.yaml</code>에는 DB 주소(<code>spring.datasource.url</code>)가 <b>없다</b>. 그런데도 잘 동작하는 이유는, Spring Boot가 classpath에서 <code>h2</code> 드라이버를 발견하면 <b>메모리 DB를 자동으로 만들어</b> 연결해 주기 때문이다(자동 설정).</p>
+<div class="ex"><div class="lbl">💡 backend/src/main/resources/application.yaml (현재)</div><pre><span class="k">spring</span>:
+  <span class="k">application</span>:
+    <span class="k">name</span>: <span class="s">blog</span>
+  <span class="k">jpa</span>:
+    <span class="k">defer-datasource-initialization</span>: <span class="n">true</span>   <span class="c"># 테이블을 만든 뒤에 data.sql 실행</span>
+  <span class="k">h2</span>:
+    <span class="k">console</span>:
+      <span class="k">enabled</span>: <span class="n">true</span>                  <span class="c"># /h2-console</span>
+<span class="c"># ... jwt, admin 설정 ...</span></pre></div>
+<div class="flow"><span class="box">Spring Boot 시작</span><span class="arr">→</span><span class="box">datasource.url 없음</span><span class="arr">→</span><span class="box">h2 드라이버 발견</span><span class="arr">→</span><span class="box">메모리 DB 자동 생성<br><small>jdbc:h2:mem:…</small></span><span class="arr">→</span><span class="box">서버 끄면 <b>전부 사라짐</b></span></div></div>
+<h3 class="part">1-2. H2 vs MySQL</h3>
+<table><thead><tr><th>구분</th><th>H2 (지금)</th><th>MySQL (바꿀 DB)</th></tr></thead><tbody>
+<tr><td>실행 방식</td><td>애플리케이션 <b>안에서</b> 함께 실행 (내장형)</td><td>별도의 <b>DB 서버 프로그램</b> (기본 포트 3306 · 이 교안의 Docker는 <b>3308</b>)</td></tr>
+<tr><td>데이터 저장</td><td>메모리 — 서버를 끄면 사라짐</td><td>디스크 — 서버를 꺼도 남음</td></tr>
+<tr><td>설치</td><td>필요 없음 (Gradle 의존성만)</td><td>MySQL 설치 또는 Docker 필요</td></tr>
+<tr><td>접속 정보</td><td>자동 (주소 · 계정 설정 불필요)</td><td>주소 · DB 이름 · 아이디 · 비밀번호 직접 설정</td></tr>
+<tr><td>테이블 자동 생성</td><td>기본값 <code>create-drop</code> (자동)</td><td>기본값 <code>none</code> — <b>직접 지정해야 함</b></td></tr>
+<tr><td>data.sql</td><td>시작할 때마다 자동 실행</td><td>기본으로 <b>실행 안 됨</b></td></tr>
+<tr><td>주 용도</td><td>학습 · 테스트</td><td>실제 서비스 · 팀 개발 · 배포</td></tr>
+</tbody></table>
+<div class="note"><span class="lbl">💡 왜 코드는 안 바뀌나?</span> <code>PostRepository</code> · <code>UserRepository</code>는 <b>JPA</b>를 통해 DB와 대화한다. JPA 구현체(Hibernate)가 연결된 DB에 맞는 SQL을 대신 만들어 주므로, DB가 H2에서 MySQL로 바뀌어도 <code>findAll()</code> · <code>save()</code> 같은 코드는 그대로다. 바뀌는 것은 <b>“어느 DB에, 누구로 접속하는가”</b>라는 설정뿐이다.</div>
+<h3 class="part">1-3. 진행 순서 · 바뀌는 파일</h3>
+<table><thead><tr><th>단원</th><th>할 일</th><th>바뀌는 곳</th></tr></thead><tbody>
+<tr><td>2 · 3</td><td>MySQL 설치 · Workbench 접속 · <code>boarddb</code> 데이터베이스 · <code>springuser</code> 계정 만들기</td><td>MySQL · Workbench (프로젝트 밖)</td></tr>
+<tr><td>4</td><td>MySQL 드라이버 확인</td><td><code>build.gradle</code> (이미 있음 — 확인만)</td></tr>
+<tr><td>5</td><td>MySQL 전용 설정 파일 만들기 · 프로파일로 실행</td><td><b>새 파일</b> <code>application-mysql.yaml</code></td></tr>
+<tr><td>6</td><td>테이블 자동 생성(<code>ddl-auto</code>) 이해</td><td><code>application-mysql.yaml</code></td></tr>
+<tr><td>7</td><td>초기 데이터 넣기 (선택)</td><td><b>새 파일</b> <code>data-mysql.sql</code></td></tr>
+<tr><td>8 · 9</td><td>실행 · Postman 확인 · 오류 해결</td><td>—</td></tr>
+</tbody></table>
+<div class="note"><span class="lbl">📌 H2는 지우지 않는다</span> 기본 실행은 지금처럼 H2, <code>mysql</code> 프로파일로 실행하면 MySQL — 이렇게 <b>둘 다</b> 쓸 수 있게 만든다. MySQL이 없는 PC에서도 수업 예제가 그대로 돌아간다.</div>
+</section>
+
+<section class="module" id="c1m2"><h2><span class="num">2</span> MySQL 설치 (직접 설치 · Docker) · Workbench 접속</h2>
+<div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>MySQL을 직접 설치하거나 Docker 컨테이너로 실행할 수 있다.</li><li>MySQL 서버가 실행 중인지, 지정한 포트(이 교안은 Docker <b>3308</b>)로 접속되는지 확인할 수 있다.</li><li>MySQL Workbench로 Docker의 MySQL(127.0.0.1:3306)에 접속할 수 있다.</li></ul></div>
+<p>둘 중 <b>하나만</b> 하면 된다. Docker를 배웠다면 <b>방법 B</b>가 가장 빠르고 지우기도 쉽다.</p>
+<table><thead><tr><th>방법</th><th>장점</th><th>단점</th></tr></thead><tbody>
+<tr><td><b>A. 직접 설치</b> (Windows 설치 파일)</td><td>PC를 켜면 항상 실행됨 · Workbench 함께 사용</td><td>설치 · 삭제가 번거로움</td></tr>
+<tr><td><b>B. Docker</b></td><td>명령 한 줄 · 버전 바꾸기 쉬움 · 깨끗하게 삭제</td><td>Docker Desktop이 실행 중이어야 함</td></tr>
+</tbody></table>
+<h3 class="part">2-1. 방법 A — 직접 설치 (Windows)</h3>
+<ol>
+<li><a href="https://dev.mysql.com/downloads/mysql/" target="_blank">dev.mysql.com/downloads/mysql</a>에서 <b>MySQL Community Server</b>의 <b>LTS 버전</b>(9.7 LTS, 또는 8.4 LTS)을 고르고 <b>Windows (x86, 64-bit), MSI Installer</b>를 받는다. (로그인 화면이 나오면 아래쪽 <i>No thanks, just start my download</i>)</li>
+<li>설치 형식은 <b>Typical</b>. 설치가 끝나면 이어서 <b>MySQL Configurator</b>가 실행된다.</li>
+<li><b>Type and Networking</b>: Config Type <code>Development Computer</code>, Port <code>3306</code> 그대로.</li>
+<li><b>Accounts and Roles</b>: <code>root</code> 비밀번호를 정한다 (예: <code>pw1234</code>) — <b>꼭 기억</b>할 것.</li>
+<li><b>Windows Service</b>: “Start the MySQL Server at System Startup” 체크 → Execute → Finish.</li>
+</ol>
+<div class="ex"><div class="lbl">💡 설치 확인 — PowerShell</div><pre><span class="c"># 서비스가 실행 중인지 확인 (Status 가 Running 이면 OK)</span>
+Get-Service MySQL*
+
+<span class="c"># mysql 명령이 없다고 나오면 bin 폴더로 이동한다 (경로에 공백이 있어 따옴표 필요)</span>
+cd "C:\Program Files\MySQL\MySQL Server 9.7\bin"
+.\mysql --version
+.\mysql -u root -p</pre><div class="out">mysql  Ver 9.7.x for Win64 on x86_64 (MySQL Community Server - GPL)
+Enter password: ********
+mysql&gt;</div></div>
+<div class="note"><span class="lbl">💡 MySQL Workbench</span> 이 교안은 DB 만들기 · 확인을 모두 <b>MySQL Workbench</b>(MySQL 공식 GUI 도구)에서 한다. 어느 방법이든 <a href="https://dev.mysql.com/downloads/workbench/" target="_blank">dev.mysql.com/downloads/workbench</a>에서 Workbench(Windows MSI)를 받아 설치한다. 접속 방법은 2-3에서 다룬다.</div>
+<h3 class="part">2-2. 방법 B — Docker로 실행</h3>
+<p>Docker Desktop을 실행한 뒤, <b>PowerShell</b>(또는 IntelliJ 하단 Terminal — Windows 기본은 PowerShell)에서 한 줄로 MySQL 컨테이너를 띄운다. 데이터베이스와 사용자는 3단원에서 <b>Workbench로 직접</b> 만든다.</p>
+<div class="ex"><div class="lbl">💡 MySQL 컨테이너 실행 — PowerShell (줄 끝 백틱 <code>`</code> = 다음 줄에 이어 쓰기, 백틱 뒤에 공백이 있으면 안 된다)</div><pre>docker run -d --name blog-mysql `
+  -p 3308:3306 `
+  -e MYSQL_ROOT_PASSWORD=pw1234 `
+  -e TZ=Asia/Seoul `
+  -v blog-mysql-data:/var/lib/mysql `
+  mysql:9.7</pre></div>
+<table><thead><tr><th>옵션</th><th>뜻</th></tr></thead><tbody>
+<tr><td><code>-p 3308:3306</code></td><td><b>내 PC의 3308 포트 → 컨테이너의 3306 포트</b>. 컨테이너 안의 MySQL은 항상 3306에서 동작하고, 내 PC에서는 3308로 들어간다. 내 PC에 이미 MySQL이 3306을 쓰고 있어도 <b>충돌하지 않는다</b>. Workbench · Spring Boot URL에는 <b>3308</b>을 쓴다.</td></tr>
+<tr><td><code>MYSQL_ROOT_PASSWORD=pw1234</code></td><td>root 비밀번호 (필수) — Workbench 접속에 쓴다</td></tr>
+<tr><td><code>TZ=Asia/Seoul</code></td><td>컨테이너 시간대를 한국 시간으로</td></tr>
+<tr><td><code>-v blog-mysql-data:/var/lib/mysql</code></td><td><b>볼륨</b> — 컨테이너를 지웠다 다시 만들어도 데이터가 남는다</td></tr>
+<tr><td><code>mysql:9.7</code></td><td>이미지 이름:버전. <code>mysql:8.4</code>를 써도 이 교안은 똑같이 동작한다</td></tr>
+</tbody></table>
+<div class="ex"><div class="lbl">💡 실행 확인 — PowerShell</div><pre>docker ps                               <span class="c"># STATUS 가 Up 이면 실행 중, PORTS 에 0.0.0.0:3308-&gt;3306/tcp</span>
+docker logs blog-mysql                  <span class="c"># 마지막에 "ready for connections" 가 보이면 준비 완료</span>
+docker logs blog-mysql 2&gt;&amp;1 | Select-String "ready for connections"   <span class="c"># 해당 줄만 골라 보기</span></pre></div>
+<div class="note"><span class="lbl">📌 자주 쓰는 Docker 명령</span> 정지 <code>docker stop blog-mysql</code> · 다시 시작 <code>docker start blog-mysql</code> · 삭제 <code>docker rm -f blog-mysql</code> · 데이터까지 삭제 <code>docker volume rm blog-mysql-data</code>. PC를 재부팅하면 Docker Desktop과 컨테이너가 꺼져 있을 수 있으니 <b>Workbench 접속 전에 <code>docker ps</code>로 먼저 확인</b>한다.</div>
+
+<h3 class="part">2-3. Workbench로 MySQL에 접속하기</h3>
+<p>Workbench 첫 화면의 <b>MySQL Connections</b> 옆 <b>⊕</b> 버튼을 눌러 새 연결을 만든다. (이미 <code>DOCKER</code> 같은 연결이 있다면 우클릭 → <b>Edit Connection…</b>으로 값만 확인한다.)</p>
+<table><thead><tr><th>항목</th><th>값</th><th>설명</th></tr></thead><tbody>
+<tr><td>Connection Name</td><td><code>DOCKER</code></td><td>목록에 보일 이름 (아무 이름이나 가능)</td></tr>
+<tr><td>Connection Method</td><td><code>Standard (TCP/IP)</code></td><td>기본값</td></tr>
+<tr><td>Hostname</td><td><code>127.0.0.1</code></td><td>내 PC. Docker가 컨테이너의 3306을 내 PC의 3308로 열어 주었다</td></tr>
+<tr><td>Port</td><td><code>3308</code></td><td>⚠️ 기본값 3306으로 두면 <b>내 PC에 설치된 다른 MySQL</b>에 접속된다</td></tr>
+<tr><td>Username</td><td><code>root</code></td><td>DB · 사용자를 만들어야 하므로 처음에는 root</td></tr>
+<tr><td>Password</td><td><b>Store in Vault…</b> → <code>pw1234</code></td><td>저장해 두면 매번 묻지 않는다</td></tr>
+</tbody></table>
+<ol>
+<li>값을 넣고 <b>Test Connection</b> → “Successfully made the MySQL connection”이 나오면 <b>OK</b>.</li>
+<li>첫 화면에 생긴 <b>DOCKER</b> 타일을 클릭해 접속한다.</li>
+<li>왼쪽 <b>Navigator</b> → <b>Schemas</b> 탭에 <code>sys</code> 등이 보이면 성공이다.</li>
+</ol>
+<div class="warn"><span class="lbl">⚠️ “Not connected” · “Failed to Connect to MySQL at 127.0.0.1:3308”</span>
+<ul><li><b>컨테이너가 꺼져 있다</b> — 가장 흔한 원인. Docker Desktop 실행 → <code>docker start blog-mysql</code> → <code>docker logs blog-mysql</code>에서 <i>ready for connections</i> 확인 후 다시 접속. 접속 중 끊겼다면 메뉴 <b>Query → Reconnect to Server</b>.</li>
+<li><b>컨테이너를 막 띄웠다</b> — 처음 시작할 때는 초기화에 10~30초 걸린다. 잠시 후 다시 시도.</li>
+<li><b>포트가 다르다</b> — <code>docker ps</code>의 PORTS 값과 Workbench Port가 같은지 확인.</li>
+<li><b>Access denied for user 'root'</b> — 비밀번호가 <code>MYSQL_ROOT_PASSWORD</code>와 다르다. Vault에 저장된 비밀번호를 <b>Clear</b> 후 다시 입력.</li>
+<li><b>Connection Warning (Incompatible/nonstandard server version)</b> — Workbench(8.0)가 MySQL 9.x 버전을 모른다는 경고일 뿐이다. <b>Continue Anyway</b>를 누르면 이 교안의 기능은 모두 정상 동작한다.</li></ul></div>
+</section>
+
+<section class="module" id="c1m3"><h2><span class="num">3</span> 데이터베이스 · 사용자 만들기 (Workbench)</h2>
+<div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>Workbench 쿼리 탭에서 SQL을 실행할 수 있다.</li><li>한글이 깨지지 않도록 <code>utf8mb4</code>로 데이터베이스를 만들 수 있다.</li><li>애플리케이션 전용 사용자를 만들고, 필요한 DB에만 권한을 줄 수 있다.</li></ul></div>
+<h3 class="part">3-1. Workbench 쿼리 탭 사용법</h3>
+<table><thead><tr><th>동작</th><th>방법</th></tr></thead><tbody>
+<tr><td>새 쿼리 탭 열기</td><td>툴바 맨 왼쪽 <b>SQL+</b> 아이콘 또는 <code>Ctrl</code>+<code>T</code></td></tr>
+<tr><td>전체(또는 선택한 부분) 실행</td><td>⚡ 번개 아이콘 또는 <code>Ctrl</code>+<code>Shift</code>+<code>Enter</code></td></tr>
+<tr><td>커서가 있는 한 문장만 실행</td><td>⚡I 아이콘(번개+커서) 또는 <code>Ctrl</code>+<code>Enter</code></td></tr>
+<tr><td>실행 결과 · 오류 확인</td><td>아래 <b>Output</b> 창 — 초록 ✔ 성공, 빨간 ✖ 실패(메시지 확인)</td></tr>
+<tr><td>스키마 목록 새로고침</td><td>Navigator <b>Schemas</b> 오른쪽 위 🔄 (만든 DB가 바로 안 보일 때)</td></tr>
+<tr><td>기본 스키마 지정</td><td>Schemas에서 <code>boarddb</code> 더블클릭 → <b>굵게</b> 표시되면 이후 SQL이 boarddb 기준으로 실행된다 (<code>USE boarddb;</code>와 같다)</td></tr>
+</tbody></table>
+<h3 class="part">3-2. root(DOCKER 연결)로 DB · 사용자 만들기</h3>
+<p><b>DOCKER</b> 연결(root)로 접속한 상태에서 새 쿼리 탭을 열고 아래 SQL을 붙여 넣은 뒤 ⚡(전체 실행)를 누른다.</p>
+<div class="ex"><div class="lbl">💡 Workbench 쿼리 탭 — root로 실행</div><pre><span class="c">-- 1) 데이터베이스(스키마) 만들기 : 한글 · 이모지까지 저장하려면 utf8mb4</span>
+<span class="k">CREATE DATABASE</span> boarddb
+  <span class="k">DEFAULT CHARACTER SET</span> utf8mb4
+  <span class="k">COLLATE</span> utf8mb4_0900_ai_ci;
+
+<span class="c">-- 2) 애플리케이션 전용 사용자 만들기 ('%' = 어느 위치에서든 접속 허용)</span>
+<span class="k">CREATE USER</span> <span class="s">'springuser'</span>@<span class="s">'%'</span> <span class="k">IDENTIFIED BY</span> <span class="s">'spring1234'</span>;
+
+<span class="c">-- 3) boarddb 안의 모든 테이블(boarddb.*)에 대한 모든 권한 주기</span>
+<span class="k">GRANT ALL PRIVILEGES ON</span> boarddb.* <span class="k">TO</span> <span class="s">'springuser'</span>@<span class="s">'%'</span>;
+<span class="k">FLUSH PRIVILEGES</span>;
+
+<span class="c">-- 4) 확인</span>
+<span class="k">SHOW CREATE DATABASE</span> boarddb;
+<span class="k">SHOW GRANTS FOR</span> <span class="s">'springuser'</span>@<span class="s">'%'</span>;</pre></div>
+<p>Output 창에 네 줄 모두 ✔가 뜨고, Navigator <b>Schemas</b>를 🔄 새로고침하면 <code>boarddb</code>가 보인다. (마우스로 하려면 Schemas 빈 곳 우클릭 → <b>Create Schema…</b> → 이름 <code>boarddb</code>, Charset <code>utf8mb4</code> / Collation <code>utf8mb4_0900_ai_ci</code> → Apply 해도 같은 SQL이 실행된다.)</p>
+<table><thead><tr><th>구문</th><th>설명</th></tr></thead><tbody>
+<tr><td><code>utf8mb4</code></td><td>MySQL의 “진짜” UTF-8. 옛 <code>utf8</code>(utf8mb3)은 이모지를 저장하지 못한다. MySQL 8 이후 기본값이지만 <b>명시</b>해 두면 안전하다.</td></tr>
+<tr><td><code>utf8mb4_0900_ai_ci</code></td><td>정렬 · 비교 규칙. <code>ai</code> = 악센트 무시, <code>ci</code> = 대소문자 무시 (<code>'Admin' = 'admin'</code>)</td></tr>
+<tr><td><code>'springuser'@'%'</code></td><td>MySQL 사용자는 <b>아이디 + 접속 위치</b>로 구분된다. <code>'%'</code>는 모든 위치를 뜻한다.</td></tr>
+<tr><td><code>boarddb.*</code></td><td>권한 범위 — boarddb의 모든 테이블. <code>*.*</code>(모든 DB)는 root급 권한이라 피한다.</td></tr>
+</tbody></table>
+<div class="note"><span class="lbl">💡 Docker에서는 왜 'localhost'가 아니라 '%'인가?</span> 내 PC(Workbench · Spring Boot)에서 <code>127.0.0.1:3308</code>으로 접속해도, 컨테이너 안의 MySQL이 보기에는 <b>Docker 네트워크(예: 172.17.0.1)</b>에서 온 접속이다. 그래서 <code>'springuser'@'localhost'</code>로 만들면 <code>Access denied</code>가 난다. MySQL을 PC에 직접 설치(방법 A)했다면 <code>'localhost'</code>로 만들어도 된다.</div>
+<div class="warn"><span class="lbl">⚠️ 왜 root로 연결하지 않나?</span> root는 모든 DB를 지울 수 있는 계정이다. 애플리케이션 설정 파일에 root 비밀번호를 적어 두면, 그 파일이 유출되는 순간 DB 서버 전체가 위험해진다. <b>앱마다 전용 계정 + 필요한 DB에만 권한</b>이 원칙이다. Workbench의 root 연결(DOCKER)은 관리용으로만 쓴다.</div>
+<h3 class="part">3-3. 테이블은 만들지 않는다</h3>
+<p><code>post</code> · <code>users</code> 테이블은 <b>직접 CREATE TABLE 하지 않는다</b>. 6단원에서 Hibernate가 엔티티(<code>Post</code> · <code>User</code>)를 보고 자동으로 만든다. 지금은 <b>빈 데이터베이스</b>와 <b>접속 계정</b>만 있으면 된다.</p>
+<h3 class="part">3-4. springuser 연결 만들어 확인</h3>
+<p>Spring Boot가 쓸 계정으로 실제 접속되는지 Workbench에서 먼저 확인한다. 여기서 접속이 안 되면 Spring Boot도 접속하지 못한다.</p>
+<table><thead><tr><th>항목</th><th>값</th></tr></thead><tbody>
+<tr><td>Connection Name</td><td><code>DOCKER-boarddb</code></td></tr>
+<tr><td>Hostname · Port</td><td><code>127.0.0.1</code> · <code>3308</code></td></tr>
+<tr><td>Username · Password</td><td><code>springuser</code> · <code>spring1234</code></td></tr>
+<tr><td>Default Schema</td><td><code>boarddb</code> — 접속하면 boarddb가 기본 스키마로 선택된다</td></tr>
+</tbody></table>
+<div class="ex"><div class="lbl">💡 DOCKER-boarddb 연결의 쿼리 탭에서 실행</div><pre><span class="k">SELECT</span> <span class="f">DATABASE</span>(), <span class="f">CURRENT_USER</span>();
+<span class="k">SHOW TABLES</span>;</pre><div class="out">DATABASE()   CURRENT_USER()
+boarddb      springuser@%
+
+SHOW TABLES  → 0 row(s) returned   (아직 테이블 없음 — 정상)</div></div>
+<div class="lab"><div class="lbl">✍️ 실습</div><h4>접속 정보 카드 만들기</h4><p>2부에서 사용할 정보를 아래 표처럼 정리해 두자. 이 다섯 가지가 Spring Boot 설정에 그대로 들어간다. <b>Workbench의 DOCKER-boarddb 연결 값과 똑같다</b>는 점을 확인하자.</p><table><thead><tr><th>항목</th><th>값</th></tr></thead><tbody><tr><td>호스트 · 포트</td><td><code>localhost:3308</code> (= 127.0.0.1 · Docker)</td></tr><tr><td>데이터베이스</td><td><code>boarddb</code></td></tr><tr><td>사용자</td><td><code>springuser</code></td></tr><tr><td>비밀번호</td><td><code>spring1234</code></td></tr><tr><td>문자셋</td><td><code>utf8mb4</code></td></tr></tbody></table><details><summary>확인 질문</summary><p>DOCKER-boarddb(springuser) 연결에서 <code>CREATE DATABASE testdb;</code>를 실행하면 어떻게 될까? → Output 창에 <code>Error Code: 1044. Access denied for user 'springuser'@'%' to database 'testdb'</code>. boarddb에만 권한을 줬기 때문이다.</p></details></div>
+</section>
+<div class="pnav"><button class="pn next" data-go="2">2부 Spring Boot 연결 →</button></div></div>
+
+<!-- ===================== 2부 ===================== -->
+<div class="panel" id="c2" data-ch="2"><div class="chapter"><div class="eye">PART 2 · 단원 4~7</div><h2>2부. Spring Boot를 MySQL에 연결</h2><p>MySQL 드라이버 → 프로파일별 설정 파일(application-mysql.yaml) → JPA 테이블 자동 생성(ddl-auto) → 초기 데이터</p></div>
+<nav class="toc"><h2>📚 2부. Spring Boot 연결 목차</h2><ol start="4"><li><a href="#c2m4">build.gradle — MySQL 드라이버</a></li><li><a href="#c2m5">프로파일로 설정 나누기 — application-mysql.yaml</a></li><li><a href="#c2m6">JPA 테이블 자동 생성 · Dialect</a></li><li><a href="#c2m7">초기 데이터 — data.sql · 관리자 계정</a></li></ol></nav>
+
+<section class="module" id="c2m4"><h2><span class="num">4</span> build.gradle — MySQL 드라이버</h2>
+<div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>JDBC 드라이버가 하는 일을 설명할 수 있다.</li><li><code>runtimeOnly</code>로 드라이버를 추가하는 이유를 설명할 수 있다.</li></ul></div>
+<h3 class="part">4-1. 드라이버 확인</h3>
+<p>BoardWeb의 <code>build.gradle</code>에는 <b>이미</b> MySQL 드라이버가 들어 있다. 새로 만든 프로젝트라면 아래 한 줄을 추가하고 Gradle을 새로고침(🐘 Reload)한다.</p>
+<div class="ex"><div class="lbl">💡 backend/build.gradle (dependencies 부분)</div><pre><span class="k">dependencies</span> {
+	<span class="k">implementation</span> <span class="s">'org.springframework.boot:spring-boot-starter-data-jpa'</span>
+	<span class="k">implementation</span> <span class="s">'org.springframework.boot:spring-boot-starter-webmvc'</span>
+	<span class="k">implementation</span> <span class="s">'org.springframework.boot:spring-boot-h2console'</span>
+	<span class="c">// ... security, jwt, lombok ...</span>
+	<span class="k">runtimeOnly</span> <span class="s">'com.mysql:mysql-connector-j'</span>   <span class="c">// ★ MySQL 드라이버</span>
+	<span class="k">runtimeOnly</span> <span class="s">'com.h2database:h2'</span>          <span class="c">// H2는 그대로 둔다 (기본 실행용)</span>
+	<span class="c">// ...</span>
+}</pre></div>
+<table><thead><tr><th>항목</th><th>설명</th></tr></thead><tbody>
+<tr><td>JDBC 드라이버</td><td>자바(JDBC 표준)와 특정 DB 사이의 <b>통역사</b>. MySQL과 통신하는 방법(프로토콜)은 이 라이브러리가 안다.</td></tr>
+<tr><td><code>com.mysql:mysql-connector-j</code></td><td>MySQL 공식 드라이버. 옛 이름 <code>mysql:mysql-connector-java</code>는 더 이상 쓰지 않는다.</td></tr>
+<tr><td>버전을 안 적는 이유</td><td>Spring Boot가 호환되는 버전을 관리한다(<code>io.spring.dependency-management</code>).</td></tr>
+<tr><td><code>runtimeOnly</code></td><td>우리 코드는 드라이버 클래스를 직접 쓰지 않고 JPA · JDBC 인터페이스만 쓴다. 실행할 때만 있으면 되므로 컴파일 classpath에서 뺀다.</td></tr>
+</tbody></table>
+<div class="note"><span class="lbl">💡 드라이버 클래스 이름은 안 적어도 된다</span> 예전 자료에서 보이는 <code>driver-class-name: com.mysql.cj.jdbc.Driver</code>는 생략해도 된다. Spring Boot가 URL(<code>jdbc:mysql://…</code>)을 보고 알맞은 드라이버를 고른다.</div>
+</section>
+
+<section class="module" id="c2m5"><h2><span class="num">5</span> 프로파일로 설정 나누기 — application-mysql.yaml</h2>
+<div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>Spring 프로파일(Profile)로 환경별 설정을 나눌 수 있다.</li><li><code>spring.datasource</code>의 url · username · password를 설정할 수 있다.</li><li>비밀번호를 환경변수로 주입하는 방법을 안다.</li></ul></div>
+<h3 class="part">5-1. 프로파일이란</h3>
+<div class="concept"><p>같은 프로그램을 <b>상황에 따라 다른 설정</b>으로 실행하는 기능이다. <code>application-<b>{이름}</b>.yaml</code> 파일을 만들고 그 이름의 프로파일을 켜면, 기본 <code>application.yaml</code>을 먼저 읽은 다음 그 파일의 값으로 <b>덮어쓴다</b>.</p>
+<div class="flow"><span class="box">application.yaml<br><small>공통 + H2 (항상 읽음)</small></span><span class="arr">+</span><span class="box">application-mysql.yaml<br><small>mysql 프로파일일 때만</small></span><span class="arr">→</span><span class="box">최종 설정<br><small>같은 키는 뒤 파일이 이김</small></span></div>
+<table><thead><tr><th>실행 방법</th><th>사용 DB</th></tr></thead><tbody><tr><td>그냥 실행 (프로파일 없음)</td><td>H2 메모리 DB — 지금과 똑같다</td></tr><tr><td><code>mysql</code> 프로파일로 실행</td><td>MySQL <code>boarddb</code></td></tr></tbody></table></div>
+<h3 class="part">5-2. application-mysql.yaml 만들기</h3>
+<p><code>application.yaml</code>과 같은 폴더(<code>src/main/resources</code>)에 새 파일을 만든다. <b>기존 application.yaml은 고치지 않는다.</b></p>
+<div class="ex"><div class="lbl">💡 backend/src/main/resources/application-mysql.yaml (새 파일)</div><pre><span class="k">spring</span>:
+  <span class="k">datasource</span>:
+    <span class="k">url</span>: <span class="s">jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3308}/${DB_NAME:boarddb}?serverTimezone=Asia/Seoul&amp;characterEncoding=UTF-8</span>
+    <span class="k">username</span>: <span class="s">${DB_USERNAME:springuser}</span>
+    <span class="k">password</span>: <span class="s">${DB_PASSWORD:spring1234}</span>
+
+  <span class="k">jpa</span>:
+    <span class="k">hibernate</span>:
+      <span class="k">ddl-auto</span>: <span class="s">update</span>          <span class="c"># 엔티티를 보고 테이블을 만들고, 바뀐 컬럼을 추가 (6단원)</span>
+    <span class="k">show-sql</span>: <span class="n">true</span>              <span class="c"># 실행되는 SQL을 콘솔에 출력</span>
+    <span class="k">properties</span>:
+      <span class="k">hibernate</span>:
+        <span class="k">format_sql</span>: <span class="n">true</span>        <span class="c"># SQL을 보기 좋게 줄바꿈</span>
+
+  <span class="k">sql</span>:
+    <span class="k">init</span>:
+      <span class="k">mode</span>: <span class="s">never</span>             <span class="c"># data.sql 실행 안 함 (7단원에서 다룸)</span>
+
+  <span class="k">h2</span>:
+    <span class="k">console</span>:
+      <span class="k">enabled</span>: <span class="n">false</span>          <span class="c"># MySQL을 쓸 때는 H2 콘솔 끄기</span></pre></div>
+<table><thead><tr><th>설정</th><th>설명</th></tr></thead><tbody>
+<tr><td><code>jdbc:mysql://</code></td><td>“MySQL 드라이버로 접속하라”는 뜻. 이 접두어로 드라이버와 Dialect가 정해진다.</td></tr>
+<tr><td><code>localhost:3308/boarddb</code></td><td>호스트 : 포트 / 데이터베이스 이름. Docker의 <code>-p 3308:3306</code> 중 <b>앞쪽(내 PC) 포트</b>를 쓴다. MySQL을 직접 설치(방법 A)했다면 <code>3306</code> (환경변수 <code>DB_PORT=3306</code>).</td></tr>
+<tr><td><code>serverTimezone=Asia/Seoul</code></td><td>날짜 · 시간(<code>createdAt</code>)을 주고받을 때 한국 시간 기준으로 맞춘다.</td></tr>
+<tr><td><code>characterEncoding=UTF-8</code></td><td>문자 인코딩. 한글 저장용.</td></tr>
+<tr><td><code>&amp;</code></td><td>URL 파라미터 구분자. YAML에서는 그대로 <code>&amp;</code>를 쓴다 (따옴표 불필요).</td></tr>
+<tr><td><code>${DB_USERNAME:springuser}</code></td><td>환경변수 <code>DB_USERNAME</code>이 있으면 그 값, 없으면 <code>:</code> 뒤 기본값. <code>jwt.secret</code>과 같은 방식이다.</td></tr>
+</tbody></table>
+<div class="warn"><span class="lbl">⚠️ 비밀번호를 Git에 올리지 않기</span> 기본값 <code>spring1234</code>는 <b>내 PC 학습용</b>이다. 실제 서버에서는 환경변수 <code>DB_PASSWORD</code>로 진짜 비밀번호를 넣고, 설정 파일의 기본값은 지우거나 개발용 값만 남긴다. 운영 DB 비밀번호가 GitHub에 올라가면 커밋을 지워도 기록에 남는다.</div>
+<h3 class="part">5-3. mysql 프로파일로 실행하기</h3>
+<table><thead><tr><th>도구</th><th>방법</th></tr></thead><tbody>
+<tr><td><b>IntelliJ</b></td><td>상단 실행 구성(BlogApplication) ▾ → <b>Edit Configurations…</b> → <b>Active profiles</b> 칸에 <code>mysql</code> 입력 → 실행. (Community 판에 칸이 없으면 <b>Modify options → Add VM options</b>에 <code>-Dspring.profiles.active=mysql</code>)</td></tr>
+<tr><td><b>Gradle</b> (PowerShell, backend 폴더)</td><td><code>.\gradlew.bat bootRun --args="--spring.profiles.active=mysql"</code><br><span class="muted">PowerShell에서는 현재 폴더 실행 파일 앞에 <code>.\</code>가 필요하고, <code>--args</code> 값은 큰따옴표로 감싼다.</span></td></tr>
+<tr><td><b>환경변수</b> (PowerShell)</td><td><code>$env:SPRING_PROFILES_ACTIVE = "mysql"</code> 후 <code>.\gradlew.bat bootRun</code><br><span class="muted">이 창을 닫으면 사라진다. 해제: <code>Remove-Item Env:SPRING_PROFILES_ACTIVE</code></span></td></tr>
+<tr><td><b>jar 실행</b> (PowerShell)</td><td><code>.\gradlew.bat bootJar</code> 후 <code>java -jar .\build\libs\blog-0.0.1-SNAPSHOT.jar --spring.profiles.active=mysql</code></td></tr>
+</tbody></table>
+<div class="ex"><div class="lbl">💡 시작 로그에서 프로파일 확인</div><div class="out">INFO  c.example.blog.BlogApplication : The following 1 profile is active: "mysql"
+INFO  com.zaxxer.hikari.HikariDataSource : HikariPool-1 - Starting...
+INFO  com.zaxxer.hikari.pool.HikariPool : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@…
+INFO  com.zaxxer.hikari.HikariDataSource : HikariPool-1 - Start completed.</div><p class="muted">로그에 <code>jdbc:h2:mem</code>이 보이면 프로파일이 켜지지 않은 것이다. <code>com.mysql.cj.jdbc.ConnectionImpl</code>이 보이면 MySQL에 연결된 것이다.</p></div>
+<div class="note"><span class="lbl">💡 HikariCP</span> Spring Boot의 기본 <b>커넥션 풀</b>. DB 연결을 미리 몇 개(기본 10개) 만들어 두고 요청마다 빌려 쓰고 돌려받는다. 요청마다 새로 연결하는 것보다 훨씬 빠르다. 설정은 <code>spring.datasource.hikari.*</code>로 바꿀 수 있다.</div>
+</section>
+
+<section class="module" id="c2m6"><h2><span class="num">6</span> JPA 테이블 자동 생성 · Dialect</h2>
+<div class="goal"><div class="lbl">🎯 학습목표</div><ul><li><code>ddl-auto</code>의 다섯 가지 값과 쓰임을 구분할 수 있다.</li><li>엔티티 필드가 MySQL 컬럼 타입으로 어떻게 바뀌는지 설명할 수 있다.</li><li>Dialect가 하는 일을 설명할 수 있다.</li></ul></div>
+<h3 class="part">6-1. ddl-auto — 테이블을 누가 만드나</h3>
+<table><thead><tr><th>값</th><th>시작할 때</th><th>종료할 때</th><th>언제 쓰나</th></tr></thead><tbody>
+<tr><td><code>create</code></td><td>테이블 <b>삭제 후 새로</b> 생성</td><td>—</td><td>매번 빈 DB로 시작하고 싶을 때 (데이터 사라짐)</td></tr>
+<tr><td><code>create-drop</code></td><td>삭제 후 생성</td><td>테이블 삭제</td><td>테스트 · H2 (H2의 기본값)</td></tr>
+<tr><td><code>update</code></td><td>없는 테이블 · 컬럼만 <b>추가</b></td><td>—</td><td><b>개발 중 MySQL</b> (이 교안)</td></tr>
+<tr><td><code>validate</code></td><td>엔티티와 테이블이 맞는지 검사만 (다르면 시작 실패)</td><td>—</td><td>운영</td></tr>
+<tr><td><code>none</code></td><td>아무것도 안 함</td><td>—</td><td>운영 · <b>MySQL의 기본값</b></td></tr>
+</tbody></table>
+<div class="warn"><span class="lbl">⚠️ 설정하지 않으면 테이블이 안 생긴다</span> H2 같은 내장 DB는 Spring Boot가 <code>create-drop</code>을 기본으로 쓰지만, MySQL은 <b><code>none</code></b>이다. <code>ddl-auto</code>를 빼먹으면 서버는 뜨는데 첫 요청에서 <code>Table 'boarddb.post' doesn't exist</code> 오류가 난다.</div>
+<div class="note"><span class="lbl">💡 update의 한계</span> <code>update</code>는 컬럼을 <b>추가</b>만 한다. 필드 이름을 바꾸면 옛 컬럼은 그대로 남고 새 컬럼이 생기며, 컬럼 삭제 · 타입 변경은 하지 않는다. 그래서 실제 서비스에서는 <code>validate</code>/<code>none</code>으로 두고 <b>Flyway</b> · <b>Liquibase</b> 같은 마이그레이션 도구로 변경 SQL을 버전 관리한다.</div>
+<h3 class="part">6-2. 엔티티 → MySQL 테이블</h3>
+<p>서버를 <code>mysql</code> 프로파일로 처음 실행하면 콘솔(<code>show-sql</code>)에 아래와 비슷한 SQL이 찍힌다.</p>
+<div class="ex"><div class="lbl">💡 Hibernate가 만든 DDL (콘솔 출력, 일부)</div><pre><span class="k">create table</span> post (
+    id <span class="t">bigint</span> <span class="k">not null auto_increment</span>,
+    content <span class="t">varchar(2000)</span>,
+    created_at <span class="t">datetime(6)</span>,
+    title <span class="t">varchar(255)</span> <span class="k">not null</span>,
+    writer <span class="t">varchar(30)</span>,
+    <span class="k">primary key</span> (id)
+) <span class="k">engine</span>=InnoDB
+
+<span class="k">create table</span> users (
+    id <span class="t">bigint</span> <span class="k">not null auto_increment</span>,
+    created_at <span class="t">datetime(6)</span>,
+    password <span class="t">varchar(255)</span> <span class="k">not null</span>,
+    role <span class="t">varchar(20)</span> <span class="k">not null</span>,
+    username <span class="t">varchar(30)</span> <span class="k">not null</span>,
+    <span class="k">primary key</span> (id)
+) <span class="k">engine</span>=InnoDB
+
+<span class="k">alter table</span> users <span class="k">add constraint</span> UK… <span class="k">unique</span> (username)</pre></div>
+<table><thead><tr><th>엔티티 (Java)</th><th>MySQL 컬럼</th><th>설명</th></tr></thead><tbody>
+<tr><td><code>@Id @GeneratedValue(strategy = IDENTITY) Long id</code></td><td><code>bigint auto_increment</code></td><td>번호를 MySQL이 1, 2, 3… 자동으로 매긴다. IDENTITY 전략은 MySQL의 AUTO_INCREMENT와 딱 맞는다.</td></tr>
+<tr><td><code>String title</code> (<code>nullable = false</code>)</td><td><code>varchar(255) not null</code></td><td>길이를 안 적으면 255</td></tr>
+<tr><td><code>@Column(length = 2000) String content</code></td><td><code>varchar(2000)</code></td><td>더 긴 글이 필요하면 <code>@Lob</code> 또는 <code>columnDefinition = "TEXT"</code></td></tr>
+<tr><td><code>LocalDateTime createdAt</code></td><td><code>datetime(6)</code></td><td>필드 이름 <b>camelCase → snake_case</b>(<code>created_at</code>)로 바뀐다</td></tr>
+<tr><td><code>@Column(unique = true) String username</code></td><td><code>unique</code> 제약조건</td><td>같은 아이디로 두 번 가입하면 DB가 막는다</td></tr>
+<tr><td><code>@Table(name = "users")</code></td><td>테이블 <code>users</code></td><td><code>user</code>는 여러 DB에서 예약어라 <b>users</b>로 피해 두었다 — 이 덕분에 MySQL에서도 그대로 동작한다</td></tr>
+</tbody></table>
+<h3 class="part">6-3. Dialect — DB마다 다른 SQL 사투리</h3>
+<div class="concept"><p>DB마다 SQL 문법이 조금씩 다르다(페이징 <code>LIMIT</code> vs <code>FETCH FIRST</code>, 자동 번호 <code>AUTO_INCREMENT</code> vs <code>IDENTITY</code> 등). Hibernate의 <b>Dialect</b>가 이 차이를 맞춰 준다.</p>
+<table><thead><tr><th>설정</th><th>설명</th></tr></thead><tbody>
+<tr><td>지정 안 함 (권장)</td><td>Hibernate가 연결된 DB의 종류 · 버전을 보고 <code>MySQLDialect</code>를 <b>자동 선택</b>한다.</td></tr>
+<tr><td><code>spring.jpa.database-platform: org.hibernate.dialect.MySQLDialect</code></td><td>직접 지정할 때. 예전 자료의 <code>MySQL8Dialect</code> · <code>MySQL57Dialect</code>는 최신 Hibernate에서 <b>없어졌거나 경고</b>가 난다 — 그냥 <code>MySQLDialect</code>를 쓴다.</td></tr>
+</tbody></table></div>
+<div class="lab"><div class="lbl">✍️ 실습</div><h4>ddl-auto 바꿔 보기</h4><ol><li>서버를 한 번 실행해 테이블을 만든 뒤 Postman으로 글을 하나 등록한다.</li><li><code>ddl-auto</code>를 <code>create</code>로 바꿔 재시작 → 글이 남아 있나?</li><li><code>validate</code>로 바꾸고 <code>Post</code>에 <code>private int viewCount;</code> 필드를 추가해 재시작 → 무슨 오류가 나나?</li><li>다시 <code>update</code>로 바꿔 재시작 → Workbench에서 <code>DESC post;</code>(또는 Schemas 🔄 후 post → Columns)로 컬럼이 추가됐는지 확인 후, 필드를 지우고 원래대로 돌린다.</li></ol><details><summary>정답 보기</summary><p>2) <code>create</code>는 테이블을 지우고 다시 만들어 <b>글이 사라진다</b>. 3) <code>Schema-validation: missing column [view_count] in table [post]</code>로 시작이 실패한다. 4) <code>update</code>는 <code>view_count int not null</code> 컬럼을 추가한다. 필드를 지워도 컬럼은 남는다 — 필요하면 <code>ALTER TABLE post DROP COLUMN view_count;</code>로 직접 지운다.</p></details></div>
+</section>
+
+<section class="module" id="c2m7"><h2><span class="num">7</span> 초기 데이터 — data.sql · 관리자 계정</h2>
+<div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>MySQL에서 <code>data.sql</code>이 기본으로 실행되지 않는 이유를 설명할 수 있다.</li><li>재시작해도 중복되지 않는 초기 데이터 SQL을 작성할 수 있다.</li></ul></div>
+<h3 class="part">7-1. data.sql은 왜 그대로 쓰면 안 되나</h3>
+<div class="ex"><div class="lbl">💡 backend/src/main/resources/data.sql (현재)</div><pre><span class="k">INSERT INTO</span> post (title, content) <span class="k">VALUES</span> (<span class="s">'첫 글'</span>, <span class="s">'안녕하세요. 팀 블로그입니다.'</span>);
+<span class="k">INSERT INTO</span> post (title, content) <span class="k">VALUES</span> (<span class="s">'두 번째 글'</span>, <span class="s">'React와 Spring Boot로 만들었습니다.'</span>);</pre></div>
+<table><thead><tr><th>DB</th><th>data.sql</th><th>결과</th></tr></thead><tbody>
+<tr><td>H2</td><td>시작할 때마다 실행</td><td>매번 빈 DB에 2개 → 항상 2개</td></tr>
+<tr><td>MySQL + <code>mode: always</code></td><td>시작할 때마다 실행</td><td>데이터가 남으므로 <b>재시작마다 2개씩 늘어난다</b> (2 → 4 → 6…)</td></tr>
+<tr><td>MySQL (기본 <code>embedded</code> · 이 교안 <code>never</code>)</td><td>실행 안 함</td><td>빈 게시판으로 시작</td></tr>
+</tbody></table>
+<p><code>spring.sql.init.mode</code>의 기본값은 <code>embedded</code> — <b>내장 DB(H2)일 때만</b> 실행한다. 그래서 5단원에서는 헷갈리지 않게 <code>never</code>로 명시했다. 가장 간단한 방법은 <b>초기 데이터 없이 시작</b>해 Postman이나 화면에서 글을 쓰는 것이다.</p>
+<h3 class="part">7-2. (선택) 한 번만 들어가는 초기 데이터</h3>
+<p>예시 글이 꼭 필요하다면, <b>테이블이 비어 있을 때만</b> 넣는 MySQL 전용 SQL을 따로 만든다.</p>
+<div class="ex"><div class="lbl">💡 backend/src/main/resources/data-mysql.sql (새 파일)</div><pre><span class="c">-- post 테이블이 비어 있을 때만 예시 글 2개를 넣는다</span>
+<span class="k">INSERT INTO</span> post (title, content, writer, created_at)
+<span class="k">SELECT</span> <span class="s">'첫 글'</span>, <span class="s">'안녕하세요. 팀 블로그입니다.'</span>, <span class="s">'admin'</span>, <span class="f">NOW</span>()
+<span class="k">FROM</span> DUAL <span class="k">WHERE NOT EXISTS</span> (<span class="k">SELECT</span> 1 <span class="k">FROM</span> post);
+
+<span class="k">INSERT INTO</span> post (title, content, writer, created_at)
+<span class="k">SELECT</span> <span class="s">'두 번째 글'</span>, <span class="s">'React와 Spring Boot로 만들었습니다.'</span>, <span class="s">'admin'</span>, <span class="f">NOW</span>()
+<span class="k">FROM</span> DUAL <span class="k">WHERE</span> (<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> post) = 1;</pre></div>
+<div class="ex"><div class="lbl">💡 application-mysql.yaml — sql.init 부분만 바꾸기</div><pre>  <span class="k">sql</span>:
+    <span class="k">init</span>:
+      <span class="k">mode</span>: <span class="s">always</span>                              <span class="c"># MySQL에서도 실행</span>
+      <span class="k">data-locations</span>: <span class="s">classpath:data-mysql.sql</span>   <span class="c"># data.sql 대신 이 파일만</span>
+      <span class="k">encoding</span>: <span class="s">UTF-8</span></pre></div>
+<table><thead><tr><th>설정 · 구문</th><th>설명</th></tr></thead><tbody>
+<tr><td><code>data-locations</code></td><td>실행할 SQL 파일 지정. 지정하면 기본 <code>data.sql</code>은 실행하지 않는다 → H2용 data.sql은 H2에서만 쓰인다.</td></tr>
+<tr><td><code>defer-datasource-initialization: true</code></td><td>공통 <code>application.yaml</code>에 이미 있다. Hibernate가 <b>테이블을 만든 뒤</b> SQL을 실행하게 한다. 없으면 “테이블이 없다” 오류.</td></tr>
+<tr><td><code>WHERE NOT EXISTS (SELECT 1 FROM post)</code></td><td>post에 한 줄이라도 있으면 INSERT 하지 않는다 → 재시작해도 늘어나지 않는다.</td></tr>
+<tr><td><code>created_at</code> · <code>writer</code></td><td>SQL로 넣으면 JPA의 <code>@CreatedDate</code>가 동작하지 않으므로 직접 <code>NOW()</code>를 넣는다.</td></tr>
+</tbody></table>
+<h3 class="part">7-3. 관리자 계정 — AdminInitializer</h3>
+<p>관리자 계정은 SQL이 아니라 자바 코드(<code>AdminInitializer</code>)가 만든다. 이 코드는 <b>“admin이 없을 때만”</b> 저장하므로 MySQL에서도 수정할 필요가 없다.</p>
+<div class="ex"><div class="lbl">💡 admin/AdminInitializer.java (변경 없음)</div><pre><span class="k">if</span> (userRepository.<span class="f">existsByUsername</span>(username)) {
+    <span class="k">return</span>;      <span class="c">// MySQL: 두 번째 실행부터는 여기서 끝 — 중복 생성 없음</span>
+}
+userRepository.<span class="f">save</span>(User.<span class="f">builder</span>() ... .<span class="f">role</span>(<span class="s">"ADMIN"</span>).<span class="f">build</span>());</pre></div>
+<table><thead><tr><th>DB</th><th>AdminInitializer 동작</th></tr></thead><tbody><tr><td>H2</td><td>재시작마다 DB가 비므로 <b>매번</b> admin 생성</td></tr><tr><td>MySQL</td><td><b>처음 한 번만</b> 생성 · 이후에는 MySQL에 저장된 admin을 그대로 사용</td></tr></tbody></table>
+<div class="note"><span class="lbl">📌 비밀번호를 바꾸려면?</span> MySQL에는 admin이 이미 있으므로 <code>ADMIN_PASSWORD</code> 환경변수를 바꿔도 <b>반영되지 않는다</b> (없을 때만 만들기 때문). 이미 만든 계정의 비밀번호를 바꾸려면 <code>DELETE FROM users WHERE username = 'admin';</code> 후 재시작하면 새 비밀번호로 다시 만들어진다(학습용 방법).</div>
+</section>
+<div class="pnav"><button class="pn" data-go="1">← 1부 MySQL 준비</button><button class="pn next" data-go="3">3부 확인 · 문제 해결 →</button></div></div>
+
+<!-- ===================== 3부 ===================== -->
+<div class="panel" id="c3" data-ch="3"><div class="chapter"><div class="eye">PART 3 · 단원 8~9</div><h2>3부. 확인 · 문제 해결</h2><p>mysql 프로파일로 실행 → Postman · React로 확인 → 재시작해도 데이터가 남는지 확인 → 자주 나는 오류</p></div>
+<nav class="toc"><h2>📚 3부. 확인 · 문제 해결 목차</h2><ol start="8"><li><a href="#c3m8">실행 · 데이터 확인</a></li><li><a href="#c3m9">자주 나는 오류 · 운영 팁</a></li></ol></nav>
+
+<section class="module" id="c3m8"><h2><span class="num">8</span> 실행 · 데이터 확인</h2>
+<div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>API로 저장한 데이터가 MySQL 테이블에 들어갔는지 SQL로 확인할 수 있다.</li><li>서버를 재시작해도 데이터가 남는 것(영속성)을 확인할 수 있다.</li></ul></div>
+<h3 class="part">8-1. 확인 순서</h3>
+<div class="flow"><span class="box">① MySQL 실행 중?</span><span class="arr">→</span><span class="box">② mysql 프로파일로<br>서버 실행</span><span class="arr">→</span><span class="box">③ 테이블 생성 확인</span><span class="arr">→</span><span class="box">④ Postman으로<br>가입 · 로그인 · 글쓰기</span><span class="arr">→</span><span class="box">⑤ Workbench에서 SELECT</span><span class="arr">→</span><span class="box">⑥ 서버 재시작 후<br>다시 조회</span></div>
+<h3 class="part">8-2. 테이블 확인</h3>
+<p>Workbench에서 <b>DOCKER-boarddb</b> 연결을 열고 Navigator <b>Schemas</b>를 🔄 새로고침하면 <code>boarddb → Tables</code> 아래에 <code>post</code> · <code>users</code>가 보인다. 테이블 우클릭 → <b>Select Rows - Limit 1000</b>으로 데이터를 바로 볼 수도 있다.</p>
+<div class="ex"><div class="lbl">💡 Workbench 쿼리 탭 (DOCKER-boarddb 연결)</div><pre><span class="k">SHOW TABLES</span>;
+<span class="k">DESC</span> post;
+<span class="k">SELECT</span> id, username, role, created_at <span class="k">FROM</span> users;</pre><div class="out">+-------------------+
+| Tables_in_boarddb |
++-------------------+
+| post              |
+| users             |
++-------------------+
++----+----------+-------+----------------------------+
+| id | username | role  | created_at                 |
++----+----------+-------+----------------------------+
+|  1 | admin    | ADMIN | 2026-12-10 09:30:12.123456 |
++----+----------+-------+----------------------------+</div></div>
+<h3 class="part">8-3. Postman으로 저장하고 Workbench에서 보기</h3>
+<table><thead><tr><th>순서</th><th>요청</th><th>Body / 헤더</th><th>기대 결과</th></tr></thead><tbody>
+<tr><td>1</td><td><span class="method m-post">POST</span> <code>/api/signup</code></td><td><code>{"username":"user1","password":"1234"}</code></td><td>201 · users에 user1 추가</td></tr>
+<tr><td>2</td><td><span class="method m-post">POST</span> <code>/api/auth/login</code></td><td>같은 아이디 · 비밀번호</td><td>200 · <code>token</code> 발급</td></tr>
+<tr><td>3</td><td><span class="method m-post">POST</span> <code>/api/posts</code></td><td>Authorization: Bearer 토큰 · <code>{"title":"MySQL 첫 글","content":"한글 테스트 😀"}</code></td><td>201 · post에 저장</td></tr>
+<tr><td>4</td><td><span class="method m-get">GET</span> <code>/api/posts</code></td><td>—</td><td>방금 쓴 글 포함</td></tr>
+</tbody></table>
+<div class="ex"><div class="lbl">💡 Workbench 쿼리 탭에서 확인</div><pre><span class="k">SELECT</span> id, title, writer, created_at <span class="k">FROM</span> post <span class="k">ORDER BY</span> id <span class="k">DESC</span>;</pre><div class="out">+----+--------------+--------+----------------------------+
+| id | title        | writer | created_at                 |
++----+--------------+--------+----------------------------+
+|  1 | MySQL 첫 글  | user1  | 2026-12-10 09:35:40.512000 |
++----+--------------+--------+----------------------------+</div></div>
+<h3 class="part">8-4. 재시작해도 남는다 — H2와 비교</h3>
+<table><thead><tr><th>상황</th><th>H2 (기본 실행)</th><th>MySQL (mysql 프로파일)</th></tr></thead><tbody>
+<tr><td>서버 재시작 후 <code>GET /api/posts</code></td><td>data.sql의 예시 글 2개만</td><td><b>방금 쓴 글이 그대로</b></td></tr>
+<tr><td>재시작 후 user1 로그인</td><td>401 (회원이 사라짐 → 다시 가입)</td><td><b>200</b> (회원이 남아 있음)</td></tr>
+<tr><td>새 글 번호</td><td>다시 3부터</td><td>마지막 번호 다음부터</td></tr>
+</tbody></table>
+<div class="note"><span class="lbl">💡 JWT 토큰은?</span> JWT는 DB에 저장하지 않으므로 DB를 바꿔도 동작이 같다. 서버를 재시작해도 <code>jwt.secret</code>이 같으면 기존 토큰을 그대로 쓸 수 있다(만료 1시간 전까지).</div>
+<h3 class="part">8-5. React 화면으로 확인</h3>
+<p>프론트엔드는 <b>고칠 것이 없다</b>. React는 <code>VITE_API_URL</code>(8080)의 API만 부르고, 그 뒤가 H2인지 MySQL인지 모른다. <code>npm run dev</code> 후 글을 쓰고, 서버를 재시작한 뒤 새로고침해 글이 남는지 본다. 관리자 화면(<code>/admin</code>)의 회원 수 · 글 수도 MySQL의 <code>COUNT(*)</code>와 같아야 한다.</p>
+<div class="lab"><div class="lbl">✍️ 실습</div><h4>Workbench에서 직접 바꾸고 API로 확인</h4><ol><li>Workbench 쿼리 탭에서 <code>UPDATE users SET role = 'ADMIN' WHERE username = 'user1';</code> 실행 (Output에 <i>1 row(s) affected</i>)</li><li>user1로 <b>다시 로그인</b>해 새 토큰을 받고 <code>GET /api/admin/dashboard</code>를 호출한다.</li></ol><details><summary>결과 · 이유</summary><p>200이 나온다. 관리자 API의 권한 변경(<code>PATCH /api/admin/users/{id}/role</code>)도 결국 이 UPDATE 문을 실행하는 것이다. 다시 로그인해야 하는 이유는 로그인할 때 받은 토큰 안에 <b>그때의 role</b>이 들어 있기 때문이다.</p></details></div>
+<div class="lab"><div class="lbl">✍️ 실습</div><h4>회원 탈퇴 시 글은?</h4><p>관리자 API로 user1을 삭제한 뒤 Workbench에서 <code>SELECT COUNT(*) FROM post WHERE writer = 'user1';</code>을 실행해 보자. <code>post.writer</code>에는 FK가 없으므로, 글이 함께 지워지는 것은 DB가 아니라 <code>AdminService</code> 코드 덕분이다.</p></div>
+</section>
+
+<section class="module" id="c3m9"><h2><span class="num">9</span> 자주 나는 오류 · 운영 팁</h2>
+<div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>DB 연결 오류 메시지를 보고 원인을 찾을 수 있다.</li><li>운영 환경에서 바꿔야 할 DB 설정을 안다.</li></ul></div>
+<h3 class="part">9-1. 오류 메시지 → 원인 → 해결</h3>
+<p class="muted">긴 스택 트레이스에서는 맨 아래 <b>Caused by:</b> 줄을 먼저 본다.</p>
+<table><thead><tr><th>오류 메시지 (일부)</th><th>원인</th><th>해결</th></tr></thead><tbody>
+<tr><td><code>Communications link failure</code><br><code>Connection refused</code></td><td>MySQL 서버가 꺼져 있거나 포트가 다름</td><td>PowerShell <code>Get-Service MySQL*</code> → <code>Start-Service MySQL97</code>(직접 설치 · 관리자 권한) 또는 <code>docker start blog-mysql</code> · URL 포트 확인</td></tr>
+<tr><td><code>Access denied for user 'springuser'@'172.17.0.1' (using password: YES)</code></td><td>비밀번호가 틀렸거나 사용자가 없음</td><td>Workbench DOCKER-boarddb 연결로 같은 계정이 접속되는지 먼저 확인 · Docker라면 사용자를 <code>'springuser'@'%'</code>로 만들었는지 확인 (<code>SELECT user, host FROM mysql.user;</code>) · 환경변수 <code>DB_PASSWORD</code>가 남아 있지 않은지 확인</td></tr>
+<tr><td><code>Unknown database 'boarddb'</code></td><td>데이터베이스를 안 만듦 · 이름 오타</td><td>Workbench(root)에서 <code>CREATE DATABASE boarddb …</code> (학습용으로 URL에 <code>&amp;createDatabaseIfNotExist=true</code>를 붙여도 된다 — 권한 필요)</td></tr>
+<tr><td><code>Public Key Retrieval is not allowed</code></td><td>MySQL 8+ 기본 인증 방식(caching_sha2_password)에서 SSL 없이 처음 접속</td><td>로컬 학습용이면 URL에 <code>&amp;allowPublicKeyRetrieval=true&amp;useSSL=false</code> 추가 (운영에서는 쓰지 말 것)</td></tr>
+<tr><td>Workbench: <code>Not connected</code> · <code>Failed to Connect to MySQL at 127.0.0.1:3308</code></td><td>Docker 컨테이너가 꺼져 있음 · 포트 불일치</td><td><code>docker start blog-mysql</code> 후 다시 접속 (2-3 참고)</td></tr>
+<tr><td>Workbench: <code>Error Code: 1175. You are using safe update mode</code></td><td>Workbench의 Safe Updates 옵션 — 키 컬럼 없는 WHERE의 UPDATE · DELETE를 막음</td><td>WHERE에 <code>id</code>(기본키)를 쓰거나, Edit → Preferences → SQL Editor → Safe Updates 해제 후 <b>재접속</b></td></tr>
+<tr><td><code>Table 'boarddb.post' doesn't exist</code></td><td><code>ddl-auto</code> 설정 누락 (MySQL 기본 none)</td><td><code>spring.jpa.hibernate.ddl-auto: update</code></td></tr>
+<tr><td><code>Failed to determine a suitable driver class</code><br>또는 로그에 <code>jdbc:h2:mem</code></td><td>mysql 프로파일이 안 켜짐 · 파일 이름 오타</td><td>로그의 <code>profile is active: "mysql"</code> 확인 · 파일명 <code>application-mysql.yaml</code> 확인</td></tr>
+<tr><td>한글이 <code>???</code>로 저장됨</td><td>DB · 테이블 문자셋이 utf8mb4가 아님</td><td>Workbench에서 <code>SHOW CREATE DATABASE boarddb;</code> 확인 → DB를 utf8mb4로 다시 만들고 테이블 재생성</td></tr>
+<tr><td><code>Incorrect string value: '\xF0\x9F\x98\x80…'</code></td><td>이모지를 utf8(mb3) 컬럼에 저장</td><td>위와 같이 utf8mb4로</td></tr>
+<tr><td><code>Duplicate entry '…' for key 'post.PRIMARY'</code></td><td>data.sql에서 id를 직접 넣었거나 <code>mode: always</code>로 같은 데이터 반복</td><td>id는 AUTO_INCREMENT에 맡기기 · 7-2의 NOT EXISTS 방식</td></tr>
+<tr><td><code>createdAt</code>이 9시간 차이</td><td>서버 · DB · 드라이버 시간대 불일치</td><td>URL <code>serverTimezone=Asia/Seoul</code> · Docker <code>TZ=Asia/Seoul</code></td></tr>
+<tr><td>Docker: <code>port is already allocated</code></td><td>3308을 이미 다른 프로그램(또는 같은 이름의 예전 컨테이너)이 사용 중</td><td><code>docker ps -a</code>로 확인 · 다른 포트(예: <code>-p 3309:3306</code>)로 띄우고 Workbench · <code>DB_PORT</code>도 같은 번호로</td></tr>
+<tr><td>Workbench · Spring Boot가 <b>엉뚱한 DB</b>에 접속 (boarddb가 안 보임)</td><td>포트를 3306으로 써서 PC에 설치된 다른 MySQL에 접속</td><td>포트를 <code>3308</code>로 · Workbench에서 <code>SELECT @@hostname, @@port, VERSION();</code>로 어느 서버인지 확인 (Docker면 hostname이 컨테이너 ID)</td></tr>
+</tbody></table>
+<h3 class="part">9-2. 개발용 vs 운영용 설정</h3>
+<table><thead><tr><th>항목</th><th>개발 (이 교안)</th><th>운영 (배포 서버)</th></tr></thead><tbody>
+<tr><td><code>ddl-auto</code></td><td><code>update</code></td><td><code>validate</code> 또는 <code>none</code> + Flyway</td></tr>
+<tr><td><code>show-sql</code></td><td><code>true</code></td><td><code>false</code> (로그가 너무 많아짐)</td></tr>
+<tr><td>비밀번호</td><td>yaml 기본값 <code>spring1234</code></td><td>환경변수 <code>DB_PASSWORD</code> · 클라우드 비밀 관리</td></tr>
+<tr><td>DB 위치</td><td><code>localhost</code></td><td>AWS RDS 등 — 환경변수 <code>DB_HOST</code></td></tr>
+<tr><td>DB 사용자 권한</td><td><code>ALL PRIVILEGES</code></td><td>SELECT · INSERT · UPDATE · DELETE 정도로 최소화</td></tr>
+<tr><td>H2 콘솔</td><td>H2일 때만 켜짐</td><td>항상 끔</td></tr>
+</tbody></table>
+<div class="ex"><div class="lbl">💡 환경변수로 다른 DB에 연결해 실행 — PowerShell</div><pre>$env:SPRING_PROFILES_ACTIVE = <span class="s">"mysql"</span>
+$env:DB_HOST     = <span class="s">"my-db.xxxxx.ap-northeast-2.rds.amazonaws.com"</span>
+$env:DB_USERNAME = <span class="s">"blog_app"</span>
+$env:DB_PASSWORD = <span class="s">'진짜-비밀번호'</span>     <span class="c"># $ 등 특수문자가 있으면 작은따옴표</span>
+$env:JWT_SECRET  = <span class="s">'운영용-비밀키'</span>
+java -jar .\build\libs\blog-0.0.1-SNAPSHOT.jar</pre><p class="muted">Linux 배포 서버라면 <code>$env:이름 = "값"</code> 대신 <code>export 이름=값</code>을 쓴다.</p><p class="muted">application-mysql.yaml을 고치지 않고 환경변수만 바꿔 다른 DB에 연결한다 — 5단원에서 <code>${DB_HOST:localhost}</code> 형태로 써 둔 이유다.</p></div>
+<h3 class="part">9-3. 정리 — 바뀐 곳</h3>
+<table><thead><tr><th>파일</th><th>변경</th></tr></thead><tbody>
+<tr><td><code>build.gradle</code></td><td>변경 없음 (<code>mysql-connector-j</code> 이미 포함)</td></tr>
+<tr><td><code>application.yaml</code></td><td>변경 없음 (H2 · 공통 설정)</td></tr>
+<tr><td><code>application-mysql.yaml</code></td><td><b>새 파일</b> — datasource · ddl-auto · sql.init · h2 콘솔 끄기</td></tr>
+<tr><td><code>data-mysql.sql</code></td><td><b>새 파일 (선택)</b> — 비어 있을 때만 예시 글</td></tr>
+<tr><td>자바 코드 · React 코드</td><td><b>변경 없음</b></td></tr>
+</tbody></table>
+<h3 class="part">9-4. 더 해 보기</h3>
+<div class="lab"><div class="lbl">✍️ 실습</div><h4>Docker Compose로 MySQL 띄우기</h4><p>2단원의 <code>docker run</code> 명령을 <code>backend/compose.yaml</code>로 옮겨 <code>docker compose up -d</code> 한 줄로 실행해 보자.</p><details><summary>힌트 보기</summary><pre><span class="k">services</span>:
+  <span class="k">mysql</span>:
+    <span class="k">image</span>: <span class="s">mysql:9.7</span>
+    <span class="k">container_name</span>: <span class="s">blog-mysql</span>
+    <span class="k">ports</span>: [<span class="s">"3308:3306"</span>]
+    <span class="k">environment</span>:
+      <span class="k">MYSQL_ROOT_PASSWORD</span>: <span class="s">pw1234</span>
+      <span class="k">MYSQL_DATABASE</span>: <span class="s">boarddb</span>
+      <span class="k">MYSQL_USER</span>: <span class="s">springuser</span>
+      <span class="k">MYSQL_PASSWORD</span>: <span class="s">spring1234</span>
+      <span class="k">TZ</span>: <span class="s">Asia/Seoul</span>
+    <span class="k">volumes</span>:
+      - <span class="s">blog-mysql-data:/var/lib/mysql</span>
+<span class="k">volumes</span>:
+  <span class="k">blog-mysql-data</span>:</pre></details></div>
+<div class="lab"><div class="lbl">✍️ 실습</div><h4>Flyway 맛보기</h4><p><code>build.gradle</code>에 <code>implementation 'org.springframework.boot:spring-boot-starter-flyway'</code>와 <code>runtimeOnly 'org.flywaydb:flyway-mysql'</code>을 추가하고, <code>resources/db/migration/V1__init.sql</code>에 6-2에서 본 CREATE TABLE 문을 옮긴 뒤 <code>ddl-auto: validate</code>로 실행해 보자. 테이블 변경 이력이 <code>flyway_schema_history</code> 테이블에 기록된다.</p><details><summary>힌트 보기</summary><p>이미 테이블이 있는 boarddb에서 시작하면 Flyway가 “비어 있지 않은 스키마” 오류를 낸다. 새 DB(<code>boarddb2</code>)를 만들어 연습하거나 <code>spring.flyway.baseline-on-migrate: true</code>를 사용한다.</p></details></div>
+<div class="note"><span class="lbl">💡 테스트는 H2로</span> <code>BlogApplicationTests</code>는 프로파일 없이 실행되므로 지금처럼 H2를 쓴다. MySQL이 없는 CI 환경에서도 테스트가 통과하는 것이 프로파일로 나눈 장점이다.</div>
+</section>
+<div class="pnav"><button class="pn" data-go="2">← 2부 Spring Boot 연결</button></div></div>
+</div>
+
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.tab'),panels=document.querySelectorAll('.panel');
+  function show(n,scroll){
+    n=String(n);
+    tabs.forEach(function(t){t.classList.toggle('on',t.dataset.ch===n);t.setAttribute('aria-selected',t.dataset.ch===n)});
+    panels.forEach(function(p){p.classList.toggle('on',p.dataset.ch===n)});
+    try{localStorage.setItem('boardwebMysqlTab',n)}catch(e){}
+    if(scroll){window.scrollTo({top:0,behavior:'smooth'})}
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){show(t.dataset.ch,true);history.replaceState(null,'','#c'+t.dataset.ch)})});
+  document.querySelectorAll('.pn').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.go,true);history.replaceState(null,'','#c'+b.dataset.go)})});
+  function fromHash(){
+    var m=location.hash.match(/^#c(\d+)/);if(m&&!document.getElementById('c'+m[1]))m=null;
+    if(m){show(m[1],false);var el=document.getElementById(location.hash.slice(1));if(el&&el.tagName==='SECTION')setTimeout(function(){el.scrollIntoView()},0);return true}
+    return false
+  }
+  window.addEventListener('hashchange',fromHash);
+  if(!fromHash()){var saved=null;try{saved=localStorage.getItem('boardwebMysqlTab')}catch(e){}if(!document.getElementById('c'+saved))saved='1';show(saved,false)}
+})();
+</script>
+<footer>BoardWeb 게시판 — H2에서 MySQL로 DB 바꾸기 · 학습 교안<br><span class="muted">코드 기준: blog-project (backend: com.example.blog · Spring Boot 4.2 · JWT 버전) · DB: boarddb (Docker blog-mysql · 127.0.0.1:3308) · 도구: MySQL Workbench · 명령: Windows PowerShell</span></footer>
+</body>
+</html>
