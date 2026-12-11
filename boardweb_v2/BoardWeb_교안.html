@@ -77,13 +77,13 @@
 </head>
 <body>
 <header class="hero">
-  <div class="eyebrow">Spring Boot · React · BoardWeb · 학습 교안 (1 게시글 API · 2 게시글 화면 · 3 회원 API · 4 회원 화면 · 5 관리자 API · 6 관리자 화면)</div>
+  <div class="eyebrow">Spring Boot · React · BoardWeb · 학습 교안 (1 게시글 API · 2 게시글 화면 · 3 회원 API · 4 회원 화면 · 5 관리자 API · 6 관리자 화면 · 7 글 수정·삭제 API · 8 글 수정·삭제 화면 · 9 댓글 API · 10 댓글 화면)</div>
   <h1>BoardWeb 게시판 — Spring Boot API · React 화면</h1>
-  <p>서버 API를 먼저 만들고 <b>Postman</b>으로 확인한 뒤 React 화면을 붙인다 — <b>게시글</b>(목록 · 상세 · 등록) → <b>회원</b>(회원가입 · 회원 목록 · Spring Security <b>JWT 로그인</b>) → <b>관리자</b>(대시보드 · 회원 권한 · 삭제)</p>
-  <div class="tags"><span>🍃 Spring Boot 4</span><span>☕ Java 21</span><span>🗄️ JPA · H2</span><span>🔐 Spring Security</span><span>🔑 JWT</span><span>🛡️ 관리자(ADMIN)</span><span>📮 Postman</span><span>⚛️ React 19</span><span>🟦 TypeScript</span><span>⚡ Vite</span><span>🧭 React Router</span><span>📡 axios</span><span>🎨 Bootstrap</span></div>
+  <p>서버 API를 먼저 만들고 <b>Postman</b>으로 확인한 뒤 React 화면을 붙인다 — <b>게시글</b>(목록 · 상세 · 등록) → <b>회원</b>(회원가입 · 회원 목록 · Spring Security <b>JWT 로그인</b>) → <b>관리자</b>(대시보드 · 회원 권한 · 삭제) → <b>글 수정 · 삭제</b>(수정은 작성자, 삭제는 관리자도) → <b>댓글</b>(작성 · 수정 · 삭제)</p>
+  <div class="tags"><span>🍃 Spring Boot 4</span><span>☕ Java 21</span><span>🗄️ JPA · H2</span><span>🔐 Spring Security</span><span>🔑 JWT</span><span>🛡️ 관리자(ADMIN)</span><span>✏️ 글 수정 · 삭제</span><span>💬 댓글</span><span>📮 Postman</span><span>⚛️ React 19</span><span>🟦 TypeScript</span><span>⚡ Vite</span><span>🧭 React Router</span><span>📡 axios</span><span>🎨 Bootstrap</span></div>
 </header>
 <div class="wrap">
-  <div class="tab-nav" role="tablist"><button class="tab" data-ch="1" role="tab"><span class="tno">1부</span> 게시글 API (Spring Boot)</button><button class="tab" data-ch="2" role="tab"><span class="tno">2부</span> 게시글 화면 (React)</button><button class="tab" data-ch="3" role="tab"><span class="tno">3부</span> 회원 API · 세션 로그인 (Spring Boot)</button><button class="tab" data-ch="4" role="tab"><span class="tno">4부</span> 회원 화면 (React)</button><button class="tab" data-ch="5" role="tab"><span class="tno">5부</span> 관리자 API (Spring Boot)</button><button class="tab" data-ch="6" role="tab"><span class="tno">6부</span> 관리자 화면 (React)</button></div>
+  <div class="tab-nav" role="tablist"><button class="tab" data-ch="1" role="tab"><span class="tno">1부</span> 게시글 API (Spring Boot)</button><button class="tab" data-ch="2" role="tab"><span class="tno">2부</span> 게시글 화면 (React)</button><button class="tab" data-ch="3" role="tab"><span class="tno">3부</span> 회원 API · 세션 로그인 (Spring Boot)</button><button class="tab" data-ch="4" role="tab"><span class="tno">4부</span> 회원 화면 (React)</button><button class="tab" data-ch="5" role="tab"><span class="tno">5부</span> 관리자 API (Spring Boot)</button><button class="tab" data-ch="6" role="tab"><span class="tno">6부</span> 관리자 화면 (React)</button><button class="tab" data-ch="7" role="tab"><span class="tno">7부</span> 글 수정 · 삭제 API (Spring Boot)</button><button class="tab" data-ch="8" role="tab"><span class="tno">8부</span> 글 수정 · 삭제 화면 (React)</button><button class="tab" data-ch="9" role="tab"><span class="tno">9부</span> 댓글 API (Spring Boot)</button><button class="tab" data-ch="10" role="tab"><span class="tno">10부</span> 댓글 화면 (React)</button></div>
   <div class="panel" id="c1" data-ch="1"><div class="chapter"><div class="eye">PART 1 · 단원 1~4</div><h2>1부. 게시글 API — Spring Boot · Postman</h2><p>프로젝트 구조 → Post 엔티티 · Repository → PostController(목록 · 상세 · 등록) → Postman으로 API 테스트 — 화면 없이 서버부터</p></div><nav class="toc"><h2>📚 1부. 게시글 API — Spring Boot · Postman 목차</h2><ol start="1"><li><a href="#c1m1">개요 · 프로젝트 구조 · 준비</a></li><li><a href="#c1m2">Post 엔티티 · Repository · 초기 데이터</a></li><li><a href="#c1m3">PostRequest · PostController — 목록 · 상세 · 등록 API</a></li><li><a href="#c1m4">Postman으로 게시글 API 테스트</a></li></ol></nav><section class="module" id="c1m1"><h2><span class="num">1</span> 개요 · 프로젝트 구조 · 준비</h2><div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>BoardWeb이 어떤 구조(React ↔ Spring Boot ↔ DB)로 동작하는지 설명할 수 있다.</li><li>이 교안의 진행 순서(서버 API → 화면, 게시글 → 회원)를 이해한다.</li><li>build.gradle · application.yaml에서 각 설정이 하는 일을 설명할 수 있다.</li></ul></div><h3 class="part">1-1. 무엇을 만드나</h3><div class="concept"><h3 class="blk">📖 BoardWeb — React + Spring Boot 게시판</h3><p>서버(Spring Boot)는 <b>JSON만 주고받는 REST API</b>를 만들고, 화면은 <b>React</b>가 따로 만든다. 서버를 먼저 만들고 <b>Postman</b>으로 API가 제대로 동작하는지 확인한 뒤, 그 API를 부르는 React 화면을 붙인다.</p><table><thead><tr><th>구분</th><th>기술</th><th>주소</th></tr></thead><tbody><tr><td>백엔드</td><td>Spring Boot 4.2 · Java 21 · Gradle · Spring Data JPA · H2 · Lombok · (3부) Spring Security</td><td><code>http://localhost:8080/api</code></td></tr><tr><td>프론트엔드</td><td>React 19 · TypeScript · Vite · React Router 7 · axios · Bootstrap 5</td><td><code>http://localhost:5173</code></td></tr><tr><td>테스트 도구</td><td><b>Postman</b> — 화면 없이 API에 직접 요청을 보내 본다</td><td>—</td></tr><tr><td>연결</td><td>axios가 <code>.env</code>의 <code>VITE_API_URL</code>(8080)로 요청 · 서버는 <b>CORS</b>로 5173을 허용</td><td>서로 다른 주소(포트)</td></tr></tbody></table></div><div class="flow"><span class="box">React (5173)<br><small>axios</small></span><span class="arr">→</span><span class="box">HTTP 요청 · JSON</span><span class="arr">→</span><span class="box">Spring Boot (8080)<br><small>Controller</small></span><span class="arr">→</span><span class="box">JPA Repository</span><span class="arr">→</span><span class="box">H2 (메모리 DB)</span></div><h3 class="part">1-2. 교안 진행 순서</h3><table><thead><tr><th>단계</th><th>내용</th><th>확인 방법</th></tr></thead><tbody><tr><td><b>1부</b> 게시글 API</td><td>Post 엔티티 · Repository · PostController (목록 · 상세 · 등록)</td><td>Postman</td></tr><tr><td><b>2부</b> 게시글 화면</td><td>React 프로젝트 · axios · 목록 · 상세 · 글쓰기 화면</td><td>브라우저</td></tr><tr><td><b>3부</b> 회원 API</td><td>Spring Security · 회원가입 · 회원 목록 · <b>세션 로그인 · 로그아웃 · 내 정보</b></td><td>Postman (쿠키)</td></tr><tr><td><b>4부</b> 회원 화면</td><td>로그인 상태(Context) · 회원가입 · 로그인 화면 · 로그인해야 글쓰기</td><td>브라우저</td></tr><tr><td><b>5부</b> 관리자 API</td><td>글쓴이 저장 · 관리자 계정 · <b>ADMIN만 쓰는 /api/admin</b> (현황 · 권한 변경 · 회원 · 글 삭제)</td><td>Postman (401 · 403 · 200)</td></tr><tr><td><b>6부</b> 관리자 화면</td><td>RequireAdmin · 관리자 버튼 · 대시보드 · 회원 관리 · 글 관리 탭</td><td>브라우저</td></tr></tbody></table><div class="note"><span class="lbl">💡 왜 API부터?</span> 화면에서 오류가 나면 <b>서버 문제인지 화면 문제인지</b> 헷갈린다. Postman으로 API가 맞게 동작하는 것을 먼저 확인해 두면, 화면에서 생긴 문제는 화면 코드만 보면 된다.</div><h3 class="part">1-3. 기능 · 주소 한눈에 보기</h3><table><thead><tr><th>기능</th><th>API</th><th>로그인</th><th>단원</th></tr></thead><tbody><tr><td>글 목록</td><td><span class="method m-get">GET</span> <code>/api/posts</code></td><td>—</td><td>3</td></tr><tr><td>글 상세</td><td><span class="method m-get">GET</span> <code>/api/posts/{id}</code></td><td>—</td><td>3</td></tr><tr><td>글 등록</td><td><span class="method m-post">POST</span> <code>/api/posts</code></td><td>3부부터 필요</td><td>3</td></tr><tr><td>회원가입</td><td><span class="method m-post">POST</span> <code>/api/signup</code></td><td>—</td><td>14</td></tr><tr><td>회원 목록</td><td><span class="method m-get">GET</span> <code>/api/users</code></td><td>—</td><td>14</td></tr><tr><td>로그인</td><td><span class="method m-post">POST</span> <code>/api/auth/login</code></td><td>—</td><td>15</td></tr><tr><td>내 정보 (로그인 확인)</td><td><span class="method m-get">GET</span> <code>/api/auth/me</code></td><td>필요</td><td>15</td></tr><tr><td>로그아웃</td><td><span class="method m-post">POST</span> <code>/api/auth/logout</code></td><td>필요</td><td>13</td></tr><tr><td>관리자 현황</td><td><span class="method m-get">GET</span> <code>/api/admin/dashboard</code></td><td><b>ADMIN</b></td><td>26</td></tr><tr><td>관리자 회원 목록</td><td><span class="method m-get">GET</span> <code>/api/admin/users</code></td><td><b>ADMIN</b></td><td>26</td></tr><tr><td>회원 권한 변경</td><td><span class="method m-put">PATCH</span> <code>/api/admin/users/{id}/role</code></td><td><b>ADMIN</b></td><td>26</td></tr><tr><td>회원 삭제 (글 함께)</td><td><span class="method m-del">DELETE</span> <code>/api/admin/users/{id}</code></td><td><b>ADMIN</b></td><td>26</td></tr><tr><td>관리자 글 목록</td><td><span class="method m-get">GET</span> <code>/api/admin/posts</code></td><td><b>ADMIN</b></td><td>26</td></tr><tr><td>글 삭제 (관리자)</td><td><span class="method m-del">DELETE</span> <code>/api/admin/posts/{id}</code></td><td><b>ADMIN</b></td><td>26</td></tr></tbody></table><h3 class="part">1-4. 폴더 구조 (완성 기준)</h3><pre>blog-project/
 ├─ backend/                         # Spring Boot (Gradle)
 │   ├─ build.gradle
@@ -1852,7 +1852,989 @@ pm.environment.<span class="f">set</span>(<span class="s">&quot;adminUserId&quot
   );
 }
 
-<span class="k">export</span> <span class="k">default</span> <span class="t">AdminPostsTab</span>;</pre></div><p>회원 관리 탭과 같은 구조다. 다른 점은 select가 없고, 제목을 누르면 <code>Link</code>로 상세 화면(<code>/posts/:id</code>)에 간다는 것뿐이다.</p><h3 class="part">32-2. 전체 시나리오</h3><table><thead><tr><th>#</th><th>할 일</th><th>결과</th></tr></thead><tbody><tr><td>1</td><td>서버 · 화면 실행 → hong으로 가입 · 로그인</td><td>머리글에 <b>hong님 · 로그아웃</b> (관리자 버튼 없음)</td></tr><tr><td>2</td><td>주소창에 <code>/admin</code></td><td><b>403</b> 관리자만 접근할 수 있는 페이지입니다.</td></tr><tr><td>3</td><td>hong으로 글 하나 등록 → 로그아웃</td><td>—</td></tr><tr><td>4</td><td>로그아웃 상태로 <code>/admin</code></td><td>로그인 화면으로</td></tr><tr><td>5</td><td><b>admin / admin1234</b>로 로그인</td><td>로그인 후 <code>/admin</code>으로 돌아옴 (from) · 머리글에 빨간 <b>관리자</b> 버튼</td></tr><tr><td>6</td><td>대시보드 탭</td><td>전체 회원 2 · 전체 글 3 · 최근 글에 hong의 글 (시작 글은 <code>-</code>)</td></tr><tr><td>7</td><td>회원 관리 → hong 권한을 ADMIN으로</td><td>확인 창 → 초록 알림 · 배지가 빨간 ADMIN</td></tr><tr><td>8</td><td>admin 행</td><td><code>(나)</code> 표시 · 버튼 없음</td></tr><tr><td>9</td><td>hong 삭제</td><td>“hong 회원과 작성 글 1개를 삭제했습니다.” · 대시보드 글 수 2</td></tr><tr><td>10</td><td>글 관리 → 시작 글 하나 삭제</td><td>“1번 글을 삭제했습니다.” · 목록(<code>/posts</code>)에서도 사라짐</td></tr></tbody></table><h3 class="part">32-3. 자주 나는 오류</h3><table><thead><tr><th>증상</th><th>원인</th><th>해결</th></tr></thead><tbody><tr><td>admin으로 로그인했는데 관리자 버튼이 없다</td><td>Header에서 <code>user.role === "admin"</code>처럼 소문자 · 4부 <code>User</code> 타입에 role 없음</td><td>서버 값은 대문자 <code>ADMIN</code></td></tr><tr><td>관리자 화면에 빨간 알림 “권한이 없습니다.”</td><td>DB에서 권한을 바꾸고 <b>예전 세션</b> 그대로</td><td>로그아웃 → 다시 로그인</td></tr><tr><td>새로고침하면 잠깐 로그인 화면으로 튕긴다</td><td>RequireAdmin에서 <code>loading</code> 검사를 빼먹음</td><td><code>if (loading) return null;</code></td></tr><tr><td>권한 select를 바꿔도 그대로</td><td><code>value</code>만 있고 <code>onChange</code>가 없거나, 성공 후 <code>setUsers</code>를 안 함</td><td>31-1 <code>handleRoleChange</code></td></tr><tr><td>“로그인이 필요합니다.” 알림 후 머리글은 admin님</td><td>서버 재시작 · 세션 만료(기본 30분)로 401. Context의 user는 그대로</td><td>다시 로그인</td></tr><tr><td>모든 관리자 요청이 401</td><td>api.ts에 <code>withCredentials: true</code> 없음 · CORS <code>allowCredentials</code> 없음</td><td>17단원 api.ts · 13단원 CORS</td></tr></tbody></table><h3 class="part">32-4. 더 해 보기</h3><div class="lab"><div class="lbl">✍️ 실습</div><h4>탭을 주소로 나누기</h4><p><code>/admin/users</code>로 바로 들어가면 회원 관리 탭이 열리게 해 보자. 새로고침해도 탭이 유지된다.</p><details><summary>힌트 보기</summary><p><code>App.tsx</code>에서 <code>&lt;Route path='/admin/*' …&gt;</code>로 바꾸고, <code>AdminPage</code> 안에서 <code>&lt;Routes&gt;</code>로 <code>index</code> · <code>users</code> · <code>posts</code>를 나눈다. 탭 버튼은 <code>NavLink</code>로 바꾸면 <code>active</code>가 자동으로 붙는다.</p></details></div><div class="lab"><div class="lbl">✍️ 실습</div><h4>회원 아이디로 검색</h4><p>회원 관리 탭 위에 입력칸을 두고, 입력한 글자가 들어 있는 회원만 보여 주자. 서버를 고치지 않고 <code>users.filter(u =&gt; u.username.includes(keyword))</code>로 할 수 있다.</p></div><div class="lab"><div class="lbl">✍️ 실습</div><h4>상세 화면에서 관리자 삭제</h4><p><code>PostDetail</code>에서 <code>user?.role === "ADMIN"</code>이면 <b>삭제</b> 버튼을 보여 주고, <code>adminApi.deletePost</code>를 부른 뒤 목록으로 이동해 보자.</p></div><div class="note"><span class="lbl">💡 관리자 기능에서 바뀐 곳 정리</span> 서버: <code>Post</code>(writer · createdAt) · <code>PostController.create</code> · <code>User.changeRole</code> · Repository 메서드 3개 · <code>SecurityConfig</code> 한 줄 · <code>admin</code> 패키지(6개 파일) · <code>application.yaml</code>. 화면: <code>admin</code> 폴더(7개 파일) · <code>Header</code> · <code>App</code>.</div></section><div class="pnav"><button class="pn" data-go="5">← 5부 관리자 API (Spring Boot)</button></div></div>
+<span class="k">export</span> <span class="k">default</span> <span class="t">AdminPostsTab</span>;</pre></div><p>회원 관리 탭과 같은 구조다. 다른 점은 select가 없고, 제목을 누르면 <code>Link</code>로 상세 화면(<code>/posts/:id</code>)에 간다는 것뿐이다.</p><h3 class="part">32-2. 전체 시나리오</h3><table><thead><tr><th>#</th><th>할 일</th><th>결과</th></tr></thead><tbody><tr><td>1</td><td>서버 · 화면 실행 → hong으로 가입 · 로그인</td><td>머리글에 <b>hong님 · 로그아웃</b> (관리자 버튼 없음)</td></tr><tr><td>2</td><td>주소창에 <code>/admin</code></td><td><b>403</b> 관리자만 접근할 수 있는 페이지입니다.</td></tr><tr><td>3</td><td>hong으로 글 하나 등록 → 로그아웃</td><td>—</td></tr><tr><td>4</td><td>로그아웃 상태로 <code>/admin</code></td><td>로그인 화면으로</td></tr><tr><td>5</td><td><b>admin / admin1234</b>로 로그인</td><td>로그인 후 <code>/admin</code>으로 돌아옴 (from) · 머리글에 빨간 <b>관리자</b> 버튼</td></tr><tr><td>6</td><td>대시보드 탭</td><td>전체 회원 2 · 전체 글 3 · 최근 글에 hong의 글 (시작 글은 <code>-</code>)</td></tr><tr><td>7</td><td>회원 관리 → hong 권한을 ADMIN으로</td><td>확인 창 → 초록 알림 · 배지가 빨간 ADMIN</td></tr><tr><td>8</td><td>admin 행</td><td><code>(나)</code> 표시 · 버튼 없음</td></tr><tr><td>9</td><td>hong 삭제</td><td>“hong 회원과 작성 글 1개를 삭제했습니다.” · 대시보드 글 수 2</td></tr><tr><td>10</td><td>글 관리 → 시작 글 하나 삭제</td><td>“1번 글을 삭제했습니다.” · 목록(<code>/posts</code>)에서도 사라짐</td></tr></tbody></table><h3 class="part">32-3. 자주 나는 오류</h3><table><thead><tr><th>증상</th><th>원인</th><th>해결</th></tr></thead><tbody><tr><td>admin으로 로그인했는데 관리자 버튼이 없다</td><td>Header에서 <code>user.role === "admin"</code>처럼 소문자 · 4부 <code>User</code> 타입에 role 없음</td><td>서버 값은 대문자 <code>ADMIN</code></td></tr><tr><td>관리자 화면에 빨간 알림 “권한이 없습니다.”</td><td>DB에서 권한을 바꾸고 <b>예전 세션</b> 그대로</td><td>로그아웃 → 다시 로그인</td></tr><tr><td>새로고침하면 잠깐 로그인 화면으로 튕긴다</td><td>RequireAdmin에서 <code>loading</code> 검사를 빼먹음</td><td><code>if (loading) return null;</code></td></tr><tr><td>권한 select를 바꿔도 그대로</td><td><code>value</code>만 있고 <code>onChange</code>가 없거나, 성공 후 <code>setUsers</code>를 안 함</td><td>31-1 <code>handleRoleChange</code></td></tr><tr><td>“로그인이 필요합니다.” 알림 후 머리글은 admin님</td><td>서버 재시작 · 세션 만료(기본 30분)로 401. Context의 user는 그대로</td><td>다시 로그인</td></tr><tr><td>모든 관리자 요청이 401</td><td>api.ts에 <code>withCredentials: true</code> 없음 · CORS <code>allowCredentials</code> 없음</td><td>17단원 api.ts · 13단원 CORS</td></tr></tbody></table><h3 class="part">32-4. 더 해 보기</h3><div class="lab"><div class="lbl">✍️ 실습</div><h4>탭을 주소로 나누기</h4><p><code>/admin/users</code>로 바로 들어가면 회원 관리 탭이 열리게 해 보자. 새로고침해도 탭이 유지된다.</p><details><summary>힌트 보기</summary><p><code>App.tsx</code>에서 <code>&lt;Route path='/admin/*' …&gt;</code>로 바꾸고, <code>AdminPage</code> 안에서 <code>&lt;Routes&gt;</code>로 <code>index</code> · <code>users</code> · <code>posts</code>를 나눈다. 탭 버튼은 <code>NavLink</code>로 바꾸면 <code>active</code>가 자동으로 붙는다.</p></details></div><div class="lab"><div class="lbl">✍️ 실습</div><h4>회원 아이디로 검색</h4><p>회원 관리 탭 위에 입력칸을 두고, 입력한 글자가 들어 있는 회원만 보여 주자. 서버를 고치지 않고 <code>users.filter(u =&gt; u.username.includes(keyword))</code>로 할 수 있다.</p></div><div class="lab"><div class="lbl">✍️ 실습</div><h4>상세 화면에서 관리자 삭제</h4><p><code>PostDetail</code>에서 <code>user?.role === "ADMIN"</code>이면 <b>삭제</b> 버튼을 보여 주고, <code>adminApi.deletePost</code>를 부른 뒤 목록으로 이동해 보자.</p></div><div class="note"><span class="lbl">💡 관리자 기능에서 바뀐 곳 정리</span> 서버: <code>Post</code>(writer · createdAt) · <code>PostController.create</code> · <code>User.changeRole</code> · Repository 메서드 3개 · <code>SecurityConfig</code> 한 줄 · <code>admin</code> 패키지(6개 파일) · <code>application.yaml</code>. 화면: <code>admin</code> 폴더(7개 파일) · <code>Header</code> · <code>App</code>.</div></section><div class="pnav"><button class="pn" data-go="5">← 5부 관리자 API (Spring Boot)</button><button class="pn next" data-go="7">7부 게시글 수정 · 삭제 API (Spring Boot) →</button></div></div>
+<div class="panel" id="c7" data-ch="7"><div class="chapter"><div class="eye">PART 7 · 단원 33~34</div><h2>7부. 게시글 수정 · 삭제 API — 수정은 작성자, 삭제는 관리자도</h2><p>Post.update → PostService(수정은 작성자만, 삭제는 작성자 · ADMIN · 변경 감지) · 서비스 테스트 → PostController PUT · DELETE → Postman으로 401 · 403 · 200 확인</p></div><nav class="toc"><h2>📚 7부. 게시글 수정 · 삭제 API — 수정은 작성자, 삭제는 관리자도 목차</h2><ol start="33"><li><a href="#c7m33">Post.update · PostService — 수정은 작성자만, 삭제는 작성자 · ADMIN</a></li><li><a href="#c7m34">PostController — PUT · DELETE · Postman으로 확인</a></li></ol></nav>
+<section class="module" id="c7m33"><h2><span class="num">33</span> Post.update · PostService — 수정은 작성자만, 삭제는 작성자 · ADMIN</h2><div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>글 수정 · 삭제 API의 주소와 응답 코드(200 · 400 · 401 · 403 · 404)를 설명할 수 있다.</li><li>수정은 “작성자 본인”, 삭제는 “작성자 또는 관리자”로 권한을 나눠 검사하고, 아니면 403으로 막을 수 있다.</li><li>관리자에게 수정 권한을 주지 않는 이유를 설명할 수 있다.</li><li>변경 감지로 save 없이 글을 수정할 수 있다.</li><li>서비스 테스트로 권한 규칙을 확인할 수 있다.</li></ul></div><h3 class="part">33-1. 무엇을 만드나</h3><p>지금까지 글은 쓰기만 할 수 있었다. 이제 <b>쓴 사람</b>이 고치거나 지울 수 있게 한다. 관리자(ADMIN)는 남의 글을 <b>지울 수는 있지만 고칠 수는 없다</b>.</p><table><thead><tr><th>메서드</th><th>주소</th><th>본문</th><th>성공</th></tr></thead><tbody><tr><td><span class="method m-put">PUT</span></td><td><code>/api/posts/{id}</code></td><td><code>{&quot;title&quot;: &quot;…&quot;, &quot;content&quot;: &quot;…&quot;}</code></td><td><code>200</code> · 수정된 글</td></tr><tr><td><span class="method m-del">DELETE</span></td><td><code>/api/posts/{id}</code></td><td>—</td><td><code>200</code> · <code>{"id": 1}</code></td></tr></tbody></table><table><thead><tr><th>실패</th><th>언제</th><th>응답 본문</th></tr></thead><tbody><tr><td><code>401</code></td><td>로그인 안 함 (SecurityConfig)</td><td><code>{&quot;error&quot;:&quot;로그인이 필요합니다.&quot;}</code></td></tr><tr><td><code>403</code></td><td>수정: 작성자가 아님 — 관리자 포함 (PostService)</td><td><code>{&quot;error&quot;:&quot;작성자만 수정할 수 있습니다.&quot;}</code></td></tr><tr><td><code>403</code></td><td>삭제: 작성자도 관리자도 아님 (PostService)</td><td><code>{&quot;error&quot;:&quot;작성자 또는 관리자만 삭제할 수 있습니다.&quot;}</code></td></tr><tr><td><code>400</code></td><td>수정할 때 제목이 비었음</td><td><code>{&quot;error&quot;:&quot;제목을 입력하세요.&quot;}</code></td></tr><tr><td><code>404</code></td><td>없는 글 번호</td><td><code>{&quot;error&quot;:&quot;글을 찾을 수 없습니다.&quot;}</code></td></tr></tbody></table><div class="concept"><h3 class="blk">📖 관리자는 왜 수정은 못 하게 하나</h3><p>글에는 <b>작성자 이름</b>이 붙어 있다. 관리자가 내용을 고치면 hong이 쓰지 않은 문장이 “작성자: hong”으로 남는다. 읽는 사람은 hong이 그렇게 썼다고 믿게 되고, hong은 자기가 하지 않은 말에 책임을 지게 된다. 관리자 계정이 털렸을 때 피해도 “삭제”보다 “내용 조작”이 훨씬 알아채기 어렵다.</p><p>관리자에게 필요한 것은 규칙을 어긴 글을 <b>치우는</b> 일이므로 삭제 권한이면 충분하다. 그래서 권한을 이렇게 나눈다.</p><table><thead><tr><th></th><th>작성자 본인</th><th>다른 회원</th><th>관리자(ADMIN)</th></tr></thead><tbody><tr><td>수정 (PUT)</td><td>✅</td><td>❌ 403</td><td>❌ 403</td></tr><tr><td>삭제 (DELETE)</td><td>✅</td><td>❌ 403</td><td>✅</td></tr></tbody></table><p class="muted">실무에서는 삭제 대신 “숨김(블라인드)” 상태를 두거나, 관리자 수정을 허용하되 “관리자가 수정함” 표시와 수정 이력을 남기는 방법도 쓴다.</p></div><h3 class="part">33-2. Post — update 메서드 추가</h3><div class="ex"><div class="lbl">💡 post/Post.java (추가한 부분)</div><pre>    <span class="k">public</span> <span class="k">void</span> <span class="f">update</span>(<span class="t">String</span> title, <span class="t">String</span> content){
+        <span class="k">this</span>.title = title;
+        <span class="k">this</span>.content = content;
+    }</pre></div><p>setter를 열지 않고, “제목과 내용을 바꾼다”는 뜻이 드러나는 메서드 하나만 둔다. 글쓴이 · 작성일은 바꿀 수 없다.</p><h3 class="part">33-3. PostService</h3><p>1부부터 컨트롤러가 Repository를 바로 불렀다. 수정 · 삭제는 “글 찾기 → 권한 검사 → 변경”처럼 단계가 있어서 서비스로 뺀다.</p><div class="ex"><div class="lbl">💡 post/PostService.java</div><pre><span class="k">package</span> com.example.blog.post;
+
+<span class="k">import</span> lombok.<span class="t">RequiredArgsConstructor</span>;
+<span class="k">import</span> org.springframework.security.access.<span class="t">AccessDeniedException</span>;
+<span class="k">import</span> org.springframework.security.core.<span class="t">Authentication</span>;
+<span class="k">import</span> org.springframework.stereotype.<span class="t">Service</span>;
+<span class="k">import</span> org.springframework.transaction.annotation.<span class="t">Transactional</span>;
+
+<span class="k">import</span> java.util.<span class="t">NoSuchElementException</span>;
+
+<span class="c">/**
+ * 글 수정/삭제. 수정은 작성자 본인만, 삭제는 작성자 본인 또는 ADMIN 만 가능하다.
+ * (관리자가 내용을 고치면 작성자가 쓰지 않은 글이 작성자 이름으로 남으므로, 관리자는 삭제만 한다)
+ * (권한 확인은 화면이 아니라 서버에서 한다. 버튼을 숨겨도 API 는 직접 호출할 수 있기 때문)
+ */</span>
+<span class="a">@RequiredArgsConstructor</span>
+<span class="a">@Service</span>
+<span class="a">@Transactional</span>(readOnly = <span class="k">true</span>)
+<span class="k">public</span> <span class="k">class</span> <span class="t">PostService</span> {
+    <span class="k">private</span> <span class="k">final</span> <span class="t">PostRepository</span> postRepository;
+
+    <span class="a">@Transactional</span>
+    <span class="k">public</span> <span class="t">Post</span> <span class="f">update</span>(<span class="t">Long</span> id, <span class="t">PostRequest</span> request, <span class="t">Authentication</span> authentication) {
+        <span class="k">if</span> (request.<span class="f">title</span>() == <span class="k">null</span> || request.<span class="f">title</span>().<span class="f">isBlank</span>()) {
+            <span class="k">throw</span> <span class="k">new</span> <span class="f">IllegalArgumentException</span>(<span class="s">&quot;제목을 입력하세요.&quot;</span>);
+        }
+        <span class="t">Post</span> post = <span class="f">getPost</span>(id);
+        <span class="f">checkWriter</span>(post, authentication);
+        post.<span class="f">update</span>(request.<span class="f">title</span>(), request.<span class="f">content</span>());   <span class="c">// 변경 감지(dirty checking)로 UPDATE</span>
+        <span class="k">return</span> post;
+    }
+
+    <span class="a">@Transactional</span>
+    <span class="k">public</span> <span class="k">void</span> <span class="f">delete</span>(<span class="t">Long</span> id, <span class="t">Authentication</span> authentication) {
+        <span class="t">Post</span> post = <span class="f">getPost</span>(id);
+        <span class="f">checkOwnerOrAdmin</span>(post, authentication);
+        <span class="c">// 댓글 기능이 생기면 여기서 글의 댓글을 먼저 삭제해야 한다 (commentRepository.deleteByPostId)</span>
+        postRepository.<span class="f">delete</span>(post);
+    }
+
+    <span class="k">private</span> <span class="t">Post</span> <span class="f">getPost</span>(<span class="t">Long</span> id) {
+        <span class="k">return</span> postRepository.<span class="f">findById</span>(id)
+                .<span class="f">orElseThrow</span>(() -&gt; <span class="k">new</span> <span class="f">NoSuchElementException</span>(<span class="s">&quot;글을 찾을 수 없습니다.&quot;</span>));
+    }
+
+    <span class="k">private</span> <span class="k">void</span> <span class="f">checkWriter</span>(<span class="t">Post</span> post, <span class="t">Authentication</span> authentication) {
+        <span class="k">if</span> (!<span class="f">isWriter</span>(post, authentication)) {
+            <span class="k">throw</span> <span class="k">new</span> <span class="f">AccessDeniedException</span>(<span class="s">&quot;작성자만 수정할 수 있습니다.&quot;</span>);
+        }
+    }
+
+    <span class="k">private</span> <span class="k">void</span> <span class="f">checkOwnerOrAdmin</span>(<span class="t">Post</span> post, <span class="t">Authentication</span> authentication) {
+        <span class="k">boolean</span> isWriter = <span class="f">isWriter</span>(post, authentication);
+        <span class="k">boolean</span> isAdmin = authentication.<span class="f">getAuthorities</span>().<span class="f">stream</span>()
+                .<span class="f">anyMatch</span>(a -&gt; <span class="s">&quot;ROLE_ADMIN&quot;</span>.<span class="f">equals</span>(a.<span class="f">getAuthority</span>()));
+        <span class="k">if</span> (!isWriter &amp;&amp; !isAdmin) {
+            <span class="k">throw</span> <span class="k">new</span> <span class="f">AccessDeniedException</span>(<span class="s">&quot;작성자 또는 관리자만 삭제할 수 있습니다.&quot;</span>);
+        }
+    }
+
+    <span class="k">private</span> <span class="k">boolean</span> <span class="f">isWriter</span>(<span class="t">Post</span> post, <span class="t">Authentication</span> authentication) {
+        <span class="k">return</span> authentication.<span class="f">getName</span>().<span class="f">equals</span>(post.<span class="f">getWriter</span>());
+    }
+}</pre></div><table><thead><tr><th>코드</th><th>의미</th></tr></thead><tbody><tr><td><code>@Transactional(readOnly = true)</code> (클래스)</td><td>25단원 AdminService와 같다. 쓰기 메서드에만 <code>@Transactional</code>을 다시 붙인다</td></tr><tr><td><code>request.title().isBlank()</code></td><td>공백만 있는 제목도 400. 권한 검사보다 먼저 해서 DB를 읽지 않고 끝낸다</td></tr><tr><td><code>getPost</code></td><td>없으면 <code>NoSuchElementException</code> → 컨트롤러가 404로</td></tr><tr><td><code>isWriter</code></td><td><code>authentication.getName()</code>(로그인 아이디)과 <code>post.getWriter()</code>가 같은지. 두 검사에서 함께 쓴다</td></tr><tr><td><code>checkWriter</code> (수정)</td><td>작성자만 통과. 관리자도 403 “작성자만 수정할 수 있습니다.”</td></tr><tr><td><code>checkOwnerOrAdmin</code> (삭제)</td><td>작성자이거나 권한에 <code>ROLE_ADMIN</code>이 있으면 통과</td></tr><tr><td><code>AccessDeniedException</code></td><td>Spring Security의 “권한 없음” 예외. 컨트롤러가 403으로</td></tr><tr><td><code>post.update(…)</code> 뒤 save 없음</td><td>변경 감지(25단원)로 트랜잭션이 끝날 때 UPDATE</td></tr><tr><td>댓글 주석</td><td>나중에 댓글이 생기면 이 자리에서 댓글을 먼저 지워야 한다 (9부 39단원)</td></tr></tbody></table><div class="concept"><h3 class="blk">📖 권한 검사는 두 겹</h3><p>“로그인했는가”는 <b>URL</b>만 보고 알 수 있으니 <code>SecurityConfig</code>가 맡는다. 하지만 “<b>이 글의</b> 작성자인가”는 DB에서 글을 꺼내 봐야 알 수 있다. 그래서 이 검사는 서비스가 맡는다.</p><div class="flow"><span class="box">PUT · DELETE 요청</span><span class="arr">→</span><span class="box">SecurityConfig: 로그인? (아니면 401)</span><span class="arr">→</span><span class="box">PostService: 수정은 작성자? 삭제는 작성자 · ADMIN? (아니면 403)</span><span class="arr">→</span><span class="box">수정 · 삭제</span></div></div><h3 class="part">33-4. PostServiceTests — 권한 규칙 테스트</h3><p>Postman으로 사람을 바꿔 가며 확인하기 전에, 규칙을 테스트 코드로 고정해 둔다. 로그인 없이 <code>Authentication</code>을 직접 만들어 넘긴다.</p><div class="ex"><div class="lbl">💡 src/test/java/com/example/blog/post/PostServiceTests.java</div><pre><span class="k">package</span> com.example.blog.post;
+
+<span class="k">import</span> org.junit.jupiter.api.<span class="t">BeforeEach</span>;
+<span class="k">import</span> org.junit.jupiter.api.<span class="t">Test</span>;
+<span class="k">import</span> org.springframework.beans.factory.annotation.<span class="t">Autowired</span>;
+<span class="k">import</span> org.springframework.boot.test.context.<span class="t">SpringBootTest</span>;
+<span class="k">import</span> org.springframework.security.access.<span class="t">AccessDeniedException</span>;
+<span class="k">import</span> org.springframework.security.authentication.<span class="t">UsernamePasswordAuthenticationToken</span>;
+<span class="k">import</span> org.springframework.security.core.<span class="t">Authentication</span>;
+<span class="k">import</span> org.springframework.security.core.authority.<span class="t">SimpleGrantedAuthority</span>;
+<span class="k">import</span> org.springframework.transaction.annotation.<span class="t">Transactional</span>;
+
+<span class="k">import</span> java.util.<span class="t">List</span>;
+<span class="k">import</span> java.util.<span class="t">NoSuchElementException</span>;
+
+<span class="k">import</span> <span class="k">static</span> org.junit.jupiter.api.<span class="t">Assertions</span>.*;
+
+<span class="a">@SpringBootTest</span>
+<span class="a">@Transactional</span>
+<span class="k">class</span> <span class="t">PostServiceTests</span> {
+
+    <span class="a">@Autowired</span> <span class="t">PostService</span> postService;
+    <span class="a">@Autowired</span> <span class="t">PostRepository</span> postRepository;
+
+    <span class="t">Post</span> post;
+
+    <span class="a">@BeforeEach</span>
+    <span class="k">void</span> <span class="f">setUp</span>() {
+        post = postRepository.<span class="f">save</span>(<span class="k">new</span> <span class="f">Post</span>(<span class="s">&quot;제목&quot;</span>, <span class="s">&quot;내용&quot;</span>, <span class="s">&quot;writer1&quot;</span>));
+    }
+
+    <span class="k">private</span> <span class="t">Authentication</span> <span class="f">auth</span>(<span class="t">String</span> username, <span class="t">String</span> role) {
+        <span class="k">return</span> <span class="k">new</span> <span class="f">UsernamePasswordAuthenticationToken</span>(username, <span class="k">null</span>,
+                <span class="t">List</span>.<span class="f">of</span>(<span class="k">new</span> <span class="f">SimpleGrantedAuthority</span>(<span class="s">&quot;ROLE_&quot;</span> + role)));
+    }
+
+    <span class="a">@Test</span>
+    <span class="k">void</span> 작성자는<span class="f">_수정할_수_있다</span>() {
+        <span class="t">Post</span> updated = postService.<span class="f">update</span>(post.<span class="f">getId</span>(), <span class="k">new</span> <span class="f">PostRequest</span>(<span class="s">&quot;새 제목&quot;</span>, <span class="s">&quot;새 내용&quot;</span>), <span class="f">auth</span>(<span class="s">&quot;writer1&quot;</span>, <span class="s">&quot;USER&quot;</span>));
+        <span class="f">assertEquals</span>(<span class="s">&quot;새 제목&quot;</span>, updated.<span class="f">getTitle</span>());
+        <span class="f">assertEquals</span>(<span class="s">&quot;새 내용&quot;</span>, updated.<span class="f">getContent</span>());
+    }
+
+    <span class="a">@Test</span>
+    <span class="k">void</span> 다른<span class="f">_사용자는_수정할_수_없다</span>() {
+        <span class="f">assertThrows</span>(<span class="t">AccessDeniedException</span>.<span class="k">class</span>,
+                () -&gt; postService.<span class="f">update</span>(post.<span class="f">getId</span>(), <span class="k">new</span> <span class="f">PostRequest</span>(<span class="s">&quot;x&quot;</span>, <span class="s">&quot;y&quot;</span>), <span class="f">auth</span>(<span class="s">&quot;other&quot;</span>, <span class="s">&quot;USER&quot;</span>)));
+    }
+
+    <span class="a">@Test</span>
+    <span class="k">void</span> 관리자도<span class="f">_남의_글은_수정할_수_없다</span>() {
+        <span class="f">assertThrows</span>(<span class="t">AccessDeniedException</span>.<span class="k">class</span>,
+                () -&gt; postService.<span class="f">update</span>(post.<span class="f">getId</span>(), <span class="k">new</span> <span class="f">PostRequest</span>(<span class="s">&quot;x&quot;</span>, <span class="s">&quot;y&quot;</span>), <span class="f">auth</span>(<span class="s">&quot;admin&quot;</span>, <span class="s">&quot;ADMIN&quot;</span>)));
+    }
+
+    <span class="a">@Test</span>
+    <span class="k">void</span> 작성자는<span class="f">_삭제할_수_있다</span>() {
+        postService.<span class="f">delete</span>(post.<span class="f">getId</span>(), <span class="f">auth</span>(<span class="s">&quot;writer1&quot;</span>, <span class="s">&quot;USER&quot;</span>));
+        <span class="f">assertFalse</span>(postRepository.<span class="f">existsById</span>(post.<span class="f">getId</span>()));
+    }
+
+    <span class="a">@Test</span>
+    <span class="k">void</span> 제목이<span class="f">_비면_수정할_수_없다</span>() {
+        <span class="f">assertThrows</span>(<span class="t">IllegalArgumentException</span>.<span class="k">class</span>,
+                () -&gt; postService.<span class="f">update</span>(post.<span class="f">getId</span>(), <span class="k">new</span> <span class="f">PostRequest</span>(<span class="s">&quot; &quot;</span>, <span class="s">&quot;y&quot;</span>), <span class="f">auth</span>(<span class="s">&quot;writer1&quot;</span>, <span class="s">&quot;USER&quot;</span>)));
+    }
+
+    <span class="a">@Test</span>
+    <span class="k">void</span> 관리자는<span class="f">_남의_글을_삭제할_수_있다</span>() {
+        postService.<span class="f">delete</span>(post.<span class="f">getId</span>(), <span class="f">auth</span>(<span class="s">&quot;admin&quot;</span>, <span class="s">&quot;ADMIN&quot;</span>));
+        <span class="f">assertFalse</span>(postRepository.<span class="f">existsById</span>(post.<span class="f">getId</span>()));
+    }
+
+    <span class="a">@Test</span>
+    <span class="k">void</span> 다른<span class="f">_사용자는_삭제할_수_없다</span>() {
+        <span class="f">assertThrows</span>(<span class="t">AccessDeniedException</span>.<span class="k">class</span>,
+                () -&gt; postService.<span class="f">delete</span>(post.<span class="f">getId</span>(), <span class="f">auth</span>(<span class="s">&quot;other&quot;</span>, <span class="s">&quot;USER&quot;</span>)));
+        <span class="f">assertTrue</span>(postRepository.<span class="f">existsById</span>(post.<span class="f">getId</span>()));
+    }
+
+    <span class="a">@Test</span>
+    <span class="k">void</span> 없는<span class="f">_글은_404</span>() {
+        <span class="f">assertThrows</span>(<span class="t">NoSuchElementException</span>.<span class="k">class</span>,
+                () -&gt; postService.<span class="f">delete</span>(-1<span class="t">L</span>, <span class="f">auth</span>(<span class="s">&quot;writer1&quot;</span>, <span class="s">&quot;USER&quot;</span>)));
+    }
+}</pre></div><table><thead><tr><th>코드</th><th>의미</th></tr></thead><tbody><tr><td><code>@SpringBootTest</code></td><td>앱 전체를 띄워 진짜 <code>PostService</code> · Repository로 테스트 (DB도 연결되므로 DB가 켜져 있어야 한다)</td></tr><tr><td><code>@Transactional</code> (테스트 클래스)</td><td>테스트가 끝나면 저장한 글을 <b>되돌린다</b>. DB에 테스트 글이 쌓이지 않는다</td></tr><tr><td><code>auth(&quot;writer1&quot;, &quot;USER&quot;)</code></td><td>로그인한 것처럼 아이디 · 권한을 담은 <code>Authentication</code>을 만든다</td></tr><tr><td><code>assertThrows(AccessDeniedException.class, …)</code></td><td>남이 고치거나 지우면 403 예외가 나야 통과</td></tr><tr><td><code>관리자도_남의_글은_수정할_수_없다</code></td><td>ADMIN 권한이어도 수정은 막힌다. 바로 아래 <code>관리자는_남의_글을_삭제할_수_있다</code>와 짝</td></tr><tr><td>메서드 이름이 한글</td><td>JUnit은 메서드 이름을 그대로 보여 주므로 결과 화면이 읽기 쉽다</td></tr></tbody></table><div class="out">&gt; gradlew test   (IntelliJ: 클래스 옆 ▶ 클릭)
+
+PostServiceTests &gt; 작성자는_수정할_수_있다() PASSED
+PostServiceTests &gt; 다른_사용자는_수정할_수_없다() PASSED
+PostServiceTests &gt; 관리자도_남의_글은_수정할_수_없다() PASSED
+PostServiceTests &gt; 작성자는_삭제할_수_있다() PASSED
+PostServiceTests &gt; 제목이_비면_수정할_수_없다() PASSED
+PostServiceTests &gt; 관리자는_남의_글을_삭제할_수_있다() PASSED
+PostServiceTests &gt; 다른_사용자는_삭제할_수_없다() PASSED
+PostServiceTests &gt; 없는_글은_404() PASSED</div></section>
+<section class="module" id="c7m34"><h2><span class="num">34</span> PostController — PUT · DELETE · Postman으로 확인</h2><div class="goal"><div class="lbl">🎯 학습목표</div><ul><li><code>@PutMapping</code> · <code>@DeleteMapping</code>으로 수정 · 삭제 API를 열 수 있다.</li><li>서비스의 예외를 <code>@ExceptionHandler</code>로 400 · 403 · 404 JSON으로 바꿀 수 있다.</li><li>작성자 · 다른 회원 · 관리자로 200 · 403을 각각 확인할 수 있다.</li></ul></div><h3 class="part">34-1. PostController</h3><div class="ex"><div class="lbl">💡 post/PostController.java</div><pre><span class="k">package</span> com.example.blog.post;
+
+<span class="k">import</span> org.springframework.http.<span class="t">HttpStatus</span>;
+<span class="k">import</span> org.springframework.http.<span class="t">ResponseEntity</span>;
+<span class="k">import</span> org.springframework.security.access.<span class="t">AccessDeniedException</span>;
+<span class="k">import</span> org.springframework.security.core.<span class="t">Authentication</span>;
+<span class="k">import</span> org.springframework.web.bind.annotation.*;
+<span class="k">import</span> org.springframework.web.server.<span class="t">ResponseStatusException</span>;
+
+<span class="k">import</span> java.util.<span class="t">List</span>;
+<span class="k">import</span> java.util.<span class="t">Map</span>;
+<span class="k">import</span> java.util.<span class="t">NoSuchElementException</span>;
+
+<span class="a">@RequestMapping</span>(<span class="s">&quot;/api/posts&quot;</span>)
+<span class="a">@RestController</span>
+<span class="k">public</span> <span class="k">class</span> <span class="t">PostController</span> {
+
+    <span class="k">private</span> <span class="k">final</span> <span class="t">PostRepository</span> postRepository;
+    <span class="k">private</span> <span class="k">final</span> <span class="t">PostService</span> postService;
+
+    <span class="k">public</span> <span class="f">PostController</span>(<span class="t">PostRepository</span> postRepository, <span class="t">PostService</span> postService){
+        <span class="k">this</span>.postRepository = postRepository;
+        <span class="k">this</span>.postService = postService;
+    }
+
+    <span class="a">@GetMapping</span>
+    <span class="k">public</span> <span class="t">List</span>&lt;<span class="t">Post</span>&gt; <span class="f">list</span>(){
+        <span class="k">return</span> postRepository.<span class="f">findAll</span>();
+    }
+
+    <span class="a">@GetMapping</span>(<span class="s">&quot;/{id}&quot;</span>)
+    <span class="k">public</span> <span class="t">Post</span> <span class="f">get</span>(<span class="a">@PathVariable</span> <span class="t">Long</span> id){
+        <span class="k">return</span> postRepository.<span class="f">findById</span>(id)
+                .<span class="f">orElseThrow</span>(() -&gt; <span class="k">new</span> <span class="f">ResponseStatusException</span>(<span class="t">HttpStatus</span>.<span class="t">NOT_FOUND</span>));
+    }
+
+    <span class="a">@PostMapping</span>
+    <span class="a">@ResponseStatus</span>(<span class="t">HttpStatus</span>.<span class="t">CREATED</span>)
+    <span class="k">public</span> <span class="t">Post</span> <span class="f">create</span>(<span class="a">@RequestBody</span> <span class="t">PostRequest</span> request, <span class="t">Authentication</span> authentication){
+        <span class="c">// 글쓴이는 클라이언트가 보내지 않고 로그인 아이디로 채운다 (위조 방지)</span>
+        <span class="k">return</span> postRepository.<span class="f">save</span>(<span class="k">new</span> <span class="f">Post</span>(request.<span class="f">title</span>(), request.<span class="f">content</span>(), authentication.<span class="f">getName</span>()));
+    }
+
+    <span class="c">/** 글 수정: 작성자 본인만 (아니면 403) */</span>
+    <span class="a">@PutMapping</span>(<span class="s">&quot;/{id}&quot;</span>)
+    <span class="k">public</span> <span class="t">Post</span> <span class="f">update</span>(<span class="a">@PathVariable</span> <span class="t">Long</span> id, <span class="a">@RequestBody</span> <span class="t">PostRequest</span> request, <span class="t">Authentication</span> authentication){
+        <span class="k">return</span> postService.<span class="f">update</span>(id, request, authentication);
+    }
+
+    <span class="c">/** 글 삭제: 작성자 본인 또는 ADMIN (아니면 403) */</span>
+    <span class="a">@DeleteMapping</span>(<span class="s">&quot;/{id}&quot;</span>)
+    <span class="k">public</span> <span class="t">Map</span>&lt;<span class="t">String</span>, <span class="t">Long</span>&gt; <span class="f">delete</span>(<span class="a">@PathVariable</span> <span class="t">Long</span> id, <span class="t">Authentication</span> authentication){
+        postService.<span class="f">delete</span>(id, authentication);
+        <span class="k">return</span> <span class="t">Map</span>.<span class="f">of</span>(<span class="s">&quot;id&quot;</span>, id);
+    }
+
+    <span class="a">@ExceptionHandler</span>(<span class="t">IllegalArgumentException</span>.<span class="k">class</span>)
+    <span class="k">public</span> <span class="t">ResponseEntity</span>&lt;<span class="t">Map</span>&lt;<span class="t">String</span>, <span class="t">String</span>&gt;&gt; <span class="f">badRequest</span>(<span class="t">IllegalArgumentException</span> e) {
+        <span class="k">return</span> <span class="t">ResponseEntity</span>.<span class="f">badRequest</span>().<span class="f">body</span>(<span class="t">Map</span>.<span class="f">of</span>(<span class="s">&quot;error&quot;</span>, e.<span class="f">getMessage</span>()));
+    }
+
+    <span class="a">@ExceptionHandler</span>(<span class="t">NoSuchElementException</span>.<span class="k">class</span>)
+    <span class="k">public</span> <span class="t">ResponseEntity</span>&lt;<span class="t">Map</span>&lt;<span class="t">String</span>, <span class="t">String</span>&gt;&gt; <span class="f">notFound</span>(<span class="t">NoSuchElementException</span> e) {
+        <span class="k">return</span> <span class="t">ResponseEntity</span>.<span class="f">status</span>(<span class="t">HttpStatus</span>.<span class="t">NOT_FOUND</span>).<span class="f">body</span>(<span class="t">Map</span>.<span class="f">of</span>(<span class="s">&quot;error&quot;</span>, e.<span class="f">getMessage</span>()));
+    }
+
+    <span class="a">@ExceptionHandler</span>(<span class="t">AccessDeniedException</span>.<span class="k">class</span>)
+    <span class="k">public</span> <span class="t">ResponseEntity</span>&lt;<span class="t">Map</span>&lt;<span class="t">String</span>, <span class="t">String</span>&gt;&gt; <span class="f">forbidden</span>(<span class="t">AccessDeniedException</span> e) {
+        <span class="k">return</span> <span class="t">ResponseEntity</span>.<span class="f">status</span>(<span class="t">HttpStatus</span>.<span class="t">FORBIDDEN</span>).<span class="f">body</span>(<span class="t">Map</span>.<span class="f">of</span>(<span class="s">&quot;error&quot;</span>, e.<span class="f">getMessage</span>()));
+    }
+}</pre></div><table><thead><tr><th>코드</th><th>의미</th></tr></thead><tbody><tr><td><code>PostService postService</code> (생성자)</td><td>1부의 생성자 주입에 매개변수 하나를 더한다. 목록 · 상세 · 작성은 그대로 Repository를 쓴다</td></tr><tr><td><code>@PutMapping(&quot;/{id}&quot;)</code></td><td>수정. 본문은 글쓰기와 같은 <code>PostRequest</code>(제목 · 내용)를 다시 쓴다</td></tr><tr><td><code>@DeleteMapping(&quot;/{id}&quot;)</code></td><td>삭제. 성공하면 지운 id를 <code>{"id": 1}</code>로 돌려준다 (5부 관리자 삭제와 같은 모양)</td></tr><tr><td><code>Authentication authentication</code></td><td>세션에 저장된 로그인 정보. 그대로 서비스에 넘긴다</td></tr><tr><td><code>@ExceptionHandler</code> 3개</td><td>26단원 AdminController와 같은 방식. 400 · 404 · 403을 <code>{"error": "…"}</code>로</td></tr></tbody></table><div class="note"><span class="lbl">💡 상세 조회 404는 모양이 다르다</span> <code>GET /api/posts/{id}</code>는 1부 그대로 <code>ResponseStatusException</code>을 써서 Spring 기본 오류 JSON(<code>{"status":404,"error":"Not Found",…}</code>)이 온다. 화면은 <code>getErrorMessage</code>로 둘 다 읽을 수 있다.</div><h3 class="part">34-2. SecurityConfig — 고칠 것이 없다</h3><table><thead><tr><th>요청</th><th>걸리는 규칙</th><th>결과</th></tr></thead><tbody><tr><td><span class="method m-get">GET</span> <code>/api/posts/1</code></td><td><code>GET /api/posts/**</code> permitAll</td><td>누구나</td></tr><tr><td><span class="method m-put">PUT</span> · <span class="method m-del">DELETE</span> <code>/api/posts/1</code></td><td><code>anyRequest().authenticated()</code></td><td>로그인 안 했으면 401 · 남의 글이면 서비스에서 403</td></tr></tbody></table><p><code>permitAll</code>은 <b>GET에만</b> 걸려 있어서 PUT · DELETE는 자연스럽게 로그인이 필요하다. CORS도 이미 PUT · DELETE를 허용한다.</p><h3 class="part">34-3. Postman으로 확인</h3><p>27단원처럼 로그아웃 → 다시 로그인으로 사람을 바꿔 가며 확인한다. 16단원 BoardWeb 컬렉션에 <b>글 수정 · 삭제</b> 폴더를 만든다. 서버를 막 켠 상태에서 시작한다.</p><table><thead><tr><th>#</th><th>요청</th><th>본문 · 로그인</th><th>기대 결과</th></tr></thead><tbody><tr><td>1</td><td><span class="method m-post">POST</span> <code>/api/signup</code></td><td>hong · kim 가입 (각각 test1234)</td><td><code>201</code></td></tr><tr><td>2</td><td><span class="method m-post">POST</span> <code>/api/auth/login</code></td><td>hong / test1234</td><td><code>200</code> · 세션 = hong</td></tr><tr><td>3</td><td><span class="method m-post">POST</span> <code>/api/posts</code></td><td><code>{"title":"hong의 글","content":"본문"}</code></td><td><code>201</code> → postId 저장</td></tr><tr><td>4</td><td><span class="method m-put">PUT</span> <code>/api/posts/{{postId}}</code></td><td><code>{"title":" ","content":"본문"}</code></td><td><code>400</code> 제목을 입력하세요.</td></tr><tr><td>5</td><td><span class="method m-put">PUT</span> 같은 주소</td><td><code>{"title":"수정한 제목","content":"수정한 내용"}</code></td><td><code>200</code> · title 변경 · writer = hong 그대로</td></tr><tr><td>6</td><td><span class="method m-put">PUT</span> <code>/api/posts/999999</code></td><td>제목 · 내용</td><td><code>404</code> 글을 찾을 수 없습니다.</td></tr><tr><td>7</td><td><span class="method m-post">POST</span> <code>/api/auth/logout</code></td><td>—</td><td><code>200</code></td></tr><tr><td>8</td><td><span class="method m-put">PUT</span> <code>/api/posts/{{postId}}</code></td><td>(세션 없음)</td><td><code>401</code></td></tr><tr><td>9</td><td><span class="method m-post">POST</span> <code>/api/auth/login</code></td><td>kim / test1234</td><td><code>200</code> · 세션 = kim</td></tr><tr><td>10</td><td><span class="method m-put">PUT</span> <code>/api/posts/{{postId}}</code></td><td>제목 · 내용</td><td><code>403</code> 작성자만 수정할 수 있습니다.</td></tr><tr><td>11</td><td><span class="method m-del">DELETE</span> 같은 주소</td><td>—</td><td><code>403</code> 작성자 또는 관리자만 삭제할 수 있습니다.</td></tr><tr><td>12</td><td><span class="method m-post">POST</span> <code>/api/auth/logout</code> → <span class="method m-post">POST</span> <code>/api/auth/login</code></td><td>admin / admin1234</td><td><code>200</code> · role = ADMIN</td></tr><tr><td>13</td><td><span class="method m-put">PUT</span> <code>/api/posts/{{postId}}</code></td><td>제목 · 내용</td><td><code>403</code> 작성자만 수정할 수 있습니다. — <b>관리자도 수정은 못 한다</b></td></tr><tr><td>14</td><td><span class="method m-del">DELETE</span> 같은 주소</td><td>—</td><td><code>200</code> <code>{"id":…}</code> — 관리자는 남의 글도 삭제</td></tr><tr><td>15</td><td><span class="method m-get">GET</span> 같은 주소</td><td>—</td><td><code>404</code></td></tr><tr><td>16</td><td><span class="method m-del">DELETE</span> 같은 주소</td><td>—</td><td><code>404</code> 글을 찾을 수 없습니다.</td></tr></tbody></table><h3 class="part">34-4. 자주 나는 오류</h3><table><thead><tr><th>증상</th><th>원인</th><th>해결</th></tr></thead><tbody><tr><td>내 글인데 수정이 403</td><td>다른 사람으로 로그인된 로그인 세션 · 글쓴이가 <code>null</code>인 시작 글 (data.sql · 5부 이전 글)</td><td>내 아이디로 새 글을 써서 확인. 시작 글은 관리자로</td></tr><tr><td>수정했는데 DB가 그대로</td><td><code>PostService</code> 메서드에 <code>@Transactional</code>이 없어 읽기 전용으로 실행</td><td>쓰기 메서드에 <code>@Transactional</code></td></tr><tr><td>403인데 본문이 <code>{"error":"권한이 없습니다."}</code></td><td><code>AccessDeniedException</code> 핸들러가 없어 Security의 기본 처리로 넘어감</td><td>34-1 <code>@ExceptionHandler(AccessDeniedException.class)</code></td></tr><tr><td>PUT이 405 Method Not Allowed</td><td><code>@PutMapping</code> 주소 오타 (<code>"{id}"</code>에 <code>/</code> 빠짐 등)</td><td><code>@PutMapping(&quot;/{id}&quot;)</code></td></tr><tr><td>관리자인데 남의 글 삭제가 403</td><td>DB에서 권한을 바꾼 뒤 <b>예전 세션</b> 그대로</td><td>로그아웃 → 다시 로그인</td></tr><tr><td>관리자인데 남의 글 수정이 403</td><td>정상이다. 수정은 작성자만 (33-1)</td><td>관리자는 삭제만 한다</td></tr></tbody></table></section><div class="pnav"><button class="pn" data-go="6">← 6부 관리자 화면 (React)</button><button class="pn next" data-go="8">8부 게시글 수정 · 삭제 화면 (React) →</button></div></div>
+<div class="panel" id="c8" data-ch="8"><div class="chapter"><div class="eye">PART 8 · 단원 35~36</div><h2>8부. 게시글 수정 · 삭제 화면 — 작성자 표시 · 버튼 · 수정 화면</h2><p>Post 타입에 글쓴이 추가 → canEditPost · canDeletePost(버튼 보이기) → PostDetail 수정 · 삭제 → PostEdit(/posts/:id/edit) → 실행 확인</p></div><nav class="toc"><h2>📚 8부. 게시글 수정 · 삭제 화면 — 작성자 표시 · 버튼 · 수정 화면 목차</h2><ol start="35"><li><a href="#c8m35">Post 타입 · postPermission · PostDetail — 작성자 표시 · 수정 · 삭제 버튼</a></li><li><a href="#c8m36">PostEdit.tsx · App 라우트 · 실행 확인</a></li></ol></nav>
+<section class="module" id="c8m35"><h2><span class="num">35</span> Post 타입 · postPermission · PostDetail — 작성자 표시 · 수정 · 삭제 버튼</h2><div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>서버가 보내 주는 글쓴이 · 작성일을 타입에 추가할 수 있다.</li><li>로그인한 사람에 따라 수정 · 삭제 버튼을 보이거나 숨길 수 있다.</li><li>삭제 전에 확인 창을 띄우고, 성공하면 목록으로 이동할 수 있다.</li></ul></div><h3 class="part">35-1. Post 타입 — writer · createdAt 추가</h3><div class="ex"><div class="lbl">💡 src/post/PostList.tsx (Post 타입 부분)</div><pre><span class="k">export</span> <span class="k">interface</span> <span class="t">Post</span> {
+  id: number;
+  title: string;
+  content: string;
+  writer: string | <span class="k">null</span>;
+  createdAt: string | <span class="k">null</span>;
+}</pre></div><p>5부에서 서버의 <code>Post</code>에 글쓴이 · 작성일이 생겼지만 화면 타입에는 없었다. 시작 글(data.sql)은 글쓴이가 없으므로 <code>null</code>을 허용한다.</p><h3 class="part">35-2. postPermission.ts — 수정 · 삭제 버튼 따로</h3><div class="ex"><div class="lbl">💡 src/post/postPermission.ts</div><pre><span class="k">import</span> <span class="k">type</span> { <span class="t">User</span> } <span class="k">from</span> <span class="s">&quot;../auth/authApi&quot;</span>;
+<span class="k">import</span> <span class="k">type</span> { <span class="t">Post</span> } <span class="k">from</span> <span class="s">&quot;./PostList&quot;</span>;
+
+<span class="c">// 화면에서 수정/삭제 버튼을 보여줄지 정한다. (실제 권한 확인은 서버에서 한다)</span>
+
+<span class="c">// 수정: 작성자 본인만</span>
+<span class="k">export</span> <span class="k">function</span> <span class="f">canEditPost</span>(user: <span class="t">User</span> | <span class="k">null</span>, post: <span class="t">Post</span>): boolean {
+  <span class="k">return</span> !!user &amp;&amp; user.username === post.writer;
+}
+
+<span class="c">// 삭제: 작성자 본인 또는 관리자</span>
+<span class="k">export</span> <span class="k">function</span> <span class="f">canDeletePost</span>(user: <span class="t">User</span> | <span class="k">null</span>, post: <span class="t">Post</span>): boolean {
+  <span class="k">if</span> (!user) <span class="k">return</span> <span class="k">false</span>;
+  <span class="k">return</span> user.role === <span class="s">&quot;ADMIN&quot;</span> || user.username === post.writer;
+}</pre></div><table><thead><tr><th>코드</th><th>의미</th></tr></thead><tbody><tr><td><code>canEditPost(user, post)</code></td><td><b>수정</b>: 내가 쓴 글일 때만. 상세 화면(버튼)과 수정 화면(접근) 두 곳에서 쓴다</td></tr><tr><td><code>canDeletePost(user, post)</code></td><td><b>삭제</b>: 내가 쓴 글이거나 ADMIN</td></tr><tr><td><code>user !== null</code> · <code>!user</code></td><td>로그인 안 했으면 항상 <code>false</code></td></tr><tr><td><code>user.role === &quot;ADMIN&quot;</code></td><td>서버 값은 대문자. 삭제에만 쓴다</td></tr><tr><td><code>user.username === post.writer</code></td><td>내가 쓴 글. 글쓴이가 <code>null</code>인 시작 글은 아무도 못 고치고, 관리자만 지울 수 있다</td></tr></tbody></table><div class="concept"><h3 class="blk">📖 버튼 숨기기 ≠ 보안</h3><p>이 함수는 <b>보여 주기</b>용이다. 개발자 도구나 Postman으로 PUT · DELETE를 직접 보내면 버튼이 없어도 요청할 수 있다. 그래서 진짜 검사는 서버(33-3 <code>checkWriter</code> · <code>checkOwnerOrAdmin</code>)가 하고, 화면은 그 결과(403 메시지)를 보여 줄 뿐이다.</p></div><h3 class="part">35-3. PostDetail.tsx</h3><div class="ex"><div class="lbl">💡 src/post/PostDetail.tsx</div><pre><span class="k">import</span> { useEffect, useState } <span class="k">from</span> <span class="s">&quot;react&quot;</span>;
+<span class="k">import</span> { <span class="t">Link</span>, useNavigate, useParams } <span class="k">from</span> <span class="s">&quot;react-router-dom&quot;</span>;
+<span class="k">import</span> <span class="k">type</span> { <span class="t">Post</span> } <span class="k">from</span> <span class="s">&quot;./PostList&quot;</span>;
+<span class="k">import</span> api, { getErrorMessage } <span class="k">from</span> <span class="s">&quot;../api/api&quot;</span>;
+<span class="k">import</span> { useAuth } <span class="k">from</span> <span class="s">&quot;../auth/AuthContext&quot;</span>;
+<span class="k">import</span> { canDeletePost, canEditPost } <span class="k">from</span> <span class="s">&quot;./postPermission&quot;</span>;
+
+<span class="k">const</span> <span class="t">PostDetail</span> = () =&gt; {
+  <span class="k">const</span> {id} = <span class="f">useParams</span>();
+  <span class="k">const</span> [post, setPost] = useState&lt;<span class="t">Post</span> | <span class="k">null</span>&gt;(<span class="k">null</span>);
+  <span class="k">const</span> [error, setError] = useState&lt;string | <span class="k">null</span>&gt;(<span class="k">null</span>);
+  <span class="k">const</span> { user } = <span class="f">useAuth</span>();
+  <span class="k">const</span> navigate = <span class="f">useNavigate</span>();
+
+
+  <span class="f">useEffect</span>(() =&gt; {
+    api.get&lt;<span class="t">Post</span>&gt;(<span class="s">`/posts/${id}`</span>)
+      .<span class="f">then</span>(res =&gt; <span class="f">setPost</span>(res.data))
+      .<span class="k">catch</span>(err =&gt; <span class="f">setError</span>(<span class="f">getErrorMessage</span>(err)));
+  }, [id]);
+
+  <span class="k">const</span> handleDelete = <span class="k">async</span> () =&gt; {
+    <span class="k">if</span>(!<span class="f">confirm</span>(<span class="s">&quot;이 글을 삭제할까요?&quot;</span>)) <span class="k">return</span>;
+    <span class="k">try</span>{
+      <span class="k">await</span> api.<span class="f">delete</span>(<span class="s">`/posts/${id}`</span>);
+      <span class="f">alert</span>(<span class="s">&quot;삭제되었습니다.&quot;</span>);
+      <span class="f">navigate</span>(<span class="s">&#x27;/posts&#x27;</span>);
+    }<span class="k">catch</span>(err){
+      <span class="f">alert</span>(<span class="f">getErrorMessage</span>(err));
+    }
+  }
+
+  <span class="k">if</span>(error) <span class="k">return</span> &lt;p className=<span class="s">&quot;text-danger&quot;</span>&gt;{error}&lt;/p&gt;
+  <span class="k">if</span>(!post) <span class="k">return</span> &lt;p className=<span class="s">&quot;text-muted&quot;</span>&gt;불러오는 중...&lt;/p&gt;
+
+  <span class="k">return</span>(
+    &lt;div className=<span class="s">&quot;mx-auto&quot;</span> style={{maxWidth: <span class="n">640</span>}}&gt;
+      &lt;article className=<span class="s">&quot;border rounded p-4&quot;</span>&gt;
+        &lt;header className=<span class="s">&quot;mb-4&quot;</span>&gt;
+          &lt;h2&gt;{post.title}&lt;/h2&gt;
+          {post.writer &amp;&amp; &lt;small className=<span class="s">&quot;text-muted&quot;</span>&gt;작성자: {post.writer}&lt;/small&gt;}
+        &lt;/header&gt;
+
+        &lt;section className=<span class="s">&quot;mb-5&quot;</span>&gt;
+          &lt;p className=<span class="s">&quot;fs-5&quot;</span> style={{whiteSpace: <span class="s">&#x27;pre-line&#x27;</span>}}&gt;{post.content}&lt;/p&gt;
+        &lt;/section&gt;
+
+        &lt;<span class="t">Link</span> to=<span class="s">&#x27;/posts&#x27;</span> className=<span class="s">&quot;btn btn-secondary btn-sm me-1&quot;</span>&gt;목록&lt;/<span class="t">Link</span>&gt;
+        {<span class="f">canEditPost</span>(user, post) &amp;&amp; (
+          &lt;<span class="t">Link</span> to={<span class="s">`/posts/${post.id}/edit`</span>} className=<span class="s">&quot;btn btn-primary btn-sm me-1&quot;</span>&gt;수정&lt;/<span class="t">Link</span>&gt;
+        )}
+        {<span class="f">canDeletePost</span>(user, post) &amp;&amp; (
+          &lt;button className=<span class="s">&quot;btn btn-danger btn-sm&quot;</span> onClick={handleDelete}&gt;삭제&lt;/button&gt;
+        )}
+      &lt;/article&gt;
+
+    &lt;/div&gt;
+  )
+}
+
+<span class="k">export</span> <span class="k">default</span> <span class="t">PostDetail</span>;</pre></div><table><thead><tr><th>바뀐 곳</th><th>의미</th></tr></thead><tbody><tr><td><code>useAuth()</code> · <code>useNavigate()</code></td><td>로그인한 사람 정보, 삭제 후 이동</td></tr><tr><td><code>{post.writer &amp;&amp; …}</code></td><td>제목 아래 “작성자: hong”. 글쓴이가 없으면 안 그린다</td></tr><tr><td><code>canEditPost(user, post) &amp;&amp; …</code></td><td>작성자에게만 <b>수정</b> 링크</td></tr><tr><td><code>canDeletePost(user, post) &amp;&amp; …</code></td><td>작성자 · 관리자에게 <b>삭제</b> 버튼. 관리자가 남의 글을 보면 삭제 버튼만 보인다</td></tr><tr><td><code>&lt;Link to={`/posts/${post.id}/edit`}&gt;</code></td><td>수정은 새 화면(36단원)으로 이동</td></tr><tr><td><code>handleDelete</code></td><td><code>confirm</code>으로 한 번 묻고 → <code>api.delete</code> → 알림 → <code>/posts</code>로. 실패하면 서버 메시지를 알림으로</td></tr></tbody></table></section>
+<section class="module" id="c8m36"><h2><span class="num">36</span> PostEdit.tsx · App 라우트 · 실행 확인</h2><div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>기존 글을 불러와 폼에 채우고, PUT으로 저장할 수 있다.</li><li>수정 화면을 로그인한 사람만 들어오게 라우트를 감쌀 수 있다.</li><li>작성자 · 다른 회원 · 관리자로 수정 · 삭제 흐름 전체를 확인할 수 있다.</li></ul></div><h3 class="part">36-1. PostEdit.tsx</h3><div class="ex"><div class="lbl">💡 src/post/PostEdit.tsx</div><pre><span class="k">import</span> { useEffect, useState, <span class="k">type</span> <span class="t">ChangeEvent</span>, <span class="k">type</span> <span class="t">FormEvent</span> } <span class="k">from</span> <span class="s">&quot;react&quot;</span>;
+<span class="k">import</span> { useNavigate, useParams } <span class="k">from</span> <span class="s">&quot;react-router-dom&quot;</span>;
+<span class="k">import</span> api, { getErrorMessage } <span class="k">from</span> <span class="s">&quot;../api/api&quot;</span>;
+<span class="k">import</span> { useAuth } <span class="k">from</span> <span class="s">&quot;../auth/AuthContext&quot;</span>;
+<span class="k">import</span> <span class="k">type</span> { <span class="t">Post</span> } <span class="k">from</span> <span class="s">&quot;./PostList&quot;</span>;
+<span class="k">import</span> { canEditPost } <span class="k">from</span> <span class="s">&quot;./postPermission&quot;</span>;
+
+<span class="k">interface</span> <span class="t">PostForm</span>{
+  title: string;
+  content: string;
+}
+
+<span class="k">const</span> <span class="t">PostEdit</span> = () =&gt; {
+  <span class="k">const</span> {id} = <span class="f">useParams</span>();
+  <span class="k">const</span> { user } = <span class="f">useAuth</span>();
+  <span class="k">const</span> navigate = <span class="f">useNavigate</span>();
+  <span class="k">const</span> [form, setForm] = useState&lt;<span class="t">PostForm</span> | <span class="k">null</span>&gt;(<span class="k">null</span>);
+  <span class="k">const</span> [error, setError] = useState&lt;string | <span class="k">null</span>&gt;(<span class="k">null</span>);
+
+  <span class="c">// 기존 글을 불러와 폼에 채운다</span>
+  <span class="f">useEffect</span>(() =&gt; {
+    api.get&lt;<span class="t">Post</span>&gt;(<span class="s">`/posts/${id}`</span>)
+      .<span class="f">then</span>(res =&gt; {
+        <span class="k">if</span>(!<span class="f">canEditPost</span>(user, res.data)){
+          <span class="f">setError</span>(<span class="s">&quot;작성자만 수정할 수 있습니다.&quot;</span>);
+          <span class="k">return</span>;
+        }
+        <span class="f">setForm</span>({ title: res.data.title, content: res.data.content ?? <span class="s">&#x27;&#x27;</span> });
+      })
+      .<span class="k">catch</span>(err =&gt; <span class="f">setError</span>(<span class="f">getErrorMessage</span>(err)));
+  }, [id, user]);
+
+  <span class="k">const</span> handleChange = (e: <span class="t">ChangeEvent</span>&lt;<span class="t">HTMLInputElement</span> | <span class="t">HTMLTextAreaElement</span>&gt;) =&gt; {
+    <span class="k">const</span> { name, value } = e.target;
+    <span class="f">setForm</span>(prev =&gt; prev &amp;&amp; ({...prev, [name]: value}))
+  }
+
+  <span class="k">const</span> handleSubmit = <span class="k">async</span> (e: <span class="t">FormEvent</span>&lt;<span class="t">HTMLFormElement</span>&gt;) =&gt; {
+    e.<span class="f">preventDefault</span>();
+    <span class="k">if</span>(!form) <span class="k">return</span>;
+    <span class="k">if</span>(!form.title.<span class="f">trim</span>()){
+      <span class="f">alert</span>(<span class="s">&quot;제목을 입력하세요.&quot;</span>);
+      <span class="k">return</span>;
+    }
+
+    <span class="k">try</span>{
+      <span class="k">await</span> api.put&lt;<span class="t">Post</span>&gt;(<span class="s">`/posts/${id}`</span>, form);
+      <span class="f">alert</span>(<span class="s">&quot;수정되었습니다.&quot;</span>);
+      <span class="f">navigate</span>(<span class="s">`/posts/${id}`</span>);
+    }<span class="k">catch</span>(err){
+      <span class="f">alert</span>(<span class="f">getErrorMessage</span>(err));
+    }
+  }
+
+  <span class="k">if</span>(error) <span class="k">return</span> &lt;p className=<span class="s">&quot;text-danger&quot;</span>&gt;{error}&lt;/p&gt;
+  <span class="k">if</span>(!form) <span class="k">return</span> &lt;p className=<span class="s">&quot;text-muted&quot;</span>&gt;불러오는 중...&lt;/p&gt;
+
+  <span class="k">return</span>(
+    &lt;div className=<span class="s">&quot;mx-auto&quot;</span> style={{maxWidth: <span class="n">640</span>}}&gt;
+      &lt;h2&gt;글수정&lt;/h2&gt;
+      &lt;form onSubmit={handleSubmit}&gt;
+        &lt;div className=<span class="s">&quot;mb-3&quot;</span>&gt;
+          &lt;label htmlFor=<span class="s">&quot;title&quot;</span> className=<span class="s">&quot;form-label&quot;</span>&gt;제목&lt;/label&gt;
+          &lt;input id=<span class="s">&#x27;title&#x27;</span> name=<span class="s">&quot;title&quot;</span> className=<span class="s">&quot;form-control&quot;</span>
+              value={form.title} onChange={handleChange} /&gt;
+        &lt;/div&gt;
+        &lt;div className=<span class="s">&quot;mb-3&quot;</span>&gt;
+          &lt;label htmlFor=<span class="s">&quot;content&quot;</span> className=<span class="s">&quot;form-label&quot;</span>&gt;글내용&lt;/label&gt;
+          &lt;textarea id=<span class="s">&#x27;content&#x27;</span> name=<span class="s">&quot;content&quot;</span> className=<span class="s">&quot;form-control&quot;</span> rows={<span class="n">8</span>}
+              value={form.content} onChange={handleChange} /&gt;
+        &lt;/div&gt;
+        &lt;button <span class="k">type</span>=<span class="s">&quot;submit&quot;</span> className=<span class="s">&quot;btn btn-primary me-1&quot;</span>&gt;수정&lt;/button&gt;
+        &lt;button <span class="k">type</span>=<span class="s">&quot;button&quot;</span> className=<span class="s">&quot;btn btn-secondary&quot;</span> onClick={() =&gt; <span class="f">navigate</span>(-<span class="n">1</span>)}&gt;취소&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/div&gt;
+  )
+}
+
+<span class="k">export</span> <span class="k">default</span> <span class="t">PostEdit</span>;</pre></div><table><thead><tr><th>코드</th><th>의미</th></tr></thead><tbody><tr><td><code>useState&lt;PostForm | null&gt;(null)</code></td><td>글을 불러오기 전에는 <code>null</code> → “불러오는 중...”</td></tr><tr><td><code>useEffect … [id, user]</code></td><td>글을 불러와 권한이 있으면 폼에 채운다. 권한이 없으면 폼 대신 빨간 문구</td></tr><tr><td><code>res.data.content ?? &#x27;&#x27;</code></td><td>내용이 <code>null</code>인 글도 textarea에 넣을 수 있게 빈 문자열로</td></tr><tr><td><code>setForm(prev =&gt; prev &amp;&amp; ({...prev, [name]: value}))</code></td><td>10단원 글쓰기의 <code>handleChange</code>와 같다. <code>prev</code>가 <code>null</code>이면 그대로</td></tr><tr><td><code>form.title.trim()</code></td><td>서버도 막지만(400) 요청 전에 한 번 더 확인</td></tr><tr><td><code>api.put(`/posts/${id}`, form)</code></td><td>성공하면 상세 화면으로 돌아간다</td></tr><tr><td><code>navigate(-1)</code></td><td>취소: 브라우저 뒤로 가기와 같다</td></tr></tbody></table><h3 class="part">36-2. App.tsx — 수정 라우트</h3><div class="ex"><div class="lbl">💡 src/App.tsx (추가한 부분)</div><pre><span class="k">import</span> <span class="t">PostEdit</span> <span class="k">from</span> <span class="s">&#x27;./post/PostEdit&#x27;</span>
+
+&lt;<span class="t">Route</span> path=<span class="s">&#x27;/posts/:id&#x27;</span> element={&lt;<span class="t">PostDetail</span> /&gt;} /&gt;
+&lt;<span class="t">Route</span> path=<span class="s">&#x27;/posts/:id/edit&#x27;</span> element={&lt;<span class="t">RequireAuth</span>&gt;&lt;<span class="t">PostEdit</span> /&gt;&lt;/<span class="t">RequireAuth</span>&gt;} /&gt;</pre></div><p>21단원 <code>RequireAuth</code>로 감싸면 로그아웃 상태에서 주소를 직접 쳐도 로그인 화면으로 갔다가 돌아온다.</p><h3 class="part">36-3. 전체 시나리오</h3><table><thead><tr><th>#</th><th>할 일</th><th>결과</th></tr></thead><tbody><tr><td>1</td><td>hong으로 로그인 → 글쓰기 → 상세</td><td>제목 아래 “작성자: hong” · <b>목록 · 수정 · 삭제</b> 버튼</td></tr><tr><td>2</td><td><b>수정</b> → 제목 · 내용 바꾸고 <b>수정</b></td><td>“수정되었습니다.” → 상세에 바뀐 내용</td></tr><tr><td>3</td><td>수정 화면에서 제목을 지우고 <b>수정</b></td><td>“제목을 입력하세요.” (요청 안 감)</td></tr><tr><td>4</td><td>로그아웃 → kim으로 로그인 → hong 글 상세</td><td><b>목록</b> 버튼만</td></tr><tr><td>5</td><td>주소창에 <code>/posts/{id}/edit</code></td><td>“작성자만 수정할 수 있습니다.”</td></tr><tr><td>6</td><td>로그아웃 상태로 <code>/posts/{id}/edit</code></td><td>로그인 화면으로</td></tr><tr><td>7</td><td>admin으로 로그인 → hong 글 상세</td><td><b>목록 · 삭제</b> 버튼만 (수정 없음)</td></tr><tr><td>7-1</td><td>admin으로 <code>/posts/{id}/edit</code></td><td>“작성자만 수정할 수 있습니다.”</td></tr><tr><td>8</td><td><b>삭제</b> → 확인</td><td>“삭제되었습니다.” → 목록에서 사라짐</td></tr></tbody></table><h3 class="part">36-4. 자주 나는 오류</h3><table><thead><tr><th>증상</th><th>원인</th><th>해결</th></tr></thead><tbody><tr><td>내 글인데 버튼이 안 보인다</td><td>35-1 <code>Post</code> 타입에 <code>writer</code>를 안 넣었거나 글쓴이가 없는 시작 글</td><td>타입 추가 · 새 글로 확인</td></tr><tr><td>관리자에게 수정 버튼이 보인다</td><td><code>canEditPost</code>에 ADMIN 조건을 넣었음 (삭제 함수와 섞임)</td><td>35-2: 수정은 작성자만</td></tr><tr><td>관리자에게 삭제 버튼이 안 보인다</td><td><code>user.role === "admin"</code>처럼 소문자</td><td>서버 값은 대문자 <code>ADMIN</code></td></tr><tr><td>수정 후 상세에 예전 내용</td><td><code>navigate</code> 전에 다른 주소로 감 · 서버 저장 실패를 놓침</td><td>Network 탭에서 PUT 응답 200 확인</td></tr><tr><td>삭제 알림 “로그인이 필요합니다.”</td><td>세션 만료(30분 동안 요청 없음)나 서버 재시작 → 401</td><td>다시 로그인</td></tr><tr><td><code>/posts/1/edit</code>에서 빈 화면</td><td>App.tsx에 라우트를 안 넣음</td><td>36-2</td></tr></tbody></table><h3 class="part">36-5. 더 해 보기</h3><div class="lab"><div class="lbl">✍️ 실습</div><h4>목록에 글쓴이 · 작성일 보이기</h4><p>35-1에서 타입에 넣은 <code>writer</code> · <code>createdAt</code>을 글 목록 표에도 보여 주자.</p><details><summary>힌트 보기</summary><p>6부 <code>adminApi.ts</code>의 <code>formatDate</code>를 다시 쓰면 <code>2026-12-10 10:02</code>처럼 보인다.</p></details></div><div class="lab"><div class="lbl">✍️ 실습</div><h4>“수정됨” 표시</h4><p><code>Post</code>에 <code>@LastModifiedDate private LocalDateTime updatedAt;</code>을 추가하고, 상세 화면에서 작성일과 다르면 “(수정됨)”을 붙여 보자.</p></div><div class="note"><span class="lbl">💡 게시글 수정 · 삭제에서 바뀐 곳 정리</span> 권한: 수정은 작성자만, 삭제는 작성자 · ADMIN. 서버: <code>Post.update</code> · <code>PostService</code>(새 파일) · <code>PostController</code>(PUT · DELETE · 예외 처리) · <code>PostServiceTests</code>. <code>SecurityConfig</code>는 그대로. 화면: <code>Post</code> 타입 · <code>postPermission.ts</code> · <code>PostDetail</code> · <code>PostEdit.tsx</code> · <code>App</code>.</div></section><div class="pnav"><button class="pn" data-go="7">← 7부 게시글 수정 · 삭제 API (Spring Boot)</button><button class="pn next" data-go="9">9부 댓글 API (Spring Boot) →</button></div></div>
+<div class="panel" id="c9" data-ch="9"><div class="chapter"><div class="eye">PART 9 · 단원 37~40</div><h2>9부. 댓글 API — 연관관계(@ManyToOne) · 작성자 권한 · Postman</h2><p>Comment 엔티티(글 1 : 댓글 N) · Repository → 응답 DTO · CommentService(수정은 작성자만, 삭제는 작성자 · ADMIN) → CommentController · 글/회원 삭제에 댓글 반영 → Postman으로 401 · 403 · 200 확인</p></div><nav class="toc"><h2>📚 9부. 댓글 API — 연관관계(@ManyToOne) · 작성자 권한 · Postman 목차</h2><ol start="37"><li><a href="#c9m37">개요 · Comment 엔티티 · CommentRepository</a></li><li><a href="#c9m38">CommentRequest · CommentResponse · CommentService</a></li><li><a href="#c9m39">CommentController · SecurityConfig · 글/회원 삭제에 댓글 반영</a></li><li><a href="#c9m40">Postman으로 댓글 API 테스트</a></li></ol></nav>
+<section class="module" id="c9m37"><h2><span class="num">37</span> 개요 · Comment 엔티티 · CommentRepository</h2><div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>댓글 API 네 개(목록 · 작성 · 수정 · 삭제)의 주소와 권한을 설명할 수 있다.</li><li><code>@ManyToOne</code>으로 댓글과 글을 외래 키로 묶을 수 있다.</li><li>메서드 이름만으로 “글 하나의 댓글” 조회 · 삭제 쿼리를 만들 수 있다.</li></ul></div><h3 class="part">37-1. 무엇을 만드나</h3><p>글 상세 화면 아래에 댓글을 달 수 있게 한다. 댓글은 <b>글에 속한</b> 데이터라서 주소도 글 아래에 둔다. 다만 수정 · 삭제는 댓글 id만 알면 되므로 <code>/api/comments/{id}</code>로 짧게 쓴다.</p><table><thead><tr><th>메서드</th><th>주소</th><th>권한</th><th>설명</th></tr></thead><tbody><tr><td><span class="method m-get">GET</span></td><td><code>/api/posts/{postId}/comments</code></td><td>누구나</td><td>글 하나의 댓글 목록 (오래된 순)</td></tr><tr><td><span class="method m-post">POST</span></td><td><code>/api/posts/{postId}/comments</code></td><td>로그인</td><td>댓글 작성. 작성자는 로그인한 아이디</td></tr><tr><td><span class="method m-put">PUT</span></td><td><code>/api/comments/{id}</code></td><td>작성자만</td><td>댓글 내용 수정 (관리자도 남의 댓글은 못 고친다)</td></tr><tr><td><span class="method m-del">DELETE</span></td><td><code>/api/comments/{id}</code></td><td>작성자 · 관리자</td><td>댓글 삭제</td></tr></tbody></table><table><thead><tr><th>comments 컬럼</th><th>타입</th><th>설명</th></tr></thead><tbody><tr><td><code>id</code></td><td>BIGINT PK</td><td>자동 증가</td></tr><tr><td><code>content</code></td><td>VARCHAR(500) NOT NULL</td><td>댓글 내용 (500자까지)</td></tr><tr><td><code>writer</code></td><td>VARCHAR(30) NOT NULL</td><td>작성자 아이디. <code>post.writer</code>와 같은 방식</td></tr><tr><td><code>post_id</code></td><td>BIGINT NOT NULL <b>FK</b></td><td>어느 글의 댓글인지 → <code>post.id</code></td></tr><tr><td><code>created_at</code> · <code>updated_at</code></td><td>DATETIME</td><td>작성 · 마지막 수정 시각 (자동)</td></tr></tbody></table><div class="concept"><h3 class="blk">📖 글 1 : 댓글 N — 연관관계</h3><p>글 하나에 댓글이 여러 개 달린다. DB에서는 <b>댓글 쪽</b>에 <code>post_id</code> 컬럼을 두고 외래 키(FK)로 <code>post.id</code>를 가리킨다. JPA에서는 이것을 댓글 엔티티의 <code>@ManyToOne Post post</code> 필드로 표현한다. 외래 키가 있으면 <b>없는 글 번호로 댓글을 저장하는 일</b>을 DB가 막아 준다.</p><div class="flow"><span class="box">Comment (N)</span><span class="arr">→</span><span class="box">post_id FK</span><span class="arr">→</span><span class="box">Post (1)</span></div><p>작성자는 5부의 <code>Post.writer</code>처럼 <b>아이디 문자열</b>로 둔다. 회원 삭제 · 권한 검사 모두 아이디로 하고 있으므로 같은 방식이 단순하다.</p></div><h3 class="part">37-2. Comment 엔티티</h3><div class="ex"><div class="lbl">💡 comment/Comment.java</div><pre><span class="k">package</span> com.example.blog.comment;
+
+<span class="k">import</span> com.example.blog.post.<span class="t">Post</span>;
+<span class="k">import</span> jakarta.persistence.*;
+<span class="k">import</span> lombok.<span class="t">AccessLevel</span>;
+<span class="k">import</span> lombok.<span class="t">Getter</span>;
+<span class="k">import</span> lombok.<span class="t">NoArgsConstructor</span>;
+<span class="k">import</span> org.springframework.data.annotation.<span class="t">CreatedDate</span>;
+<span class="k">import</span> org.springframework.data.annotation.<span class="t">LastModifiedDate</span>;
+<span class="k">import</span> org.springframework.data.jpa.domain.support.<span class="t">AuditingEntityListener</span>;
+
+<span class="k">import</span> java.time.<span class="t">LocalDateTime</span>;
+
+<span class="c">/** 게시글(Post)에 달린 댓글. 댓글 N : 글 1 */</span>
+<span class="a">@NoArgsConstructor</span>(access = <span class="t">AccessLevel</span>.<span class="t">PROTECTED</span>)
+<span class="a">@EntityListeners</span>(<span class="t">AuditingEntityListener</span>.<span class="k">class</span>)
+<span class="a">@Getter</span>
+<span class="a">@Table</span>(name = <span class="s">&quot;comments&quot;</span>)
+<span class="a">@Entity</span>
+<span class="k">public</span> <span class="k">class</span> <span class="t">Comment</span> {
+    <span class="a">@Id</span>
+    <span class="a">@GeneratedValue</span>(strategy = <span class="t">GenerationType</span>.<span class="t">IDENTITY</span>)
+    <span class="k">private</span> <span class="t">Long</span> id;
+
+    <span class="a">@Column</span>(length = <span class="n">500</span>, nullable = <span class="k">false</span>)
+    <span class="k">private</span> <span class="t">String</span> content;
+
+    <span class="c">/** 작성자 아이디 (Post.writer 와 같은 방식) */</span>
+    <span class="a">@Column</span>(length = <span class="n">30</span>, nullable = <span class="k">false</span>)
+    <span class="k">private</span> <span class="t">String</span> writer;
+
+    <span class="c">/** 어느 글의 댓글인지. comments.post_id → post.id 외래 키 */</span>
+    <span class="a">@ManyToOne</span>(fetch = <span class="t">FetchType</span>.<span class="t">LAZY</span>)
+    <span class="a">@JoinColumn</span>(name = <span class="s">&quot;post_id&quot;</span>, nullable = <span class="k">false</span>)
+    <span class="k">private</span> <span class="t">Post</span> post;
+
+    <span class="a">@CreatedDate</span>
+    <span class="k">private</span> <span class="t">LocalDateTime</span> createdAt;
+
+    <span class="a">@LastModifiedDate</span>
+    <span class="k">private</span> <span class="t">LocalDateTime</span> updatedAt;
+
+    <span class="k">public</span> <span class="f">Comment</span>(<span class="t">Post</span> post, <span class="t">String</span> content, <span class="t">String</span> writer) {
+        <span class="k">this</span>.post = post;
+        <span class="k">this</span>.content = content;
+        <span class="k">this</span>.writer = writer;
+    }
+
+    <span class="k">public</span> <span class="k">void</span> <span class="f">changeContent</span>(<span class="t">String</span> content) {
+        <span class="k">this</span>.content = content;
+    }
+}</pre></div><table><thead><tr><th>코드</th><th>의미</th></tr></thead><tbody><tr><td><code>@Table(name = &quot;comments&quot;)</code></td><td><code>COMMENT</code>는 SQL 키워드라 DB에 따라 테이블 이름으로 쓰면 문제가 된다. <code>users</code>처럼 복수형으로 피한다</td></tr><tr><td><code>@ManyToOne(fetch = FetchType.LAZY)</code></td><td>댓글 여러 개 → 글 하나. <b>LAZY</b>: 댓글을 읽을 때 글은 바로 읽지 않고, <code>getPost()</code>로 실제 값이 필요할 때 읽는다</td></tr><tr><td><code>@JoinColumn(name = &quot;post_id&quot;, nullable = false)</code></td><td>외래 키 컬럼 이름. 글 없는 댓글은 저장할 수 없다</td></tr><tr><td><code>@LastModifiedDate</code></td><td><code>@CreatedDate</code>와 짝. UPDATE가 실행될 때 시각을 채운다 (<code>@EnableJpaAuditing</code>은 이미 켜져 있다)</td></tr><tr><td><code>changeContent</code></td><td>setter 대신 의미 있는 이름의 메서드 하나만 연다. 수정은 변경 감지(25단원)로 처리</td></tr></tbody></table><p>서버를 다시 켜면 <code>ddl-auto: update</code>가 테이블과 외래 키를 만든다. 콘솔(show-sql)에서 확인해 보자.</p><div class="out">create table comments (
+    id bigint not null auto_increment,
+    content varchar(500) not null,
+    created_at datetime(6),
+    post_id bigint not null,
+    updated_at datetime(6),
+    writer varchar(30) not null,
+    primary key (id)
+) engine=InnoDB
+
+alter table comments
+    add constraint FK... foreign key (post_id) references post (id)</div><h3 class="part">37-3. CommentRepository</h3><div class="ex"><div class="lbl">💡 comment/CommentRepository.java</div><pre><span class="k">package</span> com.example.blog.comment;
+
+<span class="k">import</span> org.springframework.data.jpa.repository.<span class="t">JpaRepository</span>;
+
+<span class="k">import</span> java.util.<span class="t">List</span>;
+
+<span class="k">public</span> <span class="k">interface</span> <span class="t">CommentRepository</span> <span class="k">extends</span> <span class="t">JpaRepository</span>&lt;<span class="t">Comment</span>, <span class="t">Long</span>&gt; {
+    <span class="t">List</span>&lt;<span class="t">Comment</span>&gt; <span class="f">findByPostIdOrderByIdAsc</span>(<span class="t">Long</span> postId);   <span class="c">// 글 하나의 댓글 (오래된 순)</span>
+    <span class="k">long</span> <span class="f">deleteByPostId</span>(<span class="t">Long</span> postId);                       <span class="c">// 글 삭제 전에 그 글의 댓글 삭제</span>
+    <span class="k">long</span> <span class="f">deleteByWriter</span>(<span class="t">String</span> writer);                     <span class="c">// 회원 삭제 전에 그 회원의 댓글 삭제</span>
+    <span class="k">long</span> <span class="f">deleteByPostWriter</span>(<span class="t">String</span> writer);                 <span class="c">// 회원 삭제 전에 그 회원 글에 달린 댓글 삭제</span>
+}</pre></div><table><thead><tr><th>메서드</th><th>만들어지는 SQL (개념)</th></tr></thead><tbody><tr><td><code>findByPostIdOrderByIdAsc(postId)</code></td><td><code>… where post_id = ? order by id asc</code> — <code>PostId</code>는 <code>post.id</code>를 뜻한다</td></tr><tr><td><code>deleteByPostId(postId)</code></td><td>그 글의 댓글을 모두 삭제 (글 삭제 전에)</td></tr><tr><td><code>deleteByWriter(writer)</code></td><td>그 회원이 쓴 댓글을 모두 삭제 (회원 삭제 전에)</td></tr><tr><td><code>deleteByPostWriter(writer)</code></td><td><code>post.writer = ?</code>인 댓글 = 그 회원 <b>글에 달린</b> 남의 댓글까지 삭제</td></tr></tbody></table><div class="note"><span class="lbl">💡 delete 쿼리 메서드는 트랜잭션 안에서</span> <code>deleteBy…</code>는 대상을 조회한 뒤 하나씩 지운다. 반드시 <code>@Transactional</code> 메서드 안에서 불러야 한다. 35-3의 <code>AdminService</code>가 그렇다.</div></section>
+<section class="module" id="c9m38"><h2><span class="num">38</span> CommentRequest · CommentResponse · CommentService</h2><div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>엔티티 대신 응답 DTO(record)를 돌려주는 이유를 설명할 수 있다.</li><li>수정은 “작성자 본인”, 삭제는 “작성자 또는 관리자”만 하도록 서비스에서 검사할 수 있다.</li><li>빈 내용 · 너무 긴 내용을 400으로 막을 수 있다.</li></ul></div><h3 class="part">38-1. 요청 · 응답 DTO</h3><div class="ex"><div class="lbl">💡 comment/CommentRequest.java</div><pre><span class="k">package</span> com.example.blog.comment;
+
+<span class="k">public</span> <span class="k">record</span> <span class="f">CommentRequest</span>(<span class="t">String</span> content) {
+}</pre></div><div class="ex"><div class="lbl">💡 comment/CommentResponse.java</div><pre><span class="k">package</span> com.example.blog.comment;
+
+<span class="k">import</span> java.time.<span class="t">LocalDateTime</span>;
+
+<span class="c">/** 댓글 응답. 엔티티(Post 프록시 포함)를 그대로 보내지 않고 필요한 값만 담는다. */</span>
+<span class="k">public</span> <span class="k">record</span> <span class="f">CommentResponse</span>(<span class="t">Long</span> id, <span class="t">Long</span> postId, <span class="t">String</span> content, <span class="t">String</span> writer,
+                              <span class="t">LocalDateTime</span> createdAt, <span class="t">LocalDateTime</span> updatedAt) {
+
+    <span class="k">public</span> <span class="k">static</span> <span class="t">CommentResponse</span> <span class="f">from</span>(<span class="t">Comment</span> comment) {
+        <span class="k">return</span> <span class="k">new</span> <span class="f">CommentResponse</span>(comment.<span class="f">getId</span>(), comment.<span class="f">getPost</span>().<span class="f">getId</span>(), comment.<span class="f">getContent</span>(),
+                comment.<span class="f">getWriter</span>(), comment.<span class="f">getCreatedAt</span>(), comment.<span class="f">getUpdatedAt</span>());
+    }
+}</pre></div><table><thead><tr><th>코드</th><th>의미</th></tr></thead><tbody><tr><td><code>CommentRequest(content)</code></td><td>클라이언트는 <b>내용만</b> 보낸다. 작성자 · 글 번호는 로그인 세션과 주소에서 꺼낸다 (위조 방지)</td></tr><tr><td><code>postId</code></td><td><code>Post</code> 전체 대신 번호만. <code>getPost().getId()</code>는 LAZY여도 추가 SELECT 없이 id를 돌려준다</td></tr><tr><td><code>updatedAt</code></td><td>화면에서 <code>createdAt</code>과 다르면 “(수정됨)”을 붙인다</td></tr></tbody></table><div class="warn"><span class="lbl">⚠️ Comment 엔티티를 그대로 return 하면</span> <code>post</code> 필드는 LAZY라서 실제 객체가 아니라 <b>프록시</b>다. Jackson이 이것을 JSON으로 바꾸다가 <code>hibernateLazyInitializer</code> · <code>ByteBuddyInterceptor</code> 관련 오류가 나거나, 글 본문까지 통째로 딸려 나간다. 그래서 필요한 값만 담은 <code>CommentResponse</code>로 바꿔서 보낸다.</div><h3 class="part">38-2. CommentService</h3><div class="ex"><div class="lbl">💡 comment/CommentService.java</div><pre><span class="k">package</span> com.example.blog.comment;
+
+<span class="k">import</span> com.example.blog.post.<span class="t">Post</span>;
+<span class="k">import</span> com.example.blog.post.<span class="t">PostRepository</span>;
+<span class="k">import</span> lombok.<span class="t">RequiredArgsConstructor</span>;
+<span class="k">import</span> org.springframework.security.access.<span class="t">AccessDeniedException</span>;
+<span class="k">import</span> org.springframework.stereotype.<span class="t">Service</span>;
+<span class="k">import</span> org.springframework.transaction.annotation.<span class="t">Transactional</span>;
+
+<span class="k">import</span> java.util.<span class="t">List</span>;
+<span class="k">import</span> java.util.<span class="t">NoSuchElementException</span>;
+
+<span class="c">/**
+ * 댓글 조회 · 작성 · 수정 · 삭제.
+ * - 수정: 작성자 본인만 (게시글과 같은 규칙)
+ * - 삭제: 작성자 본인 또는 관리자(ADMIN)
+ */</span>
+<span class="a">@RequiredArgsConstructor</span>
+<span class="a">@Service</span>
+<span class="a">@Transactional</span>(readOnly = <span class="k">true</span>)
+<span class="k">public</span> <span class="k">class</span> <span class="t">CommentService</span> {
+    <span class="k">private</span> <span class="k">static</span> <span class="k">final</span> <span class="k">int</span> <span class="t">MAX_LENGTH</span> = <span class="n">500</span>;
+
+    <span class="k">private</span> <span class="k">final</span> <span class="t">CommentRepository</span> commentRepository;
+    <span class="k">private</span> <span class="k">final</span> <span class="t">PostRepository</span> postRepository;
+
+    <span class="k">public</span> <span class="t">List</span>&lt;<span class="t">CommentResponse</span>&gt; <span class="f">findByPost</span>(<span class="t">Long</span> postId) {
+        <span class="k">if</span> (!postRepository.<span class="f">existsById</span>(postId)) {
+            <span class="k">throw</span> <span class="k">new</span> <span class="f">NoSuchElementException</span>(<span class="s">&quot;글을 찾을 수 없습니다.&quot;</span>);
+        }
+        <span class="k">return</span> commentRepository.<span class="f">findByPostIdOrderByIdAsc</span>(postId).<span class="f">stream</span>()
+                .<span class="f">map</span>(<span class="t">CommentResponse</span>::from).<span class="f">toList</span>();
+    }
+
+    <span class="a">@Transactional</span>
+    <span class="k">public</span> <span class="t">CommentResponse</span> <span class="f">create</span>(<span class="t">Long</span> postId, <span class="t">String</span> content, <span class="t">String</span> loginUsername) {
+        <span class="t">Post</span> post = postRepository.<span class="f">findById</span>(postId)
+                .<span class="f">orElseThrow</span>(() -&gt; <span class="k">new</span> <span class="f">NoSuchElementException</span>(<span class="s">&quot;글을 찾을 수 없습니다.&quot;</span>));
+        <span class="t">Comment</span> comment = commentRepository.<span class="f">save</span>(<span class="k">new</span> <span class="f">Comment</span>(post, <span class="f">validate</span>(content), loginUsername));
+        <span class="k">return</span> <span class="t">CommentResponse</span>.<span class="f">from</span>(comment);
+    }
+
+    <span class="a">@Transactional</span>
+    <span class="k">public</span> <span class="t">CommentResponse</span> <span class="f">update</span>(<span class="t">Long</span> commentId, <span class="t">String</span> content, <span class="t">String</span> loginUsername) {
+        <span class="t">Comment</span> comment = <span class="f">getComment</span>(commentId);
+        <span class="k">if</span> (!comment.<span class="f">getWriter</span>().<span class="f">equals</span>(loginUsername)) {
+            <span class="k">throw</span> <span class="k">new</span> <span class="f">AccessDeniedException</span>(<span class="s">&quot;작성자만 수정할 수 있습니다.&quot;</span>);
+        }
+        comment.<span class="f">changeContent</span>(<span class="f">validate</span>(content));       <span class="c">// 변경 감지로 UPDATE</span>
+        commentRepository.<span class="f">flush</span>();                      <span class="c">// UPDATE 를 지금 실행 → updatedAt 이 채워진다</span>
+        <span class="k">return</span> <span class="t">CommentResponse</span>.<span class="f">from</span>(comment);
+    }
+
+    <span class="a">@Transactional</span>
+    <span class="k">public</span> <span class="k">void</span> <span class="f">delete</span>(<span class="t">Long</span> commentId, <span class="t">String</span> loginUsername, <span class="k">boolean</span> admin) {
+        <span class="t">Comment</span> comment = <span class="f">getComment</span>(commentId);
+        <span class="k">if</span> (!admin &amp;&amp; !comment.<span class="f">getWriter</span>().<span class="f">equals</span>(loginUsername)) {
+            <span class="k">throw</span> <span class="k">new</span> <span class="f">AccessDeniedException</span>(<span class="s">&quot;작성자 또는 관리자만 삭제할 수 있습니다.&quot;</span>);
+        }
+        commentRepository.<span class="f">delete</span>(comment);
+    }
+
+    <span class="k">private</span> <span class="t">Comment</span> <span class="f">getComment</span>(<span class="t">Long</span> commentId) {
+        <span class="k">return</span> commentRepository.<span class="f">findById</span>(commentId)
+                .<span class="f">orElseThrow</span>(() -&gt; <span class="k">new</span> <span class="f">NoSuchElementException</span>(<span class="s">&quot;댓글을 찾을 수 없습니다.&quot;</span>));
+    }
+
+    <span class="k">private</span> <span class="k">static</span> <span class="t">String</span> <span class="f">validate</span>(<span class="t">String</span> content) {
+        <span class="t">String</span> value = content == <span class="k">null</span> ? <span class="s">&quot;&quot;</span> : content.<span class="f">trim</span>();
+        <span class="k">if</span> (value.<span class="f">isEmpty</span>()) {
+            <span class="k">throw</span> <span class="k">new</span> <span class="f">IllegalArgumentException</span>(<span class="s">&quot;댓글 내용을 입력해 주세요.&quot;</span>);
+        }
+        <span class="k">if</span> (value.<span class="f">length</span>() &gt; <span class="t">MAX_LENGTH</span>) {
+            <span class="k">throw</span> <span class="k">new</span> <span class="f">IllegalArgumentException</span>(<span class="s">&quot;댓글은 &quot;</span> + <span class="t">MAX_LENGTH</span> + <span class="s">&quot;자까지 쓸 수 있습니다.&quot;</span>);
+        }
+        <span class="k">return</span> value;
+    }
+}</pre></div><table><thead><tr><th>코드</th><th>의미</th></tr></thead><tbody><tr><td><code>findByPost</code></td><td>글이 없으면 404. 있으면 댓글을 DTO 목록으로</td></tr><tr><td><code>create</code></td><td><code>findById</code>로 글을 가져와 <code>new Comment(post, …)</code>. 작성자는 <code>loginUsername</code></td></tr><tr><td><code>getComment</code></td><td>수정 · 삭제 공통. 댓글이 없으면 404</td></tr><tr><td><code>update</code> 의 검사</td><td>작성자가 아니면 <b>403</b> “작성자만 수정할 수 있습니다.” 관리자 여부는 아예 받지 않는다</td></tr><tr><td><code>delete</code> 의 검사</td><td>관리자(<code>admin</code>)도 작성자도 아니면 <b>403</b> “작성자 또는 관리자만 삭제할 수 있습니다.”</td></tr><tr><td><code>AccessDeniedException</code></td><td>Spring Security의 “권한 없음” 예외. 컨트롤러에서 403으로 바꾼다</td></tr><tr><td><code>commentRepository.flush()</code></td><td>변경 감지 UPDATE를 <b>지금</b> 실행한다. 그래야 <code>@LastModifiedDate</code>가 채워진 <code>updatedAt</code>을 응답에 담을 수 있다</td></tr><tr><td><code>validate</code></td><td><code>trim()</code> 후 빈 값이면 400, 500자를 넘으면 400. 공백만 보낸 댓글을 막는다</td></tr></tbody></table><div class="concept"><h3 class="blk">📖 권한 검사는 두 겹</h3><p>“로그인했는가”는 <b>URL</b>만 보고 알 수 있으니 <code>SecurityConfig</code>가 맡는다. 하지만 “<b>이 댓글의</b> 작성자인가”는 DB에서 댓글을 꺼내 봐야 알 수 있다. 그래서 이 검사는 서비스가 맡는다.</p><div class="flow"><span class="box">요청</span><span class="arr">→</span><span class="box">SecurityConfig: 로그인? (아니면 401)</span><span class="arr">→</span><span class="box">CommentService: 수정은 작성자? 삭제는 작성자 · ADMIN? (아니면 403)</span><span class="arr">→</span><span class="box">수정 · 삭제</span></div></div><div class="note"><span class="lbl">💡 게시글과 같은 규칙</span> 7부 33단원의 이유 그대로, 관리자가 댓글을 고치면 남이 쓰지 않은 말이 그 사람 이름으로 남는다. 그래서 관리자는 <b>삭제만</b> 할 수 있다. 다른 점은 관리자 여부를 컨트롤러가 계산해 <code>boolean admin</code>으로 넘긴다는 것뿐이고, <code>update</code>는 그 값을 받지 않는다.</div><h3 class="part">38-3. CommentServiceTests — 권한 규칙 테스트</h3><p>7부 33단원의 <code>PostServiceTests</code>와 같은 방식이다. 이번에는 서비스가 <code>Authentication</code> 대신 아이디 · 관리자 여부를 받으므로 그대로 넘기면 된다.</p><div class="ex"><div class="lbl">💡 src/test/java/com/example/blog/comment/CommentServiceTests.java</div><pre><span class="k">package</span> com.example.blog.comment;
+
+<span class="k">import</span> com.example.blog.post.<span class="t">Post</span>;
+<span class="k">import</span> com.example.blog.post.<span class="t">PostRepository</span>;
+<span class="k">import</span> org.junit.jupiter.api.<span class="t">BeforeEach</span>;
+<span class="k">import</span> org.junit.jupiter.api.<span class="t">Test</span>;
+<span class="k">import</span> org.springframework.beans.factory.annotation.<span class="t">Autowired</span>;
+<span class="k">import</span> org.springframework.boot.test.context.<span class="t">SpringBootTest</span>;
+<span class="k">import</span> org.springframework.security.access.<span class="t">AccessDeniedException</span>;
+<span class="k">import</span> org.springframework.transaction.annotation.<span class="t">Transactional</span>;
+
+<span class="k">import</span> java.util.<span class="t">NoSuchElementException</span>;
+
+<span class="k">import</span> <span class="k">static</span> org.junit.jupiter.api.<span class="t">Assertions</span>.*;
+
+<span class="a">@SpringBootTest</span>
+<span class="a">@Transactional</span>
+<span class="k">class</span> <span class="t">CommentServiceTests</span> {
+
+    <span class="a">@Autowired</span> <span class="t">CommentService</span> commentService;
+    <span class="a">@Autowired</span> <span class="t">CommentRepository</span> commentRepository;
+    <span class="a">@Autowired</span> <span class="t">PostRepository</span> postRepository;
+
+    <span class="t">Post</span> post;
+    <span class="t">Long</span> commentId;
+
+    <span class="a">@BeforeEach</span>
+    <span class="k">void</span> <span class="f">setUp</span>() {
+        post = postRepository.<span class="f">save</span>(<span class="k">new</span> <span class="f">Post</span>(<span class="s">&quot;제목&quot;</span>, <span class="s">&quot;내용&quot;</span>, <span class="s">&quot;writer1&quot;</span>));
+        commentId = commentService.<span class="f">create</span>(post.<span class="f">getId</span>(), <span class="s">&quot;첫 댓글&quot;</span>, <span class="s">&quot;hong&quot;</span>).<span class="f">id</span>();
+    }
+
+    <span class="a">@Test</span>
+    <span class="k">void</span> 작성자는<span class="f">_수정할_수_있다</span>() {
+        <span class="f">assertEquals</span>(<span class="s">&quot;고친 댓글&quot;</span>, commentService.<span class="f">update</span>(commentId, <span class="s">&quot;고친 댓글&quot;</span>, <span class="s">&quot;hong&quot;</span>).<span class="f">content</span>());
+    }
+
+    <span class="a">@Test</span>
+    <span class="k">void</span> 다른<span class="f">_사용자는_수정할_수_없다</span>() {
+        <span class="f">assertThrows</span>(<span class="t">AccessDeniedException</span>.<span class="k">class</span>, () -&gt; commentService.<span class="f">update</span>(commentId, <span class="s">&quot;x&quot;</span>, <span class="s">&quot;kim&quot;</span>));
+    }
+
+    <span class="a">@Test</span>
+    <span class="k">void</span> 관리자도<span class="f">_남의_댓글은_수정할_수_없다</span>() {
+        <span class="c">// update 에는 관리자 여부를 넘기지 않는다 = 관리자라도 작성자가 아니면 403</span>
+        <span class="f">assertThrows</span>(<span class="t">AccessDeniedException</span>.<span class="k">class</span>, () -&gt; commentService.<span class="f">update</span>(commentId, <span class="s">&quot;x&quot;</span>, <span class="s">&quot;admin&quot;</span>));
+    }
+
+    <span class="a">@Test</span>
+    <span class="k">void</span> 관리자는<span class="f">_남의_댓글을_삭제할_수_있다</span>() {
+        commentService.<span class="f">delete</span>(commentId, <span class="s">&quot;admin&quot;</span>, <span class="k">true</span>);
+        <span class="f">assertFalse</span>(commentRepository.<span class="f">existsById</span>(commentId));
+    }
+
+    <span class="a">@Test</span>
+    <span class="k">void</span> 다른<span class="f">_사용자는_삭제할_수_없다</span>() {
+        <span class="f">assertThrows</span>(<span class="t">AccessDeniedException</span>.<span class="k">class</span>, () -&gt; commentService.<span class="f">delete</span>(commentId, <span class="s">&quot;kim&quot;</span>, <span class="k">false</span>));
+        <span class="f">assertTrue</span>(commentRepository.<span class="f">existsById</span>(commentId));
+    }
+
+    <span class="a">@Test</span>
+    <span class="k">void</span> 빈<span class="f">_내용은_400</span>() {
+        <span class="f">assertThrows</span>(<span class="t">IllegalArgumentException</span>.<span class="k">class</span>, () -&gt; commentService.<span class="f">create</span>(post.<span class="f">getId</span>(), <span class="s">&quot;   &quot;</span>, <span class="s">&quot;hong&quot;</span>));
+    }
+
+    <span class="a">@Test</span>
+    <span class="k">void</span> 없는<span class="f">_글에는_쓸_수_없다</span>() {
+        <span class="f">assertThrows</span>(<span class="t">NoSuchElementException</span>.<span class="k">class</span>, () -&gt; commentService.<span class="f">create</span>(-1<span class="t">L</span>, <span class="s">&quot;a&quot;</span>, <span class="s">&quot;hong&quot;</span>));
+    }
+}</pre></div><div class="out">CommentServiceTests &gt; 작성자는_수정할_수_있다() PASSED
+CommentServiceTests &gt; 다른_사용자는_수정할_수_없다() PASSED
+CommentServiceTests &gt; 관리자도_남의_댓글은_수정할_수_없다() PASSED
+CommentServiceTests &gt; 관리자는_남의_댓글을_삭제할_수_있다() PASSED
+CommentServiceTests &gt; 다른_사용자는_삭제할_수_없다() PASSED
+CommentServiceTests &gt; 빈_내용은_400() PASSED
+CommentServiceTests &gt; 없는_글에는_쓸_수_없다() PASSED</div><div class="note"><span class="lbl">💡 flush 없이 확인해 보기</span> <code>flush()</code> 줄을 지우고 수정해 보면, 응답의 <code>updatedAt</code>이 <code>createdAt</code>과 같다. DB에는 커밋 시점에 제대로 들어가므로, 다시 목록을 조회하면 바뀌어 있다.</div></section>
+<section class="module" id="c9m39"><h2><span class="num">39</span> CommentController · SecurityConfig · 글/회원 삭제에 댓글 반영</h2><div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>주소 변수(<code>@PathVariable</code>)와 로그인 정보(<code>Authentication</code>)로 댓글 API를 만들 수 있다.</li><li>로그인한 사람의 권한(<code>ROLE_ADMIN</code>)으로 관리자인지 확인할 수 있다.</li><li>외래 키 때문에 글 · 회원 삭제 전에 댓글을 먼저 지워야 하는 이유를 설명할 수 있다.</li></ul></div><h3 class="part">39-1. CommentController</h3><div class="ex"><div class="lbl">💡 comment/CommentController.java</div><pre><span class="k">package</span> com.example.blog.comment;
+
+<span class="k">import</span> lombok.<span class="t">RequiredArgsConstructor</span>;
+<span class="k">import</span> org.springframework.http.<span class="t">HttpStatus</span>;
+<span class="k">import</span> org.springframework.http.<span class="t">ResponseEntity</span>;
+<span class="k">import</span> org.springframework.security.access.<span class="t">AccessDeniedException</span>;
+<span class="k">import</span> org.springframework.security.core.<span class="t">Authentication</span>;
+<span class="k">import</span> org.springframework.web.bind.annotation.*;
+
+<span class="k">import</span> java.util.<span class="t">List</span>;
+<span class="k">import</span> java.util.<span class="t">Map</span>;
+<span class="k">import</span> java.util.<span class="t">NoSuchElementException</span>;
+
+<span class="c">/**
+ * 댓글 API
+ * - GET    /api/posts/{postId}/comments  목록 (누구나)
+ * - POST   /api/posts/{postId}/comments  작성 (로그인)
+ * - PUT    /api/comments/{id}            수정 (작성자만)
+ * - DELETE /api/comments/{id}            삭제 (작성자 · 관리자)
+ */</span>
+<span class="a">@RequestMapping</span>(<span class="s">&quot;/api&quot;</span>)
+<span class="a">@RequiredArgsConstructor</span>
+<span class="a">@RestController</span>
+<span class="k">public</span> <span class="k">class</span> <span class="t">CommentController</span> {
+    <span class="k">private</span> <span class="k">final</span> <span class="t">CommentService</span> commentService;
+
+    <span class="a">@GetMapping</span>(<span class="s">&quot;/posts/{postId}/comments&quot;</span>)
+    <span class="k">public</span> <span class="t">List</span>&lt;<span class="t">CommentResponse</span>&gt; <span class="f">list</span>(<span class="a">@PathVariable</span> <span class="t">Long</span> postId) {
+        <span class="k">return</span> commentService.<span class="f">findByPost</span>(postId);
+    }
+
+    <span class="a">@PostMapping</span>(<span class="s">&quot;/posts/{postId}/comments&quot;</span>)
+    <span class="a">@ResponseStatus</span>(<span class="t">HttpStatus</span>.<span class="t">CREATED</span>)
+    <span class="k">public</span> <span class="t">CommentResponse</span> <span class="f">create</span>(<span class="a">@PathVariable</span> <span class="t">Long</span> postId, <span class="a">@RequestBody</span> <span class="t">CommentRequest</span> request,
+                                  <span class="t">Authentication</span> authentication) {
+        <span class="k">return</span> commentService.<span class="f">create</span>(postId, request.<span class="f">content</span>(), authentication.<span class="f">getName</span>());
+    }
+
+    <span class="a">@PutMapping</span>(<span class="s">&quot;/comments/{id}&quot;</span>)
+    <span class="k">public</span> <span class="t">CommentResponse</span> <span class="f">update</span>(<span class="a">@PathVariable</span> <span class="t">Long</span> id, <span class="a">@RequestBody</span> <span class="t">CommentRequest</span> request,
+                                  <span class="t">Authentication</span> authentication) {
+        <span class="k">return</span> commentService.<span class="f">update</span>(id, request.<span class="f">content</span>(), authentication.<span class="f">getName</span>());
+    }
+
+    <span class="a">@DeleteMapping</span>(<span class="s">&quot;/comments/{id}&quot;</span>)
+    <span class="k">public</span> <span class="t">Map</span>&lt;<span class="t">String</span>, <span class="t">Long</span>&gt; <span class="f">delete</span>(<span class="a">@PathVariable</span> <span class="t">Long</span> id, <span class="t">Authentication</span> authentication) {
+        commentService.<span class="f">delete</span>(id, authentication.<span class="f">getName</span>(), <span class="f">isAdmin</span>(authentication));
+        <span class="k">return</span> <span class="t">Map</span>.<span class="f">of</span>(<span class="s">&quot;id&quot;</span>, id);
+    }
+
+    <span class="c">/** 세션에 저장된 권한(ROLE_ADMIN)으로 관리자인지 확인 */</span>
+    <span class="k">private</span> <span class="k">static</span> <span class="k">boolean</span> <span class="f">isAdmin</span>(<span class="t">Authentication</span> authentication) {
+        <span class="k">return</span> authentication.<span class="f">getAuthorities</span>().<span class="f">stream</span>()
+                .<span class="f">anyMatch</span>(a -&gt; a.<span class="f">getAuthority</span>().<span class="f">equals</span>(<span class="s">&quot;ROLE_ADMIN&quot;</span>));
+    }
+
+    <span class="a">@ExceptionHandler</span>(<span class="t">IllegalArgumentException</span>.<span class="k">class</span>)
+    <span class="k">public</span> <span class="t">ResponseEntity</span>&lt;<span class="t">Map</span>&lt;<span class="t">String</span>, <span class="t">String</span>&gt;&gt; <span class="f">badRequest</span>(<span class="t">IllegalArgumentException</span> e) {
+        <span class="k">return</span> <span class="t">ResponseEntity</span>.<span class="f">badRequest</span>().<span class="f">body</span>(<span class="t">Map</span>.<span class="f">of</span>(<span class="s">&quot;error&quot;</span>, e.<span class="f">getMessage</span>()));
+    }
+
+    <span class="a">@ExceptionHandler</span>(<span class="t">NoSuchElementException</span>.<span class="k">class</span>)
+    <span class="k">public</span> <span class="t">ResponseEntity</span>&lt;<span class="t">Map</span>&lt;<span class="t">String</span>, <span class="t">String</span>&gt;&gt; <span class="f">notFound</span>(<span class="t">NoSuchElementException</span> e) {
+        <span class="k">return</span> <span class="t">ResponseEntity</span>.<span class="f">status</span>(<span class="t">HttpStatus</span>.<span class="t">NOT_FOUND</span>).<span class="f">body</span>(<span class="t">Map</span>.<span class="f">of</span>(<span class="s">&quot;error&quot;</span>, e.<span class="f">getMessage</span>()));
+    }
+
+    <span class="a">@ExceptionHandler</span>(<span class="t">AccessDeniedException</span>.<span class="k">class</span>)
+    <span class="k">public</span> <span class="t">ResponseEntity</span>&lt;<span class="t">Map</span>&lt;<span class="t">String</span>, <span class="t">String</span>&gt;&gt; <span class="f">forbidden</span>(<span class="t">AccessDeniedException</span> e) {
+        <span class="k">return</span> <span class="t">ResponseEntity</span>.<span class="f">status</span>(<span class="t">HttpStatus</span>.<span class="t">FORBIDDEN</span>).<span class="f">body</span>(<span class="t">Map</span>.<span class="f">of</span>(<span class="s">&quot;error&quot;</span>, e.<span class="f">getMessage</span>()));
+    }
+}</pre></div><table><thead><tr><th>코드</th><th>의미</th></tr></thead><tbody><tr><td><code>@RequestMapping(&quot;/api&quot;)</code></td><td>두 종류의 주소(<code>/posts/…/comments</code>, <code>/comments/…</code>)를 한 컨트롤러에 둔다</td></tr><tr><td><code>@ResponseStatus(HttpStatus.CREATED)</code></td><td>작성 성공은 201 (글 작성과 같음)</td></tr><tr><td><code>authentication.getName()</code></td><td>세션에 저장된 로그인 아이디 (3부 15단원, 5부 글쓴이와 같은 방법)</td></tr><tr><td><code>isAdmin</code></td><td>로그인할 때 세션에 저장된 권한(15단원 <code>.roles(user.getRole())</code>) 중 <code>ROLE_ADMIN</code>이 있으면 관리자. <b>삭제에만</b> 넘긴다</td></tr><tr><td><code>@ExceptionHandler</code></td><td>이 컨트롤러에서 난 예외를 <code>{"error": "…"}</code> JSON으로. 400 · 404 · 403</td></tr></tbody></table><h3 class="part">39-2. SecurityConfig — 고칠 것이 없다</h3><p>기존 규칙만으로 댓글 API의 접근이 원하는 대로 나뉜다. 줄을 하나씩 대조해 보자.</p><div class="ex"><div class="lbl">💡 config/SecurityConfig.java (일부, 변경 없음)</div><pre>.<span class="f">authorizeHttpRequests</span>(auth -&gt; auth
+        .<span class="f">requestMatchers</span>(<span class="t">HttpMethod</span>.<span class="t">OPTIONS</span>, <span class="s">&quot;/**&quot;</span>).<span class="f">permitAll</span>()
+        .<span class="f">requestMatchers</span>(<span class="s">&quot;/&quot;</span>, <span class="s">&quot;/error&quot;</span>).<span class="f">permitAll</span>()
+        .<span class="f">requestMatchers</span>(<span class="s">&quot;/api/auth/login&quot;</span>, <span class="s">&quot;/api/signup&quot;</span>, <span class="s">&quot;/api/users&quot;</span>).<span class="f">permitAll</span>()
+        .<span class="f">requestMatchers</span>(<span class="t">HttpMethod</span>.<span class="t">GET</span>, <span class="s">&quot;/api/posts/**&quot;</span>).<span class="f">permitAll</span>()   <span class="c">// ← 댓글 목록도 여기에 걸린다</span>
+        .<span class="f">requestMatchers</span>(<span class="s">&quot;/api/admin/**&quot;</span>).<span class="f">hasRole</span>(<span class="s">&quot;ADMIN&quot;</span>)
+        .<span class="f">anyRequest</span>().<span class="f">authenticated</span>()                                    <span class="c">// ← 댓글 작성 · 수정 · 삭제</span>
+)</pre></div><table><thead><tr><th>요청</th><th>걸리는 규칙</th><th>결과</th></tr></thead><tbody><tr><td><span class="method m-get">GET</span> <code>/api/posts/1/comments</code></td><td><code>GET /api/posts/**</code></td><td>누구나</td></tr><tr><td><span class="method m-post">POST</span> <code>/api/posts/1/comments</code></td><td><code>anyRequest().authenticated()</code></td><td>로그인 안 했으면 401</td></tr><tr><td><span class="method m-put">PUT</span> · <span class="method m-del">DELETE</span> <code>/api/comments/1</code></td><td><code>anyRequest().authenticated()</code></td><td>로그인 안 했으면 401 · 남의 댓글이면 서비스에서 403</td></tr></tbody></table><div class="note"><span class="lbl">💡 CORS도 그대로</span> <code>corsConfigurationSource</code>가 이미 <code>/api/**</code>에 <code>PUT</code> · <code>DELETE</code>와 쿠키(<code>allowCredentials</code>)를 허용하고 있다. React에서 수정 · 삭제를 불러도 막히지 않는다.</div><h3 class="part">39-3. PostService · AdminService — 글 · 회원을 지울 때 댓글 먼저</h3><p>이제 <code>comments.post_id</code>가 <code>post.id</code>를 가리킨다. 댓글이 달린 글을 그냥 지우면 DB가 거부한다. 글을 지우는 곳 두 군데(7부 33단원의 <code>PostService.delete</code>, 5부의 <code>AdminService</code>)에 <b>댓글을 먼저 지우는</b> 줄을 넣는다. (바뀐 부분만)</p><div class="ex"><div class="lbl">💡 post/PostService.java (바뀐 부분)</div><pre><span class="k">import</span> com.example.blog.comment.<span class="t">CommentRepository</span>;   <span class="c">// 추가</span>
+
+    <span class="k">private</span> <span class="k">final</span> <span class="t">PostRepository</span> postRepository;
+    <span class="k">private</span> <span class="k">final</span> <span class="t">CommentRepository</span> commentRepository;   <span class="c">// 추가</span>
+
+    <span class="a">@Transactional</span>
+    <span class="k">public</span> <span class="k">void</span> <span class="f">delete</span>(<span class="t">Long</span> id, <span class="t">Authentication</span> authentication) {
+        <span class="t">Post</span> post = <span class="f">getPost</span>(id);
+        <span class="f">checkOwnerOrAdmin</span>(post, authentication);
+        commentRepository.<span class="f">deleteByPostId</span>(id);   <span class="c">// 댓글 먼저 (외래 키) ← 주석 자리를 바꾼다</span>
+        postRepository.<span class="f">delete</span>(post);
+    }</pre></div><div class="ex"><div class="lbl">💡 admin/AdminService.java (바뀐 부분)</div><pre><span class="k">import</span> com.example.blog.comment.<span class="t">CommentRepository</span>;   <span class="c">// 추가</span>
+
+    <span class="k">private</span> <span class="k">final</span> <span class="t">UserRepository</span> userRepository;
+    <span class="k">private</span> <span class="k">final</span> <span class="t">PostRepository</span> postRepository;
+    <span class="k">private</span> <span class="k">final</span> <span class="t">CommentRepository</span> commentRepository;   <span class="c">// 추가</span>
+
+    <span class="a">@Transactional</span>
+    <span class="k">public</span> <span class="k">long</span> <span class="f">deleteUser</span>(<span class="t">Long</span> userId, <span class="t">String</span> loginUsername) {
+        <span class="t">User</span> user = <span class="f">getUser</span>(userId);
+        <span class="k">if</span> (user.<span class="f">getUsername</span>().<span class="f">equals</span>(loginUsername)) {
+            <span class="k">throw</span> <span class="k">new</span> <span class="f">IllegalArgumentException</span>(<span class="s">&quot;자기 자신은 삭제할 수 없습니다.&quot;</span>);
+        }
+        commentRepository.<span class="f">deleteByWriter</span>(user.<span class="f">getUsername</span>());      <span class="c">// 이 회원이 쓴 댓글</span>
+        commentRepository.<span class="f">deleteByPostWriter</span>(user.<span class="f">getUsername</span>());  <span class="c">// 이 회원 글에 달린 댓글</span>
+        <span class="k">long</span> deletedPosts = postRepository.<span class="f">deleteByWriter</span>(user.<span class="f">getUsername</span>());
+        userRepository.<span class="f">delete</span>(user);
+        <span class="k">return</span> deletedPosts;
+    }
+
+    <span class="a">@Transactional</span>
+    <span class="k">public</span> <span class="k">void</span> <span class="f">deletePost</span>(<span class="t">Long</span> postId) {
+        <span class="k">if</span> (!postRepository.<span class="f">existsById</span>(postId)) {
+            <span class="k">throw</span> <span class="k">new</span> <span class="f">NoSuchElementException</span>(<span class="s">&quot;글을 찾을 수 없습니다.&quot;</span>);
+        }
+        commentRepository.<span class="f">deleteByPostId</span>(postId);   <span class="c">// 댓글 먼저 (외래 키)</span>
+        postRepository.<span class="f">deleteById</span>(postId);
+    }</pre></div><table><thead><tr><th>순서</th><th>지우는 것</th><th>이유</th></tr></thead><tbody><tr><td>1</td><td>그 회원이 쓴 댓글</td><td>회원이 사라지면 작성자 없는 댓글이 남는다</td></tr><tr><td>2</td><td>그 회원 <b>글에 달린</b> 댓글 (남이 쓴 것 포함)</td><td>3번에서 글을 지울 때 외래 키에 걸리지 않게</td></tr><tr><td>3</td><td>그 회원의 글</td><td>5부와 같음</td></tr><tr><td>4</td><td>회원</td><td>5부와 같음</td></tr></tbody></table><div class="warn"><span class="lbl">⚠️ 이 줄을 빼먹으면</span> 댓글이 달린 글을 상세 화면이나 관리자 화면에서 지울 때 <b>500</b>이 나고 서버 콘솔에 <code>DataIntegrityViolationException</code> · <code>Cannot delete or update a parent row: a foreign key constraint fails</code>가 찍힌다. 같은 트랜잭션이라 아무것도 지워지지 않는다.</div></section>
+<section class="module" id="c9m40"><h2><span class="num">40</span> Postman으로 댓글 API 테스트</h2><div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>작성자 · 다른 회원 · 관리자로 로그인을 바꿔 가며 200 · 403을 각각 확인할 수 있다.</li><li>댓글이 달린 글을 지워도 오류가 나지 않는 것을 확인할 수 있다.</li></ul></div><h3 class="part">40-1. 준비</h3><p>27단원처럼 Postman 쿠키 저장소에는 <code>JSESSIONID</code>가 하나뿐이다. hong(작성자) · kim(다른 회원) · admin(관리자)을 <b>로그아웃 → 다시 로그인</b>으로 바꿔 가며 테스트한다. 16단원 BoardWeb 컬렉션에 <b>댓글</b> 폴더를 만들고 아래 순서대로 저장한다. 서버를 막 켠 상태에서 시작한다.</p><div class="flow"><span class="box">hong 로그인</span><span class="arr">→</span><span class="box">댓글 작성 · 수정 → 200</span><span class="arr">→</span><span class="box">kim 로그인</span><span class="arr">→</span><span class="box">hong 댓글 수정 → 403</span><span class="arr">→</span><span class="box">admin 로그인</span><span class="arr">→</span><span class="box">아무 댓글 삭제 → 200</span></div><h3 class="part">40-2. 요청 순서</h3><table><thead><tr><th>#</th><th>요청</th><th>본문 · 로그인 상태</th><th>기대 결과</th></tr></thead><tbody><tr><td>1</td><td><span class="method m-post">POST</span> <code>/api/signup</code></td><td>hong / test1234</td><td><code>201</code></td></tr><tr><td>2</td><td><span class="method m-post">POST</span> <code>/api/signup</code></td><td>kim / test1234</td><td><code>201</code></td></tr><tr><td>3</td><td><span class="method m-post">POST</span> <code>/api/auth/login</code></td><td>hong / test1234</td><td><code>200</code> · 세션 = hong</td></tr><tr><td>4</td><td><span class="method m-post">POST</span> <code>/api/posts</code></td><td>제목 댓글 테스트 글</td><td><code>201</code> → postId 저장</td></tr><tr><td>5</td><td><span class="method m-get">GET</span> <code>/api/posts/{{postId}}/comments</code></td><td>—</td><td><code>200</code> <code>[]</code></td></tr><tr><td>6</td><td><span class="method m-post">POST</span> <code>/api/posts/{{postId}}/comments</code></td><td><code>{"content":"첫 댓글입니다"}</code></td><td><code>201</code> · writer = hong → commentId 저장</td></tr><tr><td>7</td><td><span class="method m-post">POST</span> 같은 주소</td><td><code>{"content":"   "}</code></td><td><code>400</code> 댓글 내용을 입력해 주세요.</td></tr><tr><td>8</td><td><span class="method m-post">POST</span> <code>/api/posts/999999/comments</code></td><td><code>{"content":"없는 글"}</code></td><td><code>404</code> 글을 찾을 수 없습니다.</td></tr><tr><td>9</td><td><span class="method m-post">POST</span> <code>/api/auth/logout</code></td><td>—</td><td><code>200</code></td></tr><tr><td>10</td><td><span class="method m-post">POST</span> <code>/api/posts/{{postId}}/comments</code></td><td>(세션 없음)</td><td><code>401</code> 로그인이 필요합니다.</td></tr><tr><td>11</td><td><span class="method m-post">POST</span> <code>/api/auth/login</code></td><td>kim / test1234</td><td><code>200</code> · 세션 = kim</td></tr><tr><td>12</td><td><span class="method m-put">PUT</span> <code>/api/comments/{{commentId}}</code></td><td><code>{"content":"남의 댓글 수정"}</code></td><td><code>403</code> 작성자만 수정할 수 있습니다.</td></tr><tr><td>13</td><td><span class="method m-del">DELETE</span> 같은 주소</td><td>—</td><td><code>403</code> 작성자 또는 관리자만 삭제할 수 있습니다.</td></tr><tr><td>14</td><td><span class="method m-post">POST</span> <code>/api/posts/{{postId}}/comments</code></td><td><code>{"content":"kim의 댓글"}</code></td><td><code>201</code> → kimCommentId 저장</td></tr><tr><td>15</td><td><span class="method m-post">POST</span> <code>/api/auth/logout</code> → <span class="method m-post">POST</span> <code>/api/auth/login</code></td><td>hong / test1234</td><td><code>200</code> · 세션 = hong</td></tr><tr><td>16</td><td><span class="method m-put">PUT</span> <code>/api/comments/{{commentId}}</code></td><td><code>{"content":"수정한 댓글입니다"}</code></td><td><code>200</code> · content 변경 · updatedAt 바뀜</td></tr><tr><td>17</td><td><span class="method m-post">POST</span> <code>/api/auth/logout</code> → <span class="method m-post">POST</span> <code>/api/auth/login</code></td><td>admin / admin1234</td><td><code>200</code> · role = ADMIN</td></tr><tr><td>17-1</td><td><span class="method m-put">PUT</span> <code>/api/comments/{{commentId}}</code></td><td><code>{"content":"관리자 수정"}</code></td><td><code>403</code> 작성자만 수정할 수 있습니다. — <b>관리자도 수정은 못 한다</b></td></tr><tr><td>18</td><td><span class="method m-del">DELETE</span> <code>/api/comments/{{kimCommentId}}</code></td><td>—</td><td><code>200</code> — 관리자는 남의 댓글도 삭제</td></tr><tr><td>19</td><td><span class="method m-del">DELETE</span> <code>/api/comments/{{commentId}}</code></td><td>—</td><td><code>200</code></td></tr><tr><td>20</td><td><span class="method m-del">DELETE</span> 같은 주소</td><td>—</td><td><code>404</code> 댓글을 찾을 수 없습니다.</td></tr><tr><td>21</td><td><span class="method m-post">POST</span> <code>/api/posts/{{postId}}/comments</code></td><td><code>{"content":"글과 함께 지워질 댓글"}</code></td><td><code>201</code></td></tr><tr><td>22</td><td><span class="method m-del">DELETE</span> <code>/api/posts/{{postId}}</code></td><td>— (admin 세션)</td><td><code>200</code> — 관리자는 남의 글도 삭제 · 39-3 덕분에 500이 아니다</td></tr><tr><td>23</td><td><span class="method m-get">GET</span> <code>/api/posts/{{postId}}/comments</code></td><td>—</td><td><code>404</code></td></tr></tbody></table><h3 class="part">40-3. id를 변수에 저장하는 스크립트</h3><p>27단원과 같이 각 요청의 <b>Scripts → Post-response</b>에 넣어 환경 변수(local)에 저장한다.</p><div class="ex"><div class="lbl">💡 4. 글 등록 · 6. hong 댓글 · 14. kim 댓글 — Scripts › Post-response</div><pre><span class="c">// 4. 글 등록</span>
+pm.environment.<span class="f">set</span>(<span class="s">&quot;postId&quot;</span>, pm.response.<span class="f">json</span>().id);
+
+<span class="c">// 6. hong 댓글 작성</span>
+pm.<span class="f">test</span>(<span class="s">&quot;201&quot;</span>, () =&gt; pm.response.to.have.<span class="f">status</span>(<span class="n">201</span>));
+pm.<span class="f">test</span>(<span class="s">&quot;writer = hong&quot;</span>, () =&gt; pm.<span class="f">expect</span>(pm.response.<span class="f">json</span>().writer).to.<span class="f">eql</span>(<span class="s">&quot;hong&quot;</span>));
+pm.environment.<span class="f">set</span>(<span class="s">&quot;commentId&quot;</span>, pm.response.<span class="f">json</span>().id);
+
+<span class="c">// 14. kim 댓글 작성</span>
+pm.environment.<span class="f">set</span>(<span class="s">&quot;kimCommentId&quot;</span>, pm.response.<span class="f">json</span>().id);</pre></div><p>6번 작성 응답과 16번 수정 응답. 수정하면 <code>updatedAt</code>만 바뀐다.</p><div class="out">// 6. POST /api/posts/1/comments → 201
+{&quot;id&quot;:1,&quot;postId&quot;:1,&quot;content&quot;:&quot;첫 댓글입니다&quot;,&quot;writer&quot;:&quot;hong&quot;,
+ &quot;createdAt&quot;:&quot;2026-12-10T10:02:32.838506&quot;,&quot;updatedAt&quot;:&quot;2026-12-10T10:02:32.838506&quot;}
+
+// 16. PUT /api/comments/1 → 200
+{&quot;id&quot;:1,&quot;postId&quot;:1,&quot;content&quot;:&quot;수정한 댓글입니다&quot;,&quot;writer&quot;:&quot;hong&quot;,
+ &quot;createdAt&quot;:&quot;2026-12-10T10:02:32.838506&quot;,&quot;updatedAt&quot;:&quot;2026-12-10T10:05:11.204918&quot;}</div><h3 class="part">40-4. 자주 나는 오류</h3><table><thead><tr><th>증상</th><th>원인</th><th>해결</th></tr></thead><tbody><tr><td>서버가 안 뜨고 <code>No property … found for type 'Comment'</code></td><td>Repository 메서드 이름 오타 (<code>findByPostsId</code> 등)</td><td>필드 이름 <code>post</code> + <code>Id</code> → <code>findByPostId…</code></td></tr><tr><td>목록 조회가 500 · <code>ByteBuddyInterceptor</code></td><td>컨트롤러가 <code>Comment</code> 엔티티를 그대로 반환</td><td><code>CommentResponse.from</code>으로 바꿔서 반환 (38-1)</td></tr><tr><td>글 삭제 → 500 · <code>foreign key constraint fails</code></td><td><code>PostService.delete</code>나 <code>AdminService.deletePost</code>에서 댓글을 먼저 지우지 않음</td><td>39-3 <code>deleteByPostId</code></td></tr><tr><td>hong으로 수정했는데 403</td><td>로그아웃 · 로그인 순서를 건너뛰어 세션이 아직 kim</td><td><code>GET /api/auth/me</code>로 지금 누구인지 확인</td></tr><tr><td>관리자인데 남의 댓글 삭제가 403</td><td>DB에서 권한을 바꾼 뒤 <b>예전 세션</b> 그대로 (권한은 로그인할 때 세션에 저장)</td><td>로그아웃 → 다시 로그인</td></tr><tr><td>관리자인데 남의 댓글 수정이 403</td><td>정상이다. 수정은 작성자만 (38-2)</td><td>관리자는 삭제만 한다</td></tr><tr><td>서버를 다시 켰더니 모든 요청이 401</td><td>세션은 서버 메모리에 있어 재시작하면 사라진다</td><td>다시 로그인 (3번부터)</td></tr><tr><td>수정 응답의 <code>updatedAt</code>이 그대로</td><td><code>commentRepository.flush()</code> 빠짐</td><td>38-2 참고</td></tr></tbody></table></section><div class="pnav"><button class="pn" data-go="8">← 8부 게시글 수정 · 삭제 화면 (React)</button><button class="pn next" data-go="10">10부 댓글 화면 (React) →</button></div></div>
+<div class="panel" id="c10" data-ch="10"><div class="chapter"><div class="eye">PART 10 · 단원 41~42</div><h2>10부. 댓글 화면 — 목록 · 작성 · 수정 · 삭제</h2><p>commentApi → CommentSection(로그인하면 입력칸, 수정은 작성자 · 삭제는 작성자와 관리자에게만 버튼) → PostDetail 아래에 붙이기 → 실행 확인</p></div><nav class="toc"><h2>📚 10부. 댓글 화면 — 목록 · 작성 · 수정 · 삭제 목차</h2><ol start="41"><li><a href="#c10m41">commentApi.ts · CommentSection.tsx — 댓글 목록 · 작성 · 수정 · 삭제</a></li><li><a href="#c10m42">PostDetail에 붙이기 · 실행 확인 · 더 해 보기</a></li></ol></nav>
+<section class="module" id="c10m41"><h2><span class="num">41</span> commentApi.ts · CommentSection.tsx — 댓글 목록 · 작성 · 수정 · 삭제</h2><div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>댓글 API 호출과 응답 타입을 한 파일에 모을 수 있다.</li><li>목록 상태 하나로 작성 · 수정 · 삭제 결과를 다시 불러오지 않고 바로 반영할 수 있다.</li><li>로그인 여부와 작성자 여부에 따라 폼 · 버튼을 다르게 보여 줄 수 있다.</li></ul></div><h3 class="part">41-1. commentApi.ts</h3><div class="ex"><div class="lbl">💡 src/comment/commentApi.ts</div><pre><span class="k">import</span> api <span class="k">from</span> <span class="s">&quot;../api/api&quot;</span>;
+
+<span class="k">export</span> <span class="k">interface</span> <span class="t">Comment</span> {
+  id: number;
+  postId: number;
+  content: string;
+  writer: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+<span class="c">// 댓글 API 호출은 이 파일에만 모아 둔다.</span>
+<span class="k">export</span> <span class="k">const</span> commentApi = {
+  list: (postId: number) =&gt;
+    api.get&lt;<span class="t">Comment</span>[]&gt;(<span class="s">`/posts/${postId}/comments`</span>).<span class="f">then</span>(res =&gt; res.data),
+  create: (postId: number, content: string) =&gt;
+    api.post&lt;<span class="t">Comment</span>&gt;(<span class="s">`/posts/${postId}/comments`</span>, { content }).<span class="f">then</span>(res =&gt; res.data),
+  update: (id: number, content: string) =&gt;
+    api.put&lt;<span class="t">Comment</span>&gt;(<span class="s">`/comments/${id}`</span>, { content }).<span class="f">then</span>(res =&gt; res.data),
+  remove: (id: number) =&gt;
+    api.delete&lt;{ id: number }&gt;(<span class="s">`/comments/${id}`</span>).<span class="f">then</span>(res =&gt; res.data),
+};</pre></div><table><thead><tr><th>코드</th><th>의미</th></tr></thead><tbody><tr><td><code>interface Comment</code></td><td>서버의 <code>CommentResponse</code>와 같은 모양. 날짜는 문자열로 온다</td></tr><tr><td><code>api.put</code> · <code>api.delete</code></td><td>17단원 <code>withCredentials: true</code> 덕분에 세션 쿠키가 자동으로 간다. 여기서는 신경 쓰지 않는다</td></tr><tr><td><code>remove</code></td><td><code>delete</code>는 JS 예약어라 메서드 이름으로 피했다</td></tr></tbody></table><h3 class="part">41-2. CommentSection.tsx</h3><p>글 상세 화면 아래에 붙일 컴포넌트다. 글 번호(<code>postId</code>)만 받으면 나머지는 스스로 처리한다.</p><div class="ex"><div class="lbl">💡 src/comment/CommentSection.tsx</div><pre><span class="k">import</span> { useEffect, useState, <span class="k">type</span> <span class="t">FormEvent</span> } <span class="k">from</span> <span class="s">&quot;react&quot;</span>;
+<span class="k">import</span> { <span class="t">Link</span>, useLocation } <span class="k">from</span> <span class="s">&quot;react-router-dom&quot;</span>;
+<span class="k">import</span> { getErrorMessage } <span class="k">from</span> <span class="s">&quot;../api/api&quot;</span>;
+<span class="k">import</span> { useAuth } <span class="k">from</span> <span class="s">&quot;../auth/AuthContext&quot;</span>;
+<span class="k">import</span> { formatDate } <span class="k">from</span> <span class="s">&quot;../admin/adminApi&quot;</span>;
+<span class="k">import</span> { commentApi, <span class="k">type</span> <span class="t">Comment</span> } <span class="k">from</span> <span class="s">&quot;./commentApi&quot;</span>;
+
+<span class="k">const</span> <span class="t">MAX_LENGTH</span> = <span class="n">500</span>;
+
+<span class="k">const</span> <span class="t">CommentSection</span> = ({ postId }: { postId: number }) =&gt; {
+  <span class="k">const</span> { user } = <span class="f">useAuth</span>();
+  <span class="k">const</span> location = <span class="f">useLocation</span>();
+  <span class="k">const</span> [comments, setComments] = useState&lt;<span class="t">Comment</span>[]&gt;([]);
+  <span class="k">const</span> [content, setContent] = <span class="f">useState</span>(<span class="s">&quot;&quot;</span>);
+  <span class="k">const</span> [editingId, setEditingId] = useState&lt;number | <span class="k">null</span>&gt;(<span class="k">null</span>);
+  <span class="k">const</span> [editContent, setEditContent] = <span class="f">useState</span>(<span class="s">&quot;&quot;</span>);
+  <span class="k">const</span> [error, setError] = useState&lt;string | <span class="k">null</span>&gt;(<span class="k">null</span>);
+
+  <span class="f">useEffect</span>(() =&gt; {
+    commentApi.<span class="f">list</span>(postId)
+      .<span class="f">then</span>(setComments)
+      .<span class="k">catch</span>(err =&gt; <span class="f">setError</span>(<span class="f">getErrorMessage</span>(err)));
+  }, [postId]);
+
+  <span class="c">// 버튼 보이기 (최종 검사는 서버가 한다): 수정은 작성자만, 삭제는 작성자 · 관리자</span>
+  <span class="k">const</span> canEdit = (c: <span class="t">Comment</span>) =&gt; user !== <span class="k">null</span> &amp;&amp; user.username === c.writer;
+  <span class="k">const</span> canDelete = (c: <span class="t">Comment</span>) =&gt; user !== <span class="k">null</span> &amp;&amp; (user.username === c.writer || user.role === <span class="s">&quot;ADMIN&quot;</span>);
+
+  <span class="k">const</span> handleCreate = <span class="k">async</span> (e: <span class="t">FormEvent</span>) =&gt; {
+    e.<span class="f">preventDefault</span>();
+    <span class="k">if</span> (!content.<span class="f">trim</span>()) <span class="k">return</span>;
+    <span class="k">try</span> {
+      <span class="k">const</span> saved = <span class="k">await</span> commentApi.<span class="f">create</span>(postId, content);
+      <span class="f">setComments</span>(prev =&gt; [...prev, saved]);
+      <span class="f">setContent</span>(<span class="s">&quot;&quot;</span>);
+      <span class="f">setError</span>(<span class="k">null</span>);
+    } <span class="k">catch</span> (err) {
+      <span class="f">setError</span>(<span class="f">getErrorMessage</span>(err));
+    }
+  }
+
+  <span class="k">const</span> startEdit = (c: <span class="t">Comment</span>) =&gt; {
+    <span class="f">setEditingId</span>(c.id);
+    <span class="f">setEditContent</span>(c.content);
+  }
+
+  <span class="k">const</span> handleUpdate = <span class="k">async</span> (id: number) =&gt; {
+    <span class="k">if</span> (!editContent.<span class="f">trim</span>()) <span class="k">return</span>;
+    <span class="k">try</span> {
+      <span class="k">const</span> updated = <span class="k">await</span> commentApi.<span class="f">update</span>(id, editContent);
+      <span class="f">setComments</span>(prev =&gt; prev.<span class="f">map</span>(c =&gt; c.id === id ? updated : c));
+      <span class="f">setEditingId</span>(<span class="k">null</span>);
+      <span class="f">setError</span>(<span class="k">null</span>);
+    } <span class="k">catch</span> (err) {
+      <span class="f">setError</span>(<span class="f">getErrorMessage</span>(err));
+    }
+  }
+
+  <span class="k">const</span> handleDelete = <span class="k">async</span> (id: number) =&gt; {
+    <span class="k">if</span> (!<span class="f">confirm</span>(<span class="s">&quot;댓글을 삭제할까요?&quot;</span>)) <span class="k">return</span>;
+    <span class="k">try</span> {
+      <span class="k">await</span> commentApi.<span class="f">remove</span>(id);
+      <span class="f">setComments</span>(prev =&gt; prev.<span class="f">filter</span>(c =&gt; c.id !== id));
+      <span class="f">setError</span>(<span class="k">null</span>);
+    } <span class="k">catch</span> (err) {
+      <span class="f">setError</span>(<span class="f">getErrorMessage</span>(err));
+    }
+  }
+
+  <span class="k">return</span> (
+    &lt;section className=<span class="s">&quot;mt-4&quot;</span>&gt;
+      &lt;h5 className=<span class="s">&quot;mb-3&quot;</span>&gt;댓글 &lt;span className=<span class="s">&quot;text-muted&quot;</span>&gt;{comments.length}&lt;/span&gt;&lt;/h5&gt;
+      {error &amp;&amp; &lt;div className=<span class="s">&quot;alert alert-danger&quot;</span>&gt;{error}&lt;/div&gt;}
+
+      &lt;ul className=<span class="s">&quot;list-group mb-3&quot;</span>&gt;
+        {comments.length === <span class="n">0</span> &amp;&amp; &lt;li className=<span class="s">&quot;list-group-item text-muted&quot;</span>&gt;첫 댓글을 남겨 보세요.&lt;/li&gt;}
+        {comments.<span class="f">map</span>(c =&gt; (
+          &lt;li key={c.id} className=<span class="s">&quot;list-group-item&quot;</span>&gt;
+            &lt;div className=<span class="s">&quot;d-flex justify-content-between align-items-center&quot;</span>&gt;
+              &lt;span&gt;
+                &lt;b&gt;{c.writer}&lt;/b&gt;
+                &lt;small className=<span class="s">&quot;text-muted ms-2&quot;</span>&gt;
+                  {<span class="f">formatDate</span>(c.createdAt)}{c.updatedAt !== c.createdAt &amp;&amp; <span class="s">&quot; (수정됨)&quot;</span>}
+                &lt;/small&gt;
+              &lt;/span&gt;
+              {editingId !== c.id &amp;&amp; (
+                &lt;span&gt;
+                  {<span class="f">canEdit</span>(c) &amp;&amp; &lt;button <span class="k">type</span>=<span class="s">&quot;button&quot;</span> className=<span class="s">&quot;btn btn-sm btn-link&quot;</span> onClick={() =&gt; <span class="f">startEdit</span>(c)}&gt;수정&lt;/button&gt;}
+                  {<span class="f">canDelete</span>(c) &amp;&amp; &lt;button <span class="k">type</span>=<span class="s">&quot;button&quot;</span> className=<span class="s">&quot;btn btn-sm btn-link text-danger&quot;</span> onClick={() =&gt; <span class="f">handleDelete</span>(c.id)}&gt;삭제&lt;/button&gt;}
+                &lt;/span&gt;
+              )}
+            &lt;/div&gt;
+            {editingId === c.id ? (
+              &lt;div className=<span class="s">&quot;mt-2&quot;</span>&gt;
+                &lt;textarea className=<span class="s">&quot;form-control mb-2&quot;</span> rows={<span class="n">2</span>} maxLength={<span class="t">MAX_LENGTH</span>}
+                  value={editContent} onChange={e =&gt; <span class="f">setEditContent</span>(e.target.value)} /&gt;
+                &lt;button <span class="k">type</span>=<span class="s">&quot;button&quot;</span> className=<span class="s">&quot;btn btn-sm btn-primary me-1&quot;</span> onClick={() =&gt; <span class="f">handleUpdate</span>(c.id)}&gt;저장&lt;/button&gt;
+                &lt;button <span class="k">type</span>=<span class="s">&quot;button&quot;</span> className=<span class="s">&quot;btn btn-sm btn-secondary&quot;</span> onClick={() =&gt; <span class="f">setEditingId</span>(<span class="k">null</span>)}&gt;취소&lt;/button&gt;
+              &lt;/div&gt;
+            ) : (
+              &lt;p className=<span class="s">&quot;mb-0 mt-1&quot;</span> style={{ whiteSpace: <span class="s">&quot;pre-line&quot;</span> }}&gt;{c.content}&lt;/p&gt;
+            )}
+          &lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+
+      {user ? (
+        &lt;form onSubmit={handleCreate}&gt;
+          &lt;textarea className=<span class="s">&quot;form-control mb-2&quot;</span> rows={<span class="n">3</span>} maxLength={<span class="t">MAX_LENGTH</span>}
+            placeholder=<span class="s">&quot;댓글을 입력하세요&quot;</span> value={content} onChange={e =&gt; <span class="f">setContent</span>(e.target.value)} /&gt;
+          &lt;div className=<span class="s">&quot;d-flex justify-content-between align-items-center&quot;</span>&gt;
+            &lt;small className=<span class="s">&quot;text-muted&quot;</span>&gt;{content.length} / {<span class="t">MAX_LENGTH</span>}&lt;/small&gt;
+            &lt;button <span class="k">type</span>=<span class="s">&quot;submit&quot;</span> className=<span class="s">&quot;btn btn-primary btn-sm&quot;</span> disabled={!content.<span class="f">trim</span>()}&gt;등록&lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/form&gt;
+      ) : (
+        &lt;p className=<span class="s">&quot;text-muted&quot;</span>&gt;
+          댓글을 쓰려면 &lt;<span class="t">Link</span> to=<span class="s">&quot;/login&quot;</span> state={{ <span class="k">from</span>: location.pathname }}&gt;로그인&lt;/<span class="t">Link</span>&gt;하세요.
+        &lt;/p&gt;
+      )}
+    &lt;/section&gt;
+  );
+}
+
+<span class="k">export</span> <span class="k">default</span> <span class="t">CommentSection</span>;</pre></div><table><thead><tr><th>상태 · 함수</th><th>역할</th></tr></thead><tbody><tr><td><code>comments</code></td><td>화면에 보이는 댓글 목록. 처음 한 번 <code>commentApi.list</code>로 채운다</td></tr><tr><td><code>content</code></td><td>새 댓글 입력칸 (제어 컴포넌트)</td></tr><tr><td><code>editingId</code> · <code>editContent</code></td><td>지금 수정 중인 댓글 id와 그 입력값. <code>null</code>이면 수정 중 아님</td></tr><tr><td><code>canEdit(c)</code></td><td><b>수정</b> 버튼: 내가 쓴 댓글일 때만</td></tr><tr><td><code>canDelete(c)</code></td><td><b>삭제</b> 버튼: 내가 쓴 댓글이거나 ADMIN</td></tr><tr><td><code>handleCreate</code></td><td>성공하면 응답(새 댓글)을 목록 <b>끝에</b> 붙이고 입력칸을 비운다</td></tr><tr><td><code>handleUpdate</code></td><td><code>map</code>으로 같은 id만 응답으로 바꾼다</td></tr><tr><td><code>handleDelete</code></td><td>확인 창 → 성공하면 <code>filter</code>로 목록에서 뺀다</td></tr><tr><td><code>formatDate</code></td><td>6부 <code>adminApi.ts</code>의 함수를 다시 쓴다 (<code>2026-12-10 10:02</code>)</td></tr><tr><td><code>state={{ from: … }}</code></td><td>로그인 후 이 글로 돌아오게 한다 (4부 20단원 Login의 <code>from</code>)</td></tr></tbody></table><div class="concept"><h3 class="blk">📖 버튼 숨기기 ≠ 보안</h3><p><code>canEdit</code>은 8부 35단원 <code>canEditPost</code>처럼 <b>보여 주기</b>용이다. 개발자 도구로 요청을 직접 보내면 버튼이 없어도 PUT · DELETE를 부를 수 있다. 그래서 진짜 검사는 서버(38-2 <code>update</code> · <code>delete</code>)가 하고, 화면은 403이 오면 그 메시지를 빨간 알림으로 보여 줄 뿐이다.</p></div><div class="note"><span class="lbl">💡 다시 불러오지 않는 이유</span> 작성 · 수정 응답에 완성된 댓글(id · 작성자 · 시각)이 들어 있으므로 <code>list</code>를 다시 부르지 않고 상태만 바꾼다. 요청이 한 번 줄고 화면이 깜빡이지 않는다.</div></section>
+<section class="module" id="c10m42"><h2><span class="num">42</span> PostDetail에 붙이기 · 실행 확인 · 더 해 보기</h2><div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>기존 상세 화면에 댓글 컴포넌트를 붙일 수 있다.</li><li>회원 · 다른 회원 · 관리자로 댓글 흐름 전체를 브라우저에서 확인할 수 있다.</li></ul></div><h3 class="part">42-1. PostDetail.tsx</h3><p>8부 35단원에서 수정 · 삭제 버튼을 붙인 파일에, 바뀐 곳은 두 줄이다. import 한 줄, <code>&lt;/article&gt;</code> 아래 한 줄.</p><div class="ex"><div class="lbl">💡 src/post/PostDetail.tsx</div><pre><span class="k">import</span> { useEffect, useState } <span class="k">from</span> <span class="s">&quot;react&quot;</span>;
+<span class="k">import</span> { <span class="t">Link</span>, useNavigate, useParams } <span class="k">from</span> <span class="s">&quot;react-router-dom&quot;</span>;
+<span class="k">import</span> <span class="k">type</span> { <span class="t">Post</span> } <span class="k">from</span> <span class="s">&quot;./PostList&quot;</span>;
+<span class="k">import</span> api, { getErrorMessage } <span class="k">from</span> <span class="s">&quot;../api/api&quot;</span>;
+<span class="k">import</span> { useAuth } <span class="k">from</span> <span class="s">&quot;../auth/AuthContext&quot;</span>;
+<span class="k">import</span> { canDeletePost, canEditPost } <span class="k">from</span> <span class="s">&quot;./postPermission&quot;</span>;
+<span class="k">import</span> <span class="t">CommentSection</span> <span class="k">from</span> <span class="s">&quot;../comment/CommentSection&quot;</span>;
+
+<span class="k">const</span> <span class="t">PostDetail</span> = () =&gt; {
+  <span class="k">const</span> {id} = <span class="f">useParams</span>();
+  <span class="k">const</span> [post, setPost] = useState&lt;<span class="t">Post</span> | <span class="k">null</span>&gt;(<span class="k">null</span>);
+  <span class="k">const</span> [error, setError] = useState&lt;string | <span class="k">null</span>&gt;(<span class="k">null</span>);
+  <span class="k">const</span> { user } = <span class="f">useAuth</span>();
+  <span class="k">const</span> navigate = <span class="f">useNavigate</span>();
+
+
+  <span class="f">useEffect</span>(() =&gt; {
+    api.get&lt;<span class="t">Post</span>&gt;(<span class="s">`/posts/${id}`</span>)
+      .<span class="f">then</span>(res =&gt; <span class="f">setPost</span>(res.data))
+      .<span class="k">catch</span>(err =&gt; <span class="f">setError</span>(<span class="f">getErrorMessage</span>(err)));
+  }, [id]);
+
+  <span class="k">const</span> handleDelete = <span class="k">async</span> () =&gt; {
+    <span class="k">if</span>(!<span class="f">confirm</span>(<span class="s">&quot;이 글을 삭제할까요?&quot;</span>)) <span class="k">return</span>;
+    <span class="k">try</span>{
+      <span class="k">await</span> api.<span class="f">delete</span>(<span class="s">`/posts/${id}`</span>);
+      <span class="f">alert</span>(<span class="s">&quot;삭제되었습니다.&quot;</span>);
+      <span class="f">navigate</span>(<span class="s">&#x27;/posts&#x27;</span>);
+    }<span class="k">catch</span>(err){
+      <span class="f">alert</span>(<span class="f">getErrorMessage</span>(err));
+    }
+  }
+
+  <span class="k">if</span>(error) <span class="k">return</span> &lt;p className=<span class="s">&quot;text-danger&quot;</span>&gt;{error}&lt;/p&gt;
+  <span class="k">if</span>(!post) <span class="k">return</span> &lt;p className=<span class="s">&quot;text-muted&quot;</span>&gt;불러오는 중...&lt;/p&gt;
+
+  <span class="k">return</span>(
+    &lt;div className=<span class="s">&quot;mx-auto&quot;</span> style={{maxWidth: <span class="n">640</span>}}&gt;
+      &lt;article className=<span class="s">&quot;border rounded p-4&quot;</span>&gt;
+        &lt;header className=<span class="s">&quot;mb-4&quot;</span>&gt;
+          &lt;h2&gt;{post.title}&lt;/h2&gt;
+          {post.writer &amp;&amp; &lt;small className=<span class="s">&quot;text-muted&quot;</span>&gt;작성자: {post.writer}&lt;/small&gt;}
+        &lt;/header&gt;
+
+        &lt;section className=<span class="s">&quot;mb-5&quot;</span>&gt;
+          &lt;p className=<span class="s">&quot;fs-5&quot;</span> style={{whiteSpace: <span class="s">&#x27;pre-line&#x27;</span>}}&gt;{post.content}&lt;/p&gt;
+        &lt;/section&gt;
+
+        &lt;<span class="t">Link</span> to=<span class="s">&#x27;/posts&#x27;</span> className=<span class="s">&quot;btn btn-secondary btn-sm me-1&quot;</span>&gt;목록&lt;/<span class="t">Link</span>&gt;
+        {<span class="f">canEditPost</span>(user, post) &amp;&amp; (
+          &lt;<span class="t">Link</span> to={<span class="s">`/posts/${post.id}/edit`</span>} className=<span class="s">&quot;btn btn-primary btn-sm me-1&quot;</span>&gt;수정&lt;/<span class="t">Link</span>&gt;
+        )}
+        {<span class="f">canDeletePost</span>(user, post) &amp;&amp; (
+          &lt;button className=<span class="s">&quot;btn btn-danger btn-sm&quot;</span> onClick={handleDelete}&gt;삭제&lt;/button&gt;
+        )}
+      &lt;/article&gt;
+
+      &lt;<span class="t">CommentSection</span> postId={post.id} /&gt;
+
+    &lt;/div&gt;
+  )
+}
+
+<span class="k">export</span> <span class="k">default</span> <span class="t">PostDetail</span>;</pre></div><div class="note"><span class="lbl">💡 post.id 를 넘기는 이유</span> 주소의 <code>id</code>는 문자열(<code>useParams</code>)이다. 글을 다 불러온 뒤 숫자인 <code>post.id</code>를 넘기면 타입도 맞고, 없는 글이면 댓글 영역 자체가 그려지지 않는다.</div><h3 class="part">42-2. 전체 시나리오</h3><table><thead><tr><th>#</th><th>할 일</th><th>결과</th></tr></thead><tbody><tr><td>1</td><td>서버 · 화면 실행 → 로그아웃 상태로 글 상세</td><td>“첫 댓글을 남겨 보세요.” · 입력칸 대신 “댓글을 쓰려면 <u>로그인</u>하세요.”</td></tr><tr><td>2</td><td><u>로그인</u> 클릭 → hong으로 로그인</td><td>같은 글 상세로 돌아옴 (<code>from</code>)</td></tr><tr><td>3</td><td>댓글 입력 → <b>등록</b></td><td>목록 끝에 hong 댓글 · 제목 옆 숫자 1 · 입력칸 비움</td></tr><tr><td>4</td><td>공백만 입력</td><td><b>등록</b> 버튼이 비활성</td></tr><tr><td>5</td><td>hong 댓글의 <b>수정</b> → 내용 바꾸고 <b>저장</b></td><td>내용 변경 · 날짜 옆 “(수정됨)”</td></tr><tr><td>6</td><td>로그아웃 → kim으로 로그인 → 같은 글</td><td>hong 댓글에 수정 · 삭제 버튼 없음 · kim 댓글 작성 가능</td></tr><tr><td>7</td><td>로그아웃 → admin으로 로그인 → 같은 글</td><td>남의 댓글에는 <b>삭제</b> 버튼만 (수정 없음) · kim 댓글 <b>삭제</b> → 사라짐</td></tr><tr><td>8</td><td>hong으로 다시 로그인 → 댓글 달린 자기 글 상세 → <b>삭제</b></td><td>“삭제되었습니다.” → 목록으로 (댓글이 있어도 500 없음)</td></tr></tbody></table><h3 class="part">42-3. 자주 나는 오류</h3><table><thead><tr><th>증상</th><th>원인</th><th>해결</th></tr></thead><tbody><tr><td>상세 화면에 댓글 영역이 안 보인다</td><td><code>&lt;CommentSection /&gt;</code>을 <code>if (!post) return</code> 위에 두었거나 import 경로 오타</td><td>38-1처럼 <code>&lt;/article&gt;</code> 아래</td></tr><tr><td>등록하면 빨간 알림 “로그인이 필요합니다.”</td><td>세션 만료(30분 동안 요청 없음)나 서버 재시작으로 세션이 사라짐 → 401</td><td>다시 로그인</td></tr><tr><td>관리자에게 삭제 버튼이 안 보인다</td><td><code>user.role === "admin"</code>처럼 소문자</td><td>서버 값은 대문자 <code>ADMIN</code></td></tr><tr><td>관리자에게 남의 댓글 수정 버튼이 보인다</td><td><code>canEdit</code>에 ADMIN 조건을 넣었음</td><td>수정은 작성자만 (41-2)</td></tr><tr><td>등록 후 목록에 안 보이고 새로고침해야 보인다</td><td><code>setComments</code>를 빼먹음</td><td><code>setComments(prev =&gt; [...prev, saved])</code></td></tr><tr><td><code>Each child in a list should have a unique "key"</code> 경고</td><td><code>&lt;li&gt;</code>에 <code>key</code> 없음</td><td><code>key={c.id}</code></td></tr><tr><td>CORS 오류 (PUT · DELETE만)</td><td><code>SecurityConfig</code>의 <code>setAllowedMethods</code>에서 PUT · DELETE를 지웠음</td><td>39-2 · 기존 설정 유지</td></tr></tbody></table><h3 class="part">42-4. 더 해 보기</h3><div class="lab"><div class="lbl">✍️ 실습</div><h4>글 목록에 댓글 수 표시</h4><p>글 목록(<code>/posts</code>)에서 제목 옆에 <code>[3]</code>처럼 댓글 수를 보여 주자.</p><details><summary>힌트 보기</summary><p><code>CommentRepository</code>에 <code>long countByPostId(Long postId)</code>를 추가하고, 글 목록 응답을 DTO(<code>id · title · writer · createdAt · commentCount</code>)로 바꾼다. 글이 많아지면 글마다 COUNT 쿼리가 나가므로(N+1), <code>@Query("select c.post.id, count(c) from Comment c group by c.post.id")</code>로 한 번에 세는 방법도 비교해 보자.</p></details></div><div class="lab"><div class="lbl">✍️ 실습</div><h4>관리자 대시보드에 “전체 댓글” 카드</h4><p><code>AdminDashboardResponse</code>에 <code>commentCount</code>를 추가하고 대시보드 탭에 카드를 하나 더 그려 보자.</p><details><summary>힌트 보기</summary><p>서버: <code>commentRepository.count()</code>. 화면: <code>adminApi.ts</code>의 <code>AdminDashboard</code> 타입과 <code>AdminDashboardTab</code>.</p></details></div><div class="lab"><div class="lbl">✍️ 실습</div><h4>Ctrl + Enter로 등록</h4><p>댓글 입력칸에서 <b>Ctrl + Enter</b>를 누르면 등록되게 해 보자.</p><details><summary>힌트 보기</summary><p><code>&lt;textarea onKeyDown={e =&gt; { if (e.ctrlKey &amp;&amp; e.key === "Enter") e.currentTarget.form?.requestSubmit(); }} /&gt;</code></p></details></div><div class="note"><span class="lbl">💡 댓글 기능에서 바뀐 곳 정리</span> 서버: <code>comment</code> 패키지(6개 파일: <code>Comment</code> · <code>CommentRepository</code> · <code>CommentRequest</code> · <code>CommentResponse</code> · <code>CommentService</code> · <code>CommentController</code>) · <code>CommentServiceTests</code> · <code>PostService</code> · <code>AdminService</code>(삭제 순서). <code>SecurityConfig</code>는 그대로. 화면: <code>comment</code> 폴더(2개 파일) · <code>PostDetail</code>.</div></section><div class="pnav"><button class="pn" data-go="9">← 9부 댓글 API (Spring Boot)</button></div></div>
 </div>
 <script>
 (function(){

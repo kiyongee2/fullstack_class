@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spring AI 프로그래밍 응용 — 학습 교안</title>
+<style>
+  :root{--bg:#f4f6f9;--card:#fff;--ink:#1f2933;--muted:#52606d;--line:#e4e7eb;--accent:#6db33f;--accent2:#2c3e50;--code-bg:#282c34;--goal:#eafaf1;--goal-line:#27ae60;--ex:#eef4ff;--ex-line:#5b8def;--lab:#fff5e9;--lab-line:#e76f00;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Malgun Gothic","맑은 고딕",-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.75;}
+  header.hero{background:linear-gradient(135deg,#6db33f,#2c3e50);color:#fff;padding:52px 24px;text-align:center;}
+  header.hero .eyebrow{letter-spacing:3px;font-size:.78rem;opacity:.9;text-transform:uppercase}
+  header.hero h1{margin:12px 0 8px;font-size:1.9rem}header.hero p{margin:0;opacity:.92}
+  header.hero .tags{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  header.hero .tags span{background:rgba(255,255,255,.16);border-radius:999px;padding:5px 13px;font-size:.82rem}
+  .wrap{max-width:920px;margin:0 auto;padding:32px 20px 80px}
+  nav.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin-bottom:34px;box-shadow:0 2px 10px rgba(0,0,0,.04);}
+  nav.toc h2{margin:0 0 12px;font-size:1.05rem;color:var(--accent2)}
+  nav.toc ol{margin:0;padding-left:22px;columns:2;column-gap:34px}
+  nav.toc a{color:var(--ink);text-decoration:none}nav.toc a:hover{color:var(--accent);text-decoration:underline}
+  section.module{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 30px;margin-bottom:26px;box-shadow:0 2px 10px rgba(0,0,0,.04);}
+  section.module > h2{margin:0 0 6px;font-size:1.4rem;color:var(--accent2);display:flex;align-items:center;gap:12px;}
+  section.module > h2 .num{background:var(--accent);color:#fff;font-size:.95rem;font-weight:800;padding:4px 12px;border-radius:10px;min-width:38px;text-align:center;}
+  h3.blk{font-size:1.02rem;margin:22px 0 8px;font-weight:800}
+  h3.part{font-size:1.15rem;margin:30px 0 12px;padding:8px 12px;background:#f0f7ea;border-left:5px solid var(--accent);border-radius:4px;color:var(--accent2)}
+  .goal{background:var(--goal);border-left:5px solid var(--goal-line);border-radius:0 10px 10px 0;padding:14px 20px;margin:14px 0}
+  .goal .lbl{font-weight:800;color:#1e874b}.goal ul{margin:8px 0 0}
+  .concept{margin:16px 0}
+  .concept h3.blk{color:var(--ink);border-left:4px solid var(--accent);padding-left:10px}
+  .ex{background:var(--ex);border-left:5px solid var(--ex-line);border-radius:0 10px 10px 0;padding:14px 20px;margin:16px 0}
+  .ex .lbl{font-weight:800;color:#2f5fc7}
+  .lab{background:var(--lab);border-left:5px solid var(--lab-line);border-radius:0 10px 10px 0;padding:14px 20px;margin:16px 0}
+  .lab .lbl{font-weight:800;color:#c85f00}.lab h4{margin:6px 0 6px;font-size:.98rem}
+  .note{background:#fffbea;border-left:5px solid #f0c000;border-radius:0 10px 10px 0;padding:12px 18px;margin:14px 0}
+  .note .lbl{font-weight:800;color:#a67c00}
+  ul{margin:8px 0}li{margin:5px 0}.muted{color:var(--muted)}
+  code{background:#eceef1;padding:2px 6px;border-radius:5px;font-size:.92em;font-family:Consolas,"D2Coding",monospace}
+  pre{background:var(--code-bg);color:#abb2bf;border-radius:10px;padding:16px 18px;overflow-x:auto;font-family:Consolas,"D2Coding",monospace;font-size:.9rem;line-height:1.6;margin:10px 0;white-space:pre-wrap;word-break:break-word}
+  pre .k{color:#c678dd}pre .t{color:#e5c07b}pre .s{color:#98c379}pre .c{color:#7f848e;font-style:italic}pre .f{color:#61afef}pre .n{color:#d19a66}pre .g{color:#56b6c2}pre .a{color:#e06c75}
+  .out{background:#1b1e24;color:#9fd18a;border-radius:8px;padding:10px 14px;font-family:Consolas,"D2Coding",monospace;font-size:.86rem;margin:6px 0 0;white-space:pre-wrap}
+  table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.93rem}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:#f0f4f8;color:var(--accent2)}td.c,th.c{text-align:center}
+  .method{font-weight:800;border-radius:6px;padding:2px 8px;font-size:.82rem;color:#fff}
+  .m-get{background:#2f8f4e}.m-post{background:#d98a00}.m-put{background:#2f5fc7}.m-del{background:#c0392b}
+  figure{margin:14px 0;text-align:center}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 20px}
+  .pill{display:inline-block;background:#eceef1;border-radius:6px;padding:2px 9px;margin:2px;font-size:.85rem}
+
+  details{margin:8px 0}summary{cursor:pointer;font-weight:700;color:#c85f00}
+  .flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+  .flow span.box{background:#f0f4f8;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:.88rem}
+  .flow span.arr{color:#e76f00;font-weight:800}
+  .warn{background:#fdecea;border-left:5px solid #c0392b;border-radius:0 10px 10px 0;padding:12px 18px;margin:14px 0}
+  .warn .lbl{font-weight:800;color:#a93226}
+  @media (max-width:640px){table{display:block;overflow-x:auto}code{word-break:break-all}nav.toc ol{columns:1}section.module{padding:20px 18px}header.hero h1{font-size:1.5rem}}
+
+  .chapter{margin:46px 0 22px;padding:22px 26px;border-radius:14px;background:linear-gradient(135deg,#2c3e50,#4a6274);color:#fff}
+  .chapter .eye{font-size:.8rem;letter-spacing:2px;opacity:.85}
+  .chapter h2{margin:6px 0 4px;font-size:1.55rem}
+  .chapter p{margin:0;opacity:.9;font-size:.95rem}
+  .tab-nav{display:flex;gap:0;border-bottom:3px solid var(--accent);margin:0 0 30px;flex-wrap:wrap}
+  .tab{padding:12px 26px;font-size:.95rem;font-weight:700;color:#666;background:#eef0f3;border:1px solid #dde1e6;border-bottom:none;cursor:pointer;border-radius:8px 8px 0 0;transition:all .2s;margin-right:4px;font-family:inherit;position:relative}
+  .tab .tno{color:var(--accent);margin-right:4px}
+  .tab:hover{background:#f0f7ea;color:var(--accent2)}
+  .tab.on{background:#fff;color:var(--accent2);border-color:var(--accent);border-bottom:3px solid #fff;margin-bottom:-3px;z-index:1}
+  @media (max-width:640px){.tab{padding:10px 14px;font-size:.88rem}}
+  .panel{display:none}.panel.on{display:block}
+  .chapter{margin-top:8px}
+  .pnav{display:flex;justify-content:space-between;gap:10px;margin:30px 0 10px}
+  .pn{border:1px solid var(--accent);background:#fff;color:var(--accent2);border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;font-family:inherit}
+  .pn.next{margin-left:auto}
+  .pn:hover{background:#f0f7ea}
+  section.module,.panel{scroll-margin-top:16px}
+  @media print{.tab-nav,.pnav{display:none}.panel{display:block!important}}
+  .ans{background:#f6f8fa;border:1px dashed #c8d1da;border-radius:8px;padding:10px 14px;margin:6px 0}
+  .lv{display:inline-block;font-size:.75rem;font-weight:800;border-radius:6px;padding:1px 7px;margin-left:6px;color:#fff;background:#5b8def;vertical-align:middle}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="eyebrow">Spring Boot · Spring AI · 학습 교안 · 1 기초 · 2 다중 LLM · 3 MCP · 4 에이전트 · 부록</div>
+  <h1>Spring AI 프로그래밍 응용</h1>
+  <p><b>ChatClient</b>로 LLM을 부르는 첫 줄부터 시작해 <b>구조화 출력 · 도구 호출 · 대화 기억 · 스트리밍</b>을 익히고, <b>여러 LLM을 함께</b> 쓰는 방법, <b>MCP</b>로 외부 도구를 연결하는 방법, 스스로 판단하고 반복하는 <b>AI 에이전트</b>까지 만들어 본다</p>
+  <div class="tags"><span>🍃 Spring Boot 4.1</span><span>🤖 Spring AI 2.0</span><span>☕ Java 21</span><span>🧠 OpenAI</span><span>🦙 Ollama</span><span>⚡ Groq</span><span>✨ Gemini</span><span>🔌 MCP</span><span>🕵️ Agent</span></div>
+</header>
+<div class="wrap">
+  <div class="tab-nav" role="tablist"><button class="tab" data-ch="1" role="tab"><span class="tno">1부</span> Spring AI 기초</button><button class="tab" data-ch="2" role="tab"><span class="tno">2부</span> 다중 LLM</button><button class="tab" data-ch="3" role="tab"><span class="tno">3부</span> MCP</button><button class="tab" data-ch="4" role="tab"><span class="tno">4부</span> AI 에이전트</button><button class="tab" data-ch="5" role="tab"><span class="tno">부록</span> 문제 해결 · 점검</button></div>
+
+<!-- ===================== 1부 ===================== -->
+<div class="panel" id="c1" data-ch="1"><div class="chapter"><div class="eye">PART 1 · 단원 1~6 · 프로젝트 springai1 ~ springai4</div><h2>1부. Spring AI 기초</h2><p>환경 준비 → ChatModel · ChatClient 첫 호출 → 프롬프트와 응답 형식 → 도구 · 이미지 · SQL → 대화 기억 → 스트리밍과 프롬프트 기법</p></div>
+<nav class="toc"><h2>📚 1부. Spring AI 기초 목차</h2><ol start="1"><li><a href="#c1m1">개요 · 환경 준비</a></li><li><a href="#c1m2">ChatModel · ChatClient 첫 호출</a></li><li><a href="#c1m3">프롬프트와 응답 형식 다루기</a></li><li><a href="#c1m4">도구 호출 · 이미지 · Text-to-SQL</a></li><li><a href="#c1m5">대화 기억 (ChatMemory)</a></li><li><a href="#c1m6">스트리밍 · 제로샷/퓨샷</a></li></ol></nav>
+
+<section class="module" id="c1m1"><h2><span class="num">1</span> 개요 · 환경 준비</h2>
+<div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>Spring AI가 무엇이고 왜 쓰는지 설명할 수 있다.</li><li>OpenAI API 키를 <b>환경변수</b>로 등록하고 Spring Boot에서 읽을 수 있다.</li><li>Spring AI 2.0 프로젝트의 <code>build.gradle</code>을 구성할 수 있다.</li><li>로컬 LLM 실행기 Ollama를 설치하고 모델을 내려받을 수 있다.</li></ul></div>
+
+<h3 class="part">1-1. Spring AI란</h3>
+<div class="concept"><p><b>Spring AI</b>는 OpenAI · Gemini · Ollama 같은 여러 AI 모델을 <b>같은 자바 코드</b>로 부를 수 있게 해 주는 스프링 프로젝트다. JDBC가 “어떤 DB든 같은 방식으로” 쓰게 해 주듯, Spring AI는 “어떤 LLM이든 같은 방식으로” 쓰게 해 준다. 모델을 바꾸고 싶으면 <b>의존성과 설정</b>만 바꾸면 된다.</p>
+<div class="flow"><span class="box">Controller / Service</span><span class="arr">→</span><span class="box"><b>ChatClient</b><br><small>쓰기 쉬운 API</small></span><span class="arr">→</span><span class="box">Advisor 체인<br><small>기억 · 도구 · 로그</small></span><span class="arr">→</span><span class="box"><b>ChatModel</b><br><small>OpenAI · Ollama …</small></span><span class="arr">→</span><span class="box">LLM 서버</span></div>
+<table><thead><tr><th>핵심 개념</th><th>한 줄 설명</th><th>이 교안에서 처음 나오는 곳</th></tr></thead><tbody>
+<tr><td><code>ChatModel</code></td><td>LLM과 직접 대화하는 저수준 인터페이스 (자동 생성 빈)</td><td>단원 2 · springai1</td></tr>
+<tr><td><code>ChatClient</code></td><td>프롬프트 작성 → 호출 → 결과 변환을 체인으로 처리하는 고수준 API</td><td>단원 2</td></tr>
+<tr><td><code>Prompt</code> · <code>PromptTemplate</code></td><td>모델에 보내는 메시지 묶음 · <code>{변수}</code>가 들어간 템플릿</td><td>단원 2 · 3</td></tr>
+<tr><td>구조화 출력 (<code>entity()</code>)</td><td>LLM 응답을 자바 객체 · List · Map으로 바로 받기</td><td>단원 3</td></tr>
+<tr><td>도구 (<code>@Tool</code>)</td><td>LLM이 필요할 때 호출하는 자바 메서드</td><td>단원 4</td></tr>
+<tr><td>Advisor</td><td>요청/응답 사이에 끼어드는 가로채기 (기억 · 로그 · 도구 루프)</td><td>단원 5 · 9</td></tr>
+<tr><td>MCP</td><td>LLM 앱과 외부 도구 서버를 잇는 표준 프로토콜</td><td>3부</td></tr>
+</tbody></table></div>
+
+<h3 class="part">1-2. 버전 · 준비물</h3>
+<table><thead><tr><th>항목</th><th>버전 / 내용</th><th>비고</th></tr></thead><tbody>
+<tr><td>JDK</td><td>Java 21</td><td>Gradle toolchain으로 지정</td></tr>
+<tr><td>Spring Boot</td><td>4.1.0</td><td>Spring AI 2.0.x는 Boot 4.0.x · 4.1.x 지원</td></tr>
+<tr><td>Spring AI</td><td>2.0.0 (BOM)</td><td>2026년 6월 GA. 이후 패치(2.0.1 · 2.0.2)와 2.1.0도 나와 있다</td></tr>
+<tr><td>IDE</td><td>IntelliJ IDEA</td><td>폴더의 <code>idea-2026.2.exe</code></td></tr>
+<tr><td>Node.js</td><td>v25</td><td>3부 MCP 서버(<code>npx</code>) 실행용 · <code>node-v25.6.0-x64.msi</code></td></tr>
+<tr><td>Ollama</td><td>최신</td><td>2부 로컬 LLM · <code>OllamaSetup.exe</code></td></tr>
+<tr><td>API 키</td><td>OpenAI(필수) · Groq · Gemini(2부)</td><td>OpenAI는 키 발급과 <b>크레딧 충전</b>이 필요하다</td></tr>
+</tbody></table>
+<div class="note"><span class="lbl">💡 Spring AI 2.0에서 달라진 점 (1.x 교재를 본 적이 있다면)</span><ul>
+<li>Spring Boot 4 · Spring Framework 7 · <b>Jackson 3</b> 기반으로 바뀌었다.</li>
+<li>도구 호출 반복 루프가 모델 안이 아니라 <b>Advisor 체인</b>(<code>ToolCallingAdvisor</code>)으로 옮겨졌다 → ChatClient는 자동, ChatModel 직접 호출은 수동 (단원 15).</li>
+<li>옵션은 <b>빌더</b>로 만든다 (<code>OpenAiChatOptions.builder()</code>).</li>
+<li>설정 키에서 <code>.options</code>가 빠졌다: <code>spring.ai.openai.chat.options.model</code> → <code>spring.ai.openai.chat.model</code>. 예전 키도 당분간 동작하지만 <b>deprecated</b>다.</li>
+<li>MCP 애너테이션(<code>@McpTool</code> 등)이 Spring AI 안으로 들어왔고, MCP 기본 전송 방식이 <b>Streamable HTTP</b>가 되었다.</li></ul></div>
+
+<h3 class="part">1-3. API 키를 환경변수로 등록</h3>
+<p>API 키는 <b>절대 코드나 설정 파일에 직접 쓰지 않는다</b>. Windows 환경변수에 등록하고, 설정 파일에서는 <code>${OPENAI_API_KEY}</code>로 읽는다.</p>
+<div class="ex"><div class="lbl">💡 PowerShell — 사용자 환경변수 등록 (한 번만)</div><pre><span class="c"># 등록 후 IntelliJ를 "완전히 종료했다가 다시 실행"해야 새 값이 보인다</span>
+setx OPENAI_API_KEY "sk-...발급받은키..."
+setx GROQ_API_KEY   "gsk_..."      # 2부에서 사용
+setx GEMINI_API_KEY "AIza..."      # 2부에서 사용
+
+<span class="c"># 확인 (새 PowerShell 창에서)</span>
+echo $env:OPENAI_API_KEY</pre></div>
+<div class="warn"><span class="lbl">⚠️ 키가 들어 있는 파일 관리</span> 키를 메모장 파일(<code>*.txt</code>)이나 <code>application.yml</code>의 기본값(<code>${OPENAI_API_KEY:sk-...}</code>)에 적어 두면 GitHub 업로드 · 파일 공유 때 그대로 노출된다. 실수로 노출됐다면 <b>즉시 해당 키를 폐기(Revoke)하고 새로 발급</b>한다.</div>
+
+<h3 class="part">1-4. 프로젝트 만들기 (start.spring.io)</h3>
+<ol><li><a href="https://start.spring.io" target="_blank">start.spring.io</a> → Project <b>Gradle - Groovy</b>, Language <b>Java</b>, Spring Boot <b>4.1.x</b>, Java <b>21</b></li>
+<li>Dependencies: <b>Spring Web</b>, <b>OpenAI</b> (Spring AI) — 필요에 따라 Thymeleaf · H2 · JDBC · Ollama · MCP Client 추가</li>
+<li>Generate → 압축 해제 → IntelliJ에서 <code>build.gradle</code>로 열기</li></ol>
+<div class="ex"><div class="lbl">💡 springai1/build.gradle</div><pre>plugins {
+	id 'java'
+	id 'org.springframework.boot' version '<span class="n">4.1</span>.<span class="n">0</span>'
+	id 'io.spring.dependency-management' version '<span class="n">1.1</span>.<span class="n">7</span>'
+}
+
+java { toolchain { languageVersion = <span class="t">JavaLanguageVersion</span>.of(<span class="n">21</span>) } }
+
+repositories { mavenCentral() }
+
+ext {
+	set('springAiVersion', <span class="s">"2.0.0"</span>)
+}
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+	implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+	implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+	implementation 'org.springframework.boot:spring-boot-h2console'
+	implementation 'org.springframework.ai:spring-ai-starter-model-openai'   <span class="c">// ← OpenAI 스타터</span>
+	runtimeOnly 'com.h2database:h2'
+}
+
+dependencyManagement {
+	imports {
+		<span class="c">// Spring AI 모듈들의 버전을 한 번에 맞춰 주는 BOM</span>
+		mavenBom <span class="s">"org.springframework.ai:spring-ai-bom:${springAiVersion}"</span>
+	}
+}</pre></div>
+<div class="note"><span class="lbl">📌 스타터 이름 규칙</span> <code>spring-ai-starter-model-<b>openai</b></code> · <code>spring-ai-starter-model-<b>ollama</b></code> · <code>spring-ai-starter-mcp-<b>client</b></code> · <code>spring-ai-starter-mcp-<b>server</b></code> · <code>spring-ai-starter-model-chat-memory-repository-<b>jdbc</b></code> — 스타터만 추가하면 <code>ChatModel</code> · <code>ChatClient.Builder</code> 같은 빈이 <b>자동 설정</b>된다.</div>
+<div class="ex"><div class="lbl">💡 src/main/resources/application.yaml (공통 부분)</div><pre><span class="k">spring</span>:
+  <span class="k">application</span>:
+    <span class="k">name</span>: <span class="s">springai1</span>
+  <span class="k">ai</span>:
+    <span class="k">openai</span>:
+      <span class="k">api-key</span>: <span class="s">${OPENAI_API_KEY}       </span><span class="c"># 환경변수에서 읽는다</span>
+      <span class="k">chat</span>:
+        <span class="k">model</span>: <span class="s">gpt-4o-mini             </span><span class="c"># 2.0 방식 (예전 방식: chat.options.model)</span></pre></div>
+<h3 class="part">1-5. Ollama 설치 (2부 대비)</h3>
+<div class="ex"><div class="lbl">💡 PowerShell</div><pre><span class="c"># OllamaSetup.exe 설치 후</span>
+ollama --version
+ollama pull exaone3.5        # LG AI연구원 한국어 특화 모델 (springai5에서 사용)
+ollama run exaone3.5 "안녕? 자기소개 해줘"
+ollama list                  # 내려받은 모델 목록
+<span class="c"># Ollama 서버 주소: http://localhost:11434</span></pre></div>
+<div class="note"><span class="lbl">💡 PC 사양</span> 로컬 모델은 CPU만으로도 돌지만 느리다. VRAM 4GB 이상 외장 그래픽카드(GTX 1650, RTX 2060/3050 등)가 있으면 초당 40~60토큰 이상으로 빨라진다.</div>
+
+<h3 class="part">1-6. 이 과정의 프로젝트 지도</h3>
+<table><thead><tr><th>부</th><th>프로젝트</th><th>주제</th></tr></thead><tbody>
+<tr><td rowspan="5">1부</td><td><code>springai1</code></td><td>ChatModel · ChatClient · PromptTemplate · 더미 데이터 · 도구 · 비전 · 이미지 생성 · Text-to-SQL</td></tr>
+<tr><td><code>springai2</code></td><td>응답 형식(content · ChatResponse · entity) · 옵션 · 템플릿 · 시스템 프롬프트 · 콘솔 챗봇</td></tr>
+<tr><td><code>springai3</code></td><td>ChatMemory (메모리)</td></tr>
+<tr><td><code>springai3db</code></td><td>ChatMemory (JDBC · H2 파일 DB)</td></tr>
+<tr><td><code>springai4</code></td><td>동기 vs 스트리밍 채팅 화면 · 제로샷/퓨샷 비교</td></tr>
+<tr><td rowspan="2">2부</td><td><code>springai5</code></td><td>다중 LLM 라우터 · 작업별 모델 선택 · 폴백 체인 (OpenAI · Groq · Gemini · Ollama)</td></tr>
+<tr><td><code>springai6</code></td><td>커스텀 Advisor · 3개 모델 동시 비교 · 역할 협업 파이프라인</td></tr>
+<tr><td rowspan="5">3부</td><td><code>springaimcp1</code></td><td>MCP 클라이언트로 Filesystem 서버 도구 직접 호출</td></tr>
+<tr><td><code>springaimcp2</code></td><td>MCP 도구를 붙인 챗봇 (웹 + 콘솔)</td></tr>
+<tr><td><code>springaimcp3</code></td><td>MCP 서버 2개 동시 연결 (파일 + 날짜/시간)</td></tr>
+<tr><td><code>springaimcp4</code></td><td>나만의 STDIO MCP 서버(둘리 서버) 만들고 연결</td></tr>
+<tr><td><code>springaimcp5</code></td><td>Streamable HTTP MCP 서버 · 클라이언트</td></tr>
+<tr><td rowspan="2">4부</td><td><code>springaiagent1</code></td><td>Tool-Calling · ReAct · Memory · Planning 에이전트 (실행 과정 타임라인)</td></tr>
+<tr><td><code>springaiagent2</code></td><td>실제 날씨 API(Open-Meteo)를 쓰는 날씨봇 에이전트</td></tr>
+</tbody></table>
+</section>
+
+<section class="module" id="c1m2"><h2><span class="num">2</span> ChatModel · ChatClient 첫 호출</h2>
+<div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>자동 생성된 <code>ChatModel</code> 빈으로 LLM을 호출할 수 있다.</li><li><code>ChatClient.Builder</code>를 주입받아 <code>ChatClient</code>를 만들고 <code>prompt() → user() → call() → content()</code> 체인을 쓸 수 있다.</li><li><code>PromptTemplate</code>으로 변수가 들어간 프롬프트를 만들 수 있다.</li></ul></div>
+
+<h3 class="part">2-1. ChatModel — 가장 기본적인 호출</h3>
+<p>스타터를 추가하면 Spring Boot가 <code>OpenAiChatModel</code> 객체를 만들어 빈으로 등록한다. 애플리케이션이 뜰 때 한 번 호출해 보자.</p>
+<div class="ex"><div class="lbl">💡 springai1 / Springai1Application.java</div><pre><span class="f">@SpringBootApplication</span>
+<span class="k">public</span> <span class="k">class</span> <span class="t">Springai1Application</span> {
+
+	<span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="t">String</span>[] args) {
+		<span class="t">SpringApplication</span>.run(<span class="t">Springai1Application</span>.<span class="k">class</span>, args);
+	}
+
+	<span class="f">@Bean</span>
+	<span class="k">public</span> <span class="t">CommandLineRunner</span> runner(<span class="t">ChatModel</span> model) {
+		<span class="t">System</span>.out.println(<span class="s">"자동으로 생성된 ChatModel 객체 : "</span> + model);
+		<span class="k">return</span> args -&gt; {
+			<span class="t">ChatResponse</span> response = model.call(<span class="k">new</span> <span class="t">Prompt</span>(<span class="s">"스티브 잡스의 명언을 세 개 알려줘"</span>));
+			<span class="t">System</span>.out.println(<span class="s">"[결과] "</span> + response.getResult().getOutput().getText());
+			<span class="t">System</span>.out.println(<span class="s">"사용된 모델명: "</span> + response.getMetadata().getModel());
+
+			<span class="c">// 문자열만 주고받는 간단한 형태도 있다</span>
+			<span class="t">System</span>.out.println(<span class="s">"[결과] "</span> + model.call(<span class="s">"네 이름을 알려줘"</span>));
+		};
+	}
+}</pre></div>
+<div class="concept"><h3 class="blk">📖 ChatResponse의 구조</h3>
+<div class="flow"><span class="box"><b>ChatResponse</b></span><span class="arr">→</span><span class="box">getResult() : Generation</span><span class="arr">→</span><span class="box">getOutput() : AssistantMessage</span><span class="arr">→</span><span class="box">getText() : String</span></div>
+<p><code>getMetadata()</code>에는 실제 사용된 모델명, 토큰 사용량(<code>getUsage()</code>) 등이 들어 있다.</p></div>
+
+<h3 class="part">2-2. ChatClient — 실무에서 쓰는 방식</h3>
+<p><code>ChatModel</code>은 저수준이다. 실제로는 <b>플루언트(체인) API</b>인 <code>ChatClient</code>를 쓴다. 생성자에서 자동 설정된 <code>ChatClient.Builder</code>를 받아 <code>build()</code>한다.</p>
+<div class="ex"><div class="lbl">💡 springai1 / controller/ChatController.java</div><pre><span class="f">@RestController</span>
+<span class="f">@RequestMapping</span>(<span class="s">"/chat"</span>)
+<span class="k">public</span> <span class="k">class</span> <span class="t">ChatController</span> {
+
+    <span class="k">private</span> <span class="k">final</span> <span class="t">ChatClient</span> chatClient;
+
+    <span class="k">public</span> <span class="t">ChatController</span>(<span class="t">ChatClient</span>.<span class="t">Builder</span> builder) {
+        chatClient = builder.build();
+    }
+
+    <span class="c">// GET /chat?q=무지개를 구성하는 칼라를 알려줘</span>
+    <span class="f">@GetMapping</span>
+    <span class="k">public</span> <span class="t">String</span> chat(<span class="f">@RequestParam</span>(name = <span class="s">"q"</span>) <span class="t">String</span> question) {
+        <span class="k">return</span> chatClient.prompt()      <span class="c">// 1. 프롬프트 작성 시작</span>
+                .user(question)          <span class="c">// 2. 사용자 메시지</span>
+                .call()                  <span class="c">// 3. 동기 호출 (응답이 다 올 때까지 기다림)</span>
+                .content();              <span class="c">// 4. 응답을 문자열로</span>
+    }
+
+    <span class="c">// GET /chat/hello?name=둘리</span>
+    <span class="f">@GetMapping</span>(<span class="s">"/hello"</span>)
+    <span class="k">public</span> <span class="t">String</span> chatWithTemplate(<span class="f">@RequestParam</span>(name = <span class="s">"name"</span>) <span class="t">String</span> name) {
+        <span class="t">PromptTemplate</span> promptTemplate = <span class="k">new</span> <span class="t">PromptTemplate</span>(<span class="s">"안녕? 내 이름은 {name} 이야"</span>);
+        <span class="t">Prompt</span> prompt = promptTemplate.create(<span class="t">Map</span>.of(<span class="s">"name"</span>, name));
+        <span class="k">return</span> chatClient.prompt(prompt)
+                .call()
+                .content();
+    }
+}</pre></div>
+<table><thead><tr><th>단계</th><th>메서드</th><th>역할</th></tr></thead><tbody>
+<tr><td>시작</td><td><code>prompt()</code> / <code>prompt(String)</code> / <code>prompt(Prompt)</code></td><td>요청 작성 시작</td></tr>
+<tr><td>메시지</td><td><code>system(...)</code> · <code>user(...)</code></td><td>시스템(역할 지시) · 사용자 메시지</td></tr>
+<tr><td>부가 기능</td><td><code>options(...)</code> · <code>tools(...)</code> · <code>advisors(...)</code></td><td>모델 옵션 · 도구 · 어드바이저</td></tr>
+<tr><td>호출</td><td><code>call()</code> / <code>stream()</code></td><td>동기 / 스트리밍</td></tr>
+<tr><td>결과</td><td><code>content()</code> · <code>chatResponse()</code> · <code>entity(...)</code></td><td>문자열 · 전체 응답 · 자바 객체</td></tr>
+</tbody></table>
+
+<div class="lab"><div class="lbl">🧪 실습</div><h4>springai1 실행 후 브라우저로 확인</h4><ul>
+<li><code>http://localhost:8080/chat?q=오늘은 몇일이야?</code> — LLM은 오늘 날짜를 <b>모른다</b>는 것을 확인 (단원 4에서 도구로 해결)</li>
+<li><code>http://localhost:8080/chat?q=네 이름이 뭐야?</code></li>
+<li><code>http://localhost:8080/chat/hello?name=둘리</code></li></ul></div>
+</section>
+
+<section class="module" id="c1m3"><h2><span class="num">3</span> 프롬프트와 응답 형식 다루기</h2>
+<div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>같은 질문의 결과를 <b>문자열 · ChatResponse · 자바 객체 · List · Map</b>으로 받을 수 있다.</li><li>호출마다 모델 옵션(<code>temperature</code>, <code>n</code>)을 바꿀 수 있다.</li><li>템플릿 파라미터와 시스템 프롬프트로 답변 형식 · 말투를 제어할 수 있다.</li></ul></div>
+
+<h3 class="part">3-1. 세 가지 결과 받기 — content · chatResponse · entity</h3>
+<div class="ex"><div class="lbl">💡 springai2 / service/ChatService.java (발췌)</div><pre><span class="f">@Service</span>
+<span class="k">public</span> <span class="k">class</span> <span class="t">ChatService</span> {
+    <span class="k">private</span> <span class="k">final</span> <span class="t">ChatClient</span> chatClient;
+
+    <span class="k">public</span> <span class="t">ChatService</span>(<span class="t">ChatClient</span>.<span class="t">Builder</span> builder) {
+        chatClient = builder.build();
+    }
+
+    <span class="c">// ① 문자열</span>
+    <span class="k">public</span> <span class="t">String</span> chatmessage(<span class="t">String</span> message) {
+        <span class="k">return</span> chatClient.prompt(message).call().content();
+    }
+
+    <span class="c">// ② 메타데이터까지 포함된 전체 응답 (JSON으로 보면 구조가 보인다)</span>
+    <span class="k">public</span> <span class="t">ChatResponse</span> chatjson(<span class="t">String</span> message) {
+        <span class="k">return</span> chatClient.prompt().user(message).call().chatResponse();
+    }
+
+    <span class="c">// ③ 자바 객체로 — 구조화 출력(Structured Output)</span>
+    <span class="k">public</span> <span class="t">Answer</span> chatobject(<span class="t">String</span> message) {
+        <span class="k">return</span> chatClient.prompt().user(message).call().entity(<span class="t">Answer</span>.<span class="k">class</span>);
+    }
+}</pre></div>
+<p><code>entity(Answer.class)</code>를 쓰면 Spring AI가 <code>Answer</code>의 필드 구조로 <b>JSON 스키마</b>를 만들어 프롬프트에 붙이고, 돌아온 JSON을 객체로 바꿔 준다.</p>
+<div class="ex"><div class="lbl">💡 dto 예시 (record 권장)</div><pre><span class="k">public</span> <span class="k">record</span> <span class="t">Movie</span>(<span class="t">String</span> title, <span class="t">String</span> year) { }
+<span class="k">public</span> <span class="k">record</span> <span class="t">User</span>(<span class="t">String</span> name, <span class="k">int</span> age, <span class="t">String</span> email, <span class="t">String</span> phone, <span class="t">String</span> address) { }</pre></div>
+<h3 class="part">3-2. 컬렉션으로 받기 — List · Map · List&lt;record&gt;</h3>
+<div class="ex"><div class="lbl">💡 springai2 / ChatService.java (발췌)</div><pre><span class="c">// List&lt;String&gt; — 쉼표로 구분된 목록을 변환</span>
+<span class="k">public</span> <span class="t">List</span>&lt;<span class="t">String</span>&gt; chatlist(<span class="t">String</span> message) {
+    <span class="k">return</span> chatClient.prompt().user(message).call()
+            .entity(<span class="k">new</span> <span class="t">ListOutputConverter</span>(<span class="k">new</span> <span class="t">DefaultConversionService</span>()));
+}
+
+<span class="c">// Map&lt;String,String&gt; — 제네릭 타입은 ParameterizedTypeReference로 알려준다</span>
+<span class="k">public</span> <span class="t">Map</span>&lt;<span class="t">String</span>, <span class="t">String</span>&gt; chatmap(<span class="t">String</span> message) {
+    <span class="k">return</span> chatClient.prompt().user(message).call()
+            .entity(<span class="k">new</span> <span class="t">ParameterizedTypeReference</span>&lt;<span class="t">Map</span>&lt;<span class="t">String</span>, <span class="t">String</span>&gt;&gt;() {});
+}
+
+<span class="c">// List&lt;Movie&gt; — 템플릿 + 구조화 출력</span>
+<span class="k">public</span> <span class="t">List</span>&lt;<span class="t">Movie</span>&gt; chatmovie(<span class="t">String</span> directorName) {
+    <span class="t">String</span> template = <span class="s">"""
+            Generate a list of movies directed by {directorName}. If the director is unknown, return null.
+            한국 영화는 한글로 표기해줘.
+            Each movie should include a title and release year.
+            """</span>;
+    <span class="k">return</span> chatClient.prompt()
+            .user(u -&gt; u.text(template).param(<span class="s">"directorName"</span>, directorName))
+            .call()
+            .entity(<span class="k">new</span> <span class="t">ParameterizedTypeReference</span>&lt;<span class="t">List</span>&lt;<span class="t">Movie</span>&gt;&gt;() {});
+}</pre></div>
+<div class="ex"><div class="lbl">💡 springai1 / DummyController.java — 테스트용 더미 데이터 10건 만들기</div><pre><span class="f">@GetMapping</span>
+<span class="k">public</span> <span class="t">List</span>&lt;<span class="t">User</span>&gt; dummy() {
+    <span class="k">return</span> chatClient.prompt()
+            .user(<span class="s">"더미 데이터를 10개 생성해줘"</span>)
+            .call()
+            .entity(<span class="k">new</span> <span class="t">ParameterizedTypeReference</span>&lt;&gt;() {});   <span class="c">// 반환 타입 List&lt;User&gt;에서 추론</span>
+}</pre></div>
+<h3 class="part">3-3. 호출별 옵션 — temperature · n</h3>
+<div class="ex"><div class="lbl">💡 springai2 / ChatService.java</div><pre><span class="k">public</span> <span class="t">ChatResponse</span> chatjsonN3(<span class="t">String</span> message) {
+    <span class="k">return</span> chatClient.prompt()
+            .options(<span class="t">OpenAiChatOptions</span>.builder()   <span class="c">// 2.0: 빌더를 그대로 넘긴다</span>
+                    .model(<span class="s">"gpt-4o-mini"</span>)
+                    .n(<span class="n">3</span>)                <span class="c">// 답변 후보 3개 생성</span>
+                    .temperature(<span class="n">0.9</span>))   <span class="c">// 0에 가까울수록 일관적, 높을수록 창의적</span>
+            .user(message)
+            .call()
+            .chatResponse();             <span class="c">// getResults()에 후보 3개가 들어 있다</span>
+}</pre></div>
+<div class="warn"><span class="lbl">⚠️ GPT-5 계열과 temperature</span> <code>gpt-5</code> · <code>gpt-5-mini</code> · <code>gpt-5-nano</code> 같은 추론 모델은 <code>temperature</code>를 지원하지 않아 값을 지정하면 오류가 난다. 이 교안은 <code>gpt-4o-mini</code> 기준이며, GPT-5 계열로 바꿀 때는 temperature 설정을 지운다.</div>
+
+<h3 class="part">3-4. 템플릿 파라미터와 시스템 프롬프트</h3>
+<div class="ex"><div class="lbl">💡 springai2 / ChatService.java</div><pre><span class="k">private</span> <span class="k">final</span> <span class="t">String</span> recipeTemplate = <span class="s">"""
+       Answer for {foodName} for {question} ?
+       """</span>;
+
+<span class="k">public</span> <span class="t">Answer</span> recipe(<span class="t">String</span> foodName, <span class="t">String</span> question) {
+    <span class="k">return</span> chatClient.prompt()
+            .user(u -&gt; u.text(recipeTemplate)
+                    .param(<span class="s">"foodName"</span>, foodName)
+                    .param(<span class="s">"question"</span>, question))
+            .call()
+            .entity(<span class="t">Answer</span>.<span class="k">class</span>);
+}
+
+<span class="c">// 시스템 프롬프트로 말투 지정 — prompt.txt 내용: "{tone} 답변해줘"</span>
+<span class="k">public</span> <span class="t">String</span> chatplace(<span class="t">String</span> tone, <span class="t">String</span> message) {
+    <span class="k">return</span> chatClient.prompt()
+            .system(s -&gt; s.text(system_prompt).param(<span class="s">"tone"</span>, tone))
+            .user(message)
+            .call()
+            .content();
+}</pre></div>
+<div class="note"><span class="lbl">💡 system vs user</span> <b>system</b> 메시지는 “너는 어떤 역할이고 어떻게 답해야 한다”는 <b>규칙</b>, <b>user</b> 메시지는 실제 <b>질문</b>이다. 모든 호출에 같은 시스템 프롬프트를 쓰려면 <code>builder.defaultSystem("...")</code>으로 한 번만 등록한다.</div>
+<div class="warn"><span class="lbl">⚠️ 템플릿 자리표시자 오타</span> springai2의 <code>prompt.txt</code>는 <code>{ tone}</code>처럼 중괄호 안에 공백이 있다. 템플릿 엔진(StringTemplate)이 변수 이름을 못 찾으면 예외가 나거나 치환되지 않으므로 <code>{tone}</code>으로 정확히 쓴다.</div>
+
+<h3 class="part">3-5. 콘솔 챗봇</h3>
+<div class="ex"><div class="lbl">💡 springai2 / CommandLineAppStartupRunner + ChatService.startChat()</div><pre><span class="k">public</span> <span class="k">void</span> startChat() {
+    <span class="t">Scanner</span> scanner = <span class="k">new</span> <span class="t">Scanner</span>(<span class="t">System</span>.in);
+    <span class="t">System</span>.out.println(<span class="s">"Enter your message:"</span>);
+    <span class="k">while</span> (<span class="k">true</span>) {
+        <span class="t">String</span> message = scanner.nextLine();
+        <span class="k">if</span> (message.equals(<span class="s">"exit"</span>)) <span class="k">break</span>;
+        <span class="t">System</span>.out.println(<span class="s">"Bot: "</span> + chatClient.prompt().user(message).call().content());
+    }
+}</pre></div>
+<div class="lab"><div class="lbl">🧪 실습 — springai2</div><ul>
+<li><code>/chatresponse?message=AI Agent에 대해서 간단하게 설명해줘</code> → JSON 구조에서 <code>metadata.usage</code> 찾기</li>
+<li><code>/chatresponse3?message=AI Agent에 대해서 한문장으로 설명해줘</code> → 후보 3개 비교</li>
+<li><code>/chatmovie?directorName=박찬욱</code> · <code>/chatmap?message=무지개를 구성하는 칼라들을 알려줘</code></li>
+<li><code>/chatplace?tone=초등학생스럽게&amp;message=상추쌈을 먹는 방법을 알려줘</code> — tone을 반말로 · 존댓말로 · 인자한톤으로 바꿔 보기</li></ul></div>
+</section>
+
+<section class="module" id="c1m4"><h2><span class="num">4</span> 도구 호출 · 이미지 · Text-to-SQL</h2>
+<div class="goal"><div class="lbl">🎯 학습목표</div><ul><li><code>@Tool</code>로 LLM이 호출할 수 있는 자바 메서드를 만들 수 있다.</li><li>이미지를 함께 보내 분석(Vision)하고, 이미지를 생성할 수 있다.</li><li>자연어 질문을 SQL로 바꿔 DB를 조회하는 흐름을 설명할 수 있다.</li></ul></div>
+
+<h3 class="part">4-1. 도구 호출 (Tool Calling)</h3>
+<p>LLM은 <b>현재 시간 · 실시간 정보 · 회사 내부 데이터</b>를 모른다. 이럴 때 자바 메서드를 “도구”로 알려 주면, 모델이 필요하다고 판단할 때 <b>호출을 요청</b>하고 Spring AI가 대신 실행해 결과를 돌려준다.</p>
+<div class="flow"><span class="box">질문 + 도구 목록</span><span class="arr">→</span><span class="box">LLM: “getCurrentDateTime 호출해 줘”</span><span class="arr">→</span><span class="box">Spring AI가 메서드 실행</span><span class="arr">→</span><span class="box">결과를 LLM에 전달</span><span class="arr">→</span><span class="box">최종 답변</span></div>
+<div class="ex"><div class="lbl">💡 springai1 / service/DateTimeTools.java</div><pre><span class="k">public</span> <span class="k">class</span> <span class="t">DateTimeTools</span> {
+
+    <span class="f">@Tool</span>(description = <span class="s">"Get the current date and time in the user's timezone"</span>)
+    <span class="t">String</span> getCurrentDateTime() {
+        <span class="t">System</span>.out.println(<span class="s">"모델이 getCurrentDateTime() 를 필요로 하나봐요~~~"</span>);
+        <span class="k">return</span> <span class="t">LocalDateTime</span>.now()
+                .atZone(<span class="t">LocaleContextHolder</span>.getTimeZone().toZoneId())
+                .toString();
+    }
+}</pre></div>
+<div class="ex"><div class="lbl">💡 springai1 / controller/ToolController.java</div><pre><span class="f">@GetMapping</span>(<span class="s">"/ko"</span>)      <span class="c">// 도구 없이 — "모른다"고 답하거나 엉뚱한 날짜를 말한다</span>
+<span class="k">public</span> <span class="t">String</span> tool1() {
+    <span class="k">return</span> chatClient.prompt(<span class="s">"내일은 몇일일까?"</span>).call().content();
+}
+
+<span class="f">@GetMapping</span>(<span class="s">"/en"</span>)      <span class="c">// 도구 등록 — 콘솔에 메서드 호출 로그가 찍히고 정확한 날짜로 답한다</span>
+<span class="k">public</span> <span class="t">String</span> tool2() {
+    <span class="k">return</span> chatClient.prompt(<span class="s">"What day is tomorrow?"</span>)
+            .tools(<span class="k">new</span> <span class="t">DateTimeTools</span>())
+            .call()
+            .content();
+}</pre></div>
+<div class="note"><span class="lbl">💡 description이 핵심</span> 모델은 메서드 <b>이름과 description</b>을 보고 언제 쓸지 결정한다. 파라미터가 있다면 <code>@ToolParam(description="...")</code>으로 의미를 설명한다 (4부 참고). 모든 호출에 같은 도구를 붙이려면 <code>builder.defaultTools(...)</code>를 쓴다.</div>
+
+<h3 class="part">4-2. 비전 — 이미지 분석</h3>
+<div class="ex"><div class="lbl">💡 springai1 / controller/VisionController.java (발췌)</div><pre><span class="f">@PostMapping</span>(<span class="s">"/upload"</span>)
+<span class="f">@ResponseBody</span>
+<span class="k">public</span> <span class="t">ResponseEntity</span>&lt;<span class="t">Map</span>&lt;<span class="t">String</span>, <span class="t">String</span>&gt;&gt; vision(<span class="f">@RequestParam</span>(<span class="s">"file"</span>) <span class="t">MultipartFile</span> file,
+                                                  <span class="f">@RequestParam</span>(<span class="s">"message"</span>) <span class="t">String</span> message) {
+    <span class="t">String</span> userMessage = (message == <span class="k">null</span> || message.isEmpty()) ? <span class="s">"이미지 분석해줘"</span> : message;
+    <span class="t">String</span> result = chatClient.prompt()
+            .user(u -&gt; u.text(userMessage)
+                    .media(<span class="t">MimeType</span>.valueOf(file.getContentType()), file.getResource()))  <span class="c">// 이미지 첨부</span>
+            .call()
+            .content();
+    <span class="k">return</span> <span class="t">ResponseEntity</span>.ok(<span class="t">Map</span>.of(<span class="s">"result"</span>, result));
+}</pre></div>
+<p>업로드 크기는 <code>spring.servlet.multipart.max-file-size: 10MB</code>로 제한한다. 화면은 <code>templates/vision.html</code>, 테스트 이미지는 <code>static/images/dogcat.jpg</code>.</p>
+
+<h3 class="part">4-3. 이미지 생성 — ImageModel</h3>
+<div class="ex"><div class="lbl">💡 springai1 / controller/ImageController.java (발췌)</div><pre><span class="f">@GetMapping</span>(<span class="s">"/imgGen"</span>)
+<span class="k">public</span> <span class="t">String</span> generateImage(<span class="f">@RequestParam</span> <span class="t">String</span> request) {
+    <span class="t">ImageOptions</span> options = <span class="t">ImageOptionsBuilder</span>.builder()
+            .model(<span class="s">"gpt-image-2"</span>)
+            .width(<span class="n">1024</span>).height(<span class="n">1024</span>)
+            .build();
+    <span class="t">ImageResponse</span> response = imageModel.call(<span class="k">new</span> <span class="t">ImagePrompt</span>(request, options));
+    <span class="t">String</span> b64Json = response.getResult().getOutput().getB64Json();   <span class="c">// Base64 이미지</span>
+    <span class="k">return</span> <span class="s">"""
+        &lt;html&gt;&lt;body&gt;&lt;h3&gt;생성된 이미지&lt;/h3&gt;
+        &lt;img src="data:image/png;base64,%s" style="max-width:512px;"&gt;
+        &lt;/body&gt;&lt;/html&gt;"""</span>.formatted(b64Json);
+}</pre></div>
+<div class="note"><span class="lbl">💰 비용 주의</span> 이미지 생성은 텍스트보다 훨씬 비싸다. 수업에서는 한두 번만 호출한다.</div>
+
+<h3 class="part">4-4. Text-to-SQL — 자연어로 DB 조회</h3>
+<div class="flow"><span class="box">질문 + 테이블 DDL</span><span class="arr">→</span><span class="box">LLM이 SELECT 문 생성</span><span class="arr">→</span><span class="box">select로 시작하는지 검사</span><span class="arr">→</span><span class="box">JdbcTemplate 실행</span><span class="arr">→</span><span class="box">SQL + 결과 반환</span></div>
+<div class="ex"><div class="lbl">💡 src/main/resources/sql-prompt-template.st</div><pre>DDL 섹션의 DDL이 주어지면 질문 섹션에서 질문에 답하기 위한 SQL 쿼리를 작성합니다.
+SQL 쿼리 이외에는 아무것도 작성하지 마십시오. 쿼리는 마크다운 포멧이 아닌 일반 텍스트로 작성합니다.
+선택 쿼리만 생성합니다. ...
+
+QUESTION
+{question}
+
+DDL
+{ddl}</pre></div>
+<div class="ex"><div class="lbl">💡 springai1 / controller/SqlController.java (발췌)</div><pre><span class="f">@GetMapping</span>
+<span class="k">public</span> <span class="t">SqlResponse</span> sql(<span class="f">@RequestParam</span>(name = <span class="s">"q"</span>) <span class="t">String</span> question) <span class="k">throws</span> <span class="t">IOException</span> {
+    <span class="t">String</span> schema = ddlResource.getContentAsString(<span class="t">Charset</span>.defaultCharset());   <span class="c">// schema.sql</span>
+
+    <span class="t">String</span> query = aiClient.prompt()
+            .user(u -&gt; u.text(sqlPromptTemplateResource)    <span class="c">// .st 템플릿 파일을 그대로 사용</span>
+                    .param(<span class="s">"question"</span>, question)
+                    .param(<span class="s">"ddl"</span>, schema))
+            .call()
+            .content();
+
+    <span class="k">if</span> (query.toLowerCase().startsWith(<span class="s">"select"</span>)) {        <span class="c">// 안전장치: 조회만 실행</span>
+        <span class="k">return</span> <span class="k">new</span> <span class="t">SqlResponse</span>(query, jdbcTemplate.queryForList(query));
+    }
+    <span class="k">return</span> <span class="k">new</span> <span class="t">SqlResponse</span>(query, <span class="t">List</span>.of());
+}</pre></div>
+<div class="warn"><span class="lbl">⚠️ 실무 적용 시</span> LLM이 만든 SQL을 그대로 실행하는 것은 위험하다. <b>읽기 전용 DB 계정</b>을 쓰고, 조회 결과 건수를 제한하고, 허용 테이블을 정해 두는 것이 기본이다.</div>
+<div class="lab"><div class="lbl">🧪 실습 — springai1</div><ul>
+<li><code>/date/ko</code> 와 <code>/date/en</code> 결과 비교, 콘솔 로그 확인</li>
+<li><code>/vision</code> 화면에서 사진 업로드 → “이 사진에 있는 동물은?”</li>
+<li><code>/sql?q=한빛미디어에서 출판한 도서 리스트를 알려줘</code> · <code>/sql?q=박해선저자가 집필한 도서 리스트를 알려줘</code></li>
+<li>H2 콘솔 <code>/h2-console</code> (JDBC URL <code>jdbc:h2:mem:testdb</code>, User <code>test</code>)에서 같은 SQL을 실행해 보기</li></ul></div>
+</section>
+
+<section class="module" id="c1m5"><h2><span class="num">5</span> 대화 기억 (ChatMemory)</h2>
+<div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>LLM이 원래 “상태가 없다(stateless)”는 것을 설명할 수 있다.</li><li><code>MessageChatMemoryAdvisor</code>로 대화 기억을 붙이고 <b>conversationId</b>로 대화를 구분할 수 있다.</li><li>기억 저장소를 메모리에서 <b>JDBC(DB)</b>로 바꿀 수 있다.</li></ul></div>
+<div class="concept"><p>LLM API는 매 요청이 독립적이다. “내 이름 기억해?”에 답하려면 <b>이전 대화를 매번 같이 보내야</b> 한다. 이 일을 대신해 주는 것이 <code>ChatMemory</code> + <code>MessageChatMemoryAdvisor</code>다.</p>
+<div class="flow"><span class="box">user 메시지</span><span class="arr">→</span><span class="box">Advisor: conversationId의<br>이전 메시지 꺼내 붙이기</span><span class="arr">→</span><span class="box">LLM</span><span class="arr">→</span><span class="box">Advisor: 질문+답변 저장</span></div></div>
+
+<h3 class="part">5-1. 메모리 저장 — springai3</h3>
+<div class="ex"><div class="lbl">💡 springai3 / controller/SimpleChatController.java</div><pre><span class="f">@RestController</span>
+<span class="k">public</span> <span class="k">class</span> <span class="t">SimpleChatController</span> {
+    <span class="k">private</span> <span class="k">final</span> <span class="t">ChatClient</span> chatClient;
+    <span class="k">private</span> <span class="k">final</span> <span class="t">ChatMemory</span> chatMemory;
+
+    <span class="c">// ChatMemory 빈은 자동 설정된다 (기본: 인메모리, 최근 20개 메시지 윈도우)</span>
+    <span class="k">public</span> <span class="t">SimpleChatController</span>(<span class="t">ChatClient</span>.<span class="t">Builder</span> builder, <span class="t">ChatMemory</span> chatMemory) {
+        chatClient = builder
+                .defaultAdvisors(<span class="t">MessageChatMemoryAdvisor</span>.builder(chatMemory).build())
+                .build();
+        <span class="k">this</span>.chatMemory = chatMemory;
+    }
+
+    <span class="f">@GetMapping</span>(<span class="s">"/memtest"</span>)
+    <span class="k">public</span> <span class="t">String</span> memtest(<span class="f">@RequestParam</span> <span class="t">String</span> conid, <span class="f">@RequestParam</span> <span class="t">String</span> message) {
+        <span class="k">return</span> chatClient.prompt()
+                .user(message)
+                .advisors(a -&gt; a.param(<span class="t">ChatMemory</span>.<span class="t">CONVERSATION_ID</span>, conid))   <span class="c">// 대화방 구분</span>
+                .call()
+                .content();
+    }
+}</pre></div>
+<div class="note"><span class="lbl">📌 2.0 변경</span> 기본 대화 ID(<code>DEFAULT_CONVERSATION_ID</code>)가 없어졌다. <b>호출마다 <code>ChatMemory.CONVERSATION_ID</code>를 반드시 넘긴다.</b> 웹 서비스에서는 로그인 사용자 ID나 세션 ID를 쓰면 된다.</div>
+
+<h3 class="part">5-2. DB 저장 — springai3db</h3>
+<div class="ex"><div class="lbl">💡 build.gradle (추가)</div><pre>implementation 'org.springframework.ai:spring-ai-starter-model-chat-memory-repository-jdbc'
+implementation 'org.springframework.boot:spring-boot-h2console'
+runtimeOnly 'com.h2database:h2'</pre></div>
+<div class="ex"><div class="lbl">💡 application.yaml</div><pre><span class="k">spring</span>:
+  <span class="k">datasource</span>:
+    <span class="k">url</span>: <span class="s">jdbc:h2:file:./data/chatdb;AUTO_SERVER=TRUE   </span><span class="c"># 파일 DB → 재시작해도 남는다</span>
+    <span class="k">username</span>: <span class="s">test</span>
+    <span class="k">password</span>:
+  <span class="k">h2</span>:
+    <span class="k">console</span>:
+      <span class="k">enabled</span>: <span class="s">true</span>
+  <span class="k">ai</span>:
+    <span class="k">chat</span>:
+      <span class="k">memory</span>:
+        <span class="k">repository</span>:
+          <span class="k">jdbc</span>:
+            <span class="k">initialize-schema</span>: <span class="s">always    </span><span class="c"># SPRING_AI_CHAT_MEMORY 테이블 자동 생성</span></pre></div>
+<div class="ex"><div class="lbl">💡 springai3db / controller/DBChatController.java (생성자)</div><pre><span class="k">public</span> <span class="t">DBChatController</span>(<span class="t">ChatClient</span>.<span class="t">Builder</span> builder,
+                        <span class="t">JdbcChatMemoryRepository</span> jdbcChatMemoryRepository) {
+    chatMemory = <span class="t">MessageWindowChatMemory</span>.builder()
+            .chatMemoryRepository(jdbcChatMemoryRepository)   <span class="c">// 저장소만 바꾸면 된다</span>
+            .maxMessages(<span class="n">20</span>)                                  <span class="c">// 최근 20개만 프롬프트에 포함</span>
+            .build();
+    chatClient = builder
+            .defaultAdvisors(<span class="t">MessageChatMemoryAdvisor</span>.builder(chatMemory).build())
+            .build();
+}</pre></div>
+<div class="warn"><span class="lbl">⚠️ 1.x에서 만든 테이블을 쓰는 경우</span> 2.0에서 <code>SPRING_AI_CHAT_MEMORY</code> 테이블에 <code>sequence_id</code> 컬럼이 추가되었다. 예전 DB 파일(<code>data/chatdb.mv.db</code>)을 그대로 쓰면 오류가 날 수 있으니, 학습용이면 파일을 지우고 다시 만들게 한다.</div>
+<div class="lab"><div class="lbl">🧪 실습 — springai3 · springai3db</div><ol>
+<li><code>/memtest?conid=case1&amp;message=안녕? 나는 유니코라고해. 너의 이름은 뭐야?</code></li>
+<li><code>/memtest?conid=case1&amp;message=내 이름 기억해?</code> → 기억한다</li>
+<li><code>/memtest?conid=case3&amp;message=내 이름 기억해?</code> → 다른 대화방이라 모른다</li>
+<li>springai3는 재시작하면 잊고, springai3db(<code>/dbmemtest</code>)는 재시작해도 기억하는지 비교 · H2 콘솔에서 <code>SELECT * FROM SPRING_AI_CHAT_MEMORY</code></li></ol></div>
+</section>
+
+<section class="module" id="c1m6"><h2><span class="num">6</span> 스트리밍 · 제로샷/퓨샷</h2>
+<div class="goal"><div class="lbl">🎯 학습목표</div><ul><li><code>call()</code>과 <code>stream()</code>의 차이를 설명할 수 있다.</li><li><code>Flux&lt;String&gt;</code>을 반환해 브라우저에 글자가 흐르듯 출력할 수 있다.</li><li>제로샷 · 퓨샷 프롬프트의 차이를 실험으로 확인할 수 있다.</li></ul></div>
+<table><thead><tr><th></th><th><code>call()</code> — 동기</th><th><code>stream()</code> — 스트리밍</th></tr></thead><tbody>
+<tr><td>응답 시점</td><td>답변이 <b>다 만들어진 뒤</b> 한 번에</td><td>토큰이 만들어지는 대로 <b>조각조각</b></td></tr>
+<tr><td>반환 타입</td><td><code>String</code> · <code>ChatResponse</code> · 객체</td><td><code>Flux&lt;String&gt;</code> · <code>Flux&lt;ChatResponse&gt;</code></td></tr>
+<tr><td>사용자 체감</td><td>긴 답변이면 한참 빈 화면</td><td>ChatGPT처럼 바로 글자가 나타남</td></tr>
+<tr><td>필요 의존성</td><td>webmvc</td><td>webmvc + <b>webflux</b>(Reactor)</td></tr>
+</tbody></table>
+<div class="ex"><div class="lbl">💡 springai4 / service/ChatService.java (발췌)</div><pre><span class="k">public</span> <span class="t">Flux</span>&lt;<span class="t">String</span>&gt; streamChat(<span class="t">String</span> userMessage) {
+    <span class="k">return</span> chatClient.prompt()
+            .system(systemPrompt)
+            .user(userMessage)
+            .stream()                 <span class="c">// ← call() 대신 stream()</span>
+            .content()                <span class="c">// Flux&lt;String&gt;</span>
+            .doOnNext(token -&gt; <span class="t">System</span>.out.println(<span class="s">"TOKEN = ["</span> + token + <span class="s">"]"</span>));
+}</pre></div>
+<div class="ex"><div class="lbl">💡 springai4 / controller/ChatController.java (발췌)</div><pre><span class="f">@GetMapping</span>(value = <span class="s">"/api/chat/stream"</span>, produces = <span class="s">"text/html; charset=utf-8"</span>)
+<span class="f">@ResponseBody</span>
+<span class="k">public</span> <span class="t">Flux</span>&lt;<span class="t">String</span>&gt; streamChat(<span class="f">@RequestParam</span> <span class="t">String</span> message) {
+    <span class="k">return</span> chatService.streamChat(message);
+}</pre></div>
+<div class="ex"><div class="lbl">💡 templates/streamchat.html — fetch로 조각을 읽어 화면에 붙이기 (핵심)</div><pre><span class="k">const</span> res = await fetch('/api/chat/stream?message=' + encodeURIComponent(msg));
+<span class="k">const</span> reader = res.body.getReader();
+<span class="k">const</span> decoder = <span class="k">new</span> <span class="t">TextDecoder</span>();
+<span class="k">while</span> (<span class="k">true</span>) {
+  <span class="k">const</span> { done, value } = await reader.read();
+  <span class="k">if</span> (done) <span class="k">break</span>;
+  bubble.textContent += decoder.decode(value, { stream: <span class="k">true</span> });   <span class="c">// 받은 만큼 바로 출력</span>
+}</pre></div>
+<h3 class="part">6-2. 제로샷 vs 퓨샷</h3>
+<p><b>제로샷</b>은 예시 없이 지시만, <b>퓨샷</b>은 “이렇게 답해” 하는 <b>예시</b>를 몇 개 보여 준다. 형식이 중요한 작업(과정+답, JSON, 분류 라벨)일수록 퓨샷이 안정적이다.</p>
+<div class="ex"><div class="lbl">💡 springai4 / service/ZeroShotFewShotService.java</div><pre><span class="k">public</span> <span class="t">String</span> runFewShot(<span class="t">String</span> inputText) {
+    <span class="t">String</span> userPrompt = <span class="s">"""
+            질문에 대한 답은 다음과 같이 과정과 답으로 나눠서 작성해주세요.
+            10개의 공이 있었는데 3개를 가져가고 2개를 돌려받았다. 몇 개인가?
+            과정: (10-3)+2=9
+            답: 9개.
+
+            질문내용 : %s"""</span>.formatted(inputText);
+    <span class="k">return</span> chatClient.prompt().user(userPrompt).call().content();
+}</pre></div>
+<div class="lab"><div class="lbl">🧪 실습 — springai4</div><ul>
+<li><code>/syncchat</code> 과 <code>/streamchat</code> 화면에서 “스프링 프레임워크의 역사를 자세히 알려줘” 입력 → 체감 속도 비교</li>
+<li><code>/compare</code> → “5명이서 피자 8조각을 나누어 먹는데, 2명이 추가되면…” 제로샷 · 퓨샷 결과 형식 비교</li></ul></div>
+</section>
+<div class="pnav"><button class="pn next" data-go="2">2부 다중 LLM →</button></div></div>
+
+<!-- ===================== 2부 ===================== -->
+<div class="panel" id="c2" data-ch="2"><div class="chapter"><div class="eye">PART 2 · 단원 7~9 · 프로젝트 springai5 · springai6</div><h2>2부. 다중 LLM 활용</h2><p>여러 LLM을 하나의 앱에 연결 → 요청을 알맞은 모델로 보내는 라우팅 · 작업별 선택 · 폴백 → 커스텀 Advisor로 감시하며 모델 비교 · 협업</p></div>
+<nav class="toc"><h2>📚 2부. 다중 LLM 목차</h2><ol start="7"><li><a href="#c2m7">여러 LLM 연결하기</a></li><li><a href="#c2m8">라우팅 · 작업별 선택 · 폴백</a></li><li><a href="#c2m9">커스텀 Advisor · 모델 비교 · 협업</a></li></ol></nav>
+
+<section class="module" id="c2m7"><h2><span class="num">7</span> 여러 LLM 연결하기</h2>
+<div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>왜 여러 LLM을 함께 쓰는지(비용 · 속도 · 품질 · 장애 대비) 설명할 수 있다.</li><li><b>OpenAI 호환 엔드포인트</b>를 이용해 Groq · Gemini를 <code>OpenAiChatModel</code> 하나로 연결할 수 있다.</li><li>Ollama 로컬 모델을 함께 등록하고 <code>@Qualifier</code>로 구분해 주입할 수 있다.</li></ul></div>
+
+<h3 class="part">7-1. 왜 다중 LLM인가</h3>
+<table><thead><tr><th>제공자</th><th>특징</th><th>이 과정의 모델 ID</th><th>API 키 발급</th></tr></thead><tbody>
+<tr><td>OpenAI</td><td>범용 · 코딩 · 도구 호출 안정적 (유료)</td><td><code>gpt-4o-mini</code></td><td>platform.openai.com</td></tr>
+<tr><td>Groq</td><td>전용 칩(LPU)으로 <b>매우 빠름</b> · 무료 한도 있음 · 오픈 모델</td><td><code>openai/gpt-oss-20b</code></td><td>console.groq.com</td></tr>
+<tr><td>Google Gemini</td><td>긴 컨텍스트 · 멀티모달 · 무료 한도 있음</td><td><code>gemini-flash-latest</code></td><td>aistudio.google.com</td></tr>
+<tr><td>Ollama</td><td><b>내 PC</b>에서 실행 · 비용 0 · 데이터가 밖으로 안 나감</td><td><code>exaone3.5</code></td><td>필요 없음</td></tr>
+</tbody></table>
+<div class="note"><span class="lbl">💡 모델 ID는 바뀐다</span> 제공사는 모델을 수시로 폐기한다. 실제로 이 과정 중에도 Groq <code>llama-3.1-8b-instant</code>, Gemini <code>gemini-2.5-flash</code>가 종료되어 <b>404 model not found</b>가 났다. 모델 ID는 코드에 박지 말고 <b>설정 파일</b>로 빼 두고, Gemini는 <code>gemini-flash-latest</code> 같은 <b>안정 별칭</b>을 쓰는 것이 안전하다.</div>
+
+<h3 class="part">7-2. OpenAI 호환 엔드포인트</h3>
+<p>Groq와 Gemini는 OpenAI와 <b>같은 형식의 Chat Completions API</b>를 제공한다. 그래서 별도 스타터 없이 <code>OpenAiChatModel</code>의 <b>baseUrl · apiKey · model</b>만 바꾸면 연결된다.</p>
+<table><thead><tr><th>제공자</th><th>baseUrl</th></tr></thead><tbody>
+<tr><td>OpenAI</td><td><code>https://api.openai.com/v1</code></td></tr>
+<tr><td>Groq</td><td><code>https://api.groq.com/openai/v1</code></td></tr>
+<tr><td>Gemini</td><td><code>https://generativelanguage.googleapis.com/v1beta/openai</code></td></tr>
+</tbody></table>
+
+<h3 class="part">7-3. springai5 설정</h3>
+<div class="ex"><div class="lbl">💡 springai5 / build.gradle (dependencies)</div><pre>implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+implementation 'org.springframework.ai:spring-ai-openai'               <span class="c">// 스타터가 아닌 "라이브러리"만 (직접 빈 생성)</span>
+implementation 'org.springframework.ai:spring-ai-starter-model-ollama'  <span class="c">// Ollama는 자동 설정 사용</span>
+implementation 'org.springframework.boot:spring-boot-starter-actuator'
+compileOnly 'org.projectlombok:lombok'
+annotationProcessor 'org.projectlombok:lombok'</pre></div>
+<div class="ex"><div class="lbl">💡 springai5 / application.yml</div><pre><span class="k">spring</span>:
+  <span class="k">ai</span>:
+    <span class="k">model</span>:
+      <span class="k">chat</span>: <span class="s">ollama            </span><span class="c"># 자동 설정할 기본 ChatModel = Ollama</span>
+    <span class="k">chat</span>:
+      <span class="k">client</span>:
+        <span class="k">enabled</span>: <span class="s">false        </span><span class="c"># ChatClient.Builder 자동 설정 끄기 (모델이 여러 개라 직접 만든다)</span>
+    <span class="k">ollama</span>:
+      <span class="k">base-url</span>: <span class="s">http://localhost:11434</span>
+      <span class="k">chat</span>:
+        <span class="k">model</span>: <span class="s">exaone3.5</span>
+        <span class="k">temperature</span>: <span class="s">0.2</span>
+
+<span class="k">my</span>:                           <span class="c"># 직접 정의한 설정 — @Value로 읽는다</span>
+  <span class="k">ai</span>:
+    <span class="k">openai</span>:
+      <span class="k">api-key</span>: <span class="s">${OPENAI_API_KEY}</span>
+      <span class="k">model</span>: <span class="s">gpt-4o-mini</span>
+    <span class="k">groq</span>:
+      <span class="k">api-key</span>: <span class="s">${GROQ_API_KEY}</span>
+      <span class="k">model</span>: <span class="s">openai/gpt-oss-20b</span>
+    <span class="k">gemini</span>:
+      <span class="k">api-key</span>: <span class="s">${GEMINI_API_KEY}</span>
+      <span class="k">model</span>: <span class="s">gemini-flash-latest</span></pre></div>
+<div class="ex"><div class="lbl">💡 springai5 / config/MultiLlmConfig.java</div><pre><span class="f">@Configuration</span>
+<span class="k">public</span> <span class="k">class</span> <span class="t">MultiLlmConfig</span> {
+
+    <span class="f">@Bean</span> <span class="f">@Qualifier</span>(<span class="s">"ollamaChatClient"</span>)
+    <span class="t">ChatClient</span> ollamaChatClient(<span class="t">OllamaChatModel</span> ollamaChatModel) {    <span class="c">// 자동 설정된 Ollama 모델</span>
+        <span class="k">return</span> <span class="t">ChatClient</span>.builder(ollamaChatModel).build();
+    }
+
+    <span class="f">@Bean</span> <span class="f">@Qualifier</span>(<span class="s">"openaiChatClient"</span>)
+    <span class="t">ChatClient</span> openAiChatClient(<span class="f">@Value</span>(<span class="s">"${my.ai.openai.api-key}"</span>) <span class="t">String</span> apiKey,
+                                <span class="f">@Value</span>(<span class="s">"${my.ai.openai.model}"</span>) <span class="t">String</span> model) {
+        <span class="k">return</span> openAiCompatibleClient(<span class="s">"https://api.openai.com/v1"</span>, apiKey, model);
+    }
+
+    <span class="f">@Bean</span> <span class="f">@Qualifier</span>(<span class="s">"groqChatClient"</span>)
+    <span class="t">ChatClient</span> groqChatClient(<span class="f">@Value</span>(<span class="s">"${my.ai.groq.api-key}"</span>) <span class="t">String</span> apiKey,
+                              <span class="f">@Value</span>(<span class="s">"${my.ai.groq.model}"</span>) <span class="t">String</span> model) {
+        <span class="k">return</span> openAiCompatibleClient(<span class="s">"https://api.groq.com/openai/v1"</span>, apiKey, model);
+    }
+
+    <span class="f">@Bean</span> <span class="f">@Qualifier</span>(<span class="s">"geminiChatClient"</span>)
+    <span class="t">ChatClient</span> geminiChatClient(<span class="f">@Value</span>(<span class="s">"${my.ai.gemini.api-key}"</span>) <span class="t">String</span> apiKey,
+                                <span class="f">@Value</span>(<span class="s">"${my.ai.gemini.model}"</span>) <span class="t">String</span> model) {
+        <span class="k">return</span> openAiCompatibleClient(
+                <span class="s">"https://generativelanguage.googleapis.com/v1beta/openai"</span>, apiKey, model);
+    }
+
+    <span class="c">// 같은 코드로 세 제공자를 만든다 — baseUrl만 다르다</span>
+    <span class="k">private</span> <span class="t">ChatClient</span> openAiCompatibleClient(<span class="t">String</span> baseUrl, <span class="t">String</span> apiKey, <span class="t">String</span> model) {
+        <span class="t">OpenAiChatModel</span> chatModel = <span class="t">OpenAiChatModel</span>.builder()
+                .options(<span class="t">OpenAiChatOptions</span>.builder()
+                        .baseUrl(baseUrl)
+                        .apiKey(apiKey)
+                        .model(model)
+                        .temperature(<span class="n">0.2</span>)
+                        .build())
+                .build();
+        <span class="k">return</span> <span class="t">ChatClient</span>.builder(chatModel).build();    <span class="c">// Builder 주입 대신 정적 팩토리 사용</span>
+    }
+}</pre></div>
+<div class="note"><span class="lbl">📌 ChatClient.builder(chatModel)</span> 1부에서는 자동 설정된 <code>ChatClient.Builder</code>를 주입받았다. 모델이 여러 개면 “어느 모델의 Builder인지” 애매하므로 자동 설정을 끄고(<code>spring.ai.chat.client.enabled=false</code>) <code>ChatClient.builder(특정모델)</code>로 <b>직접</b> 만든다.</div>
+</section>
+
+<section class="module" id="c2m8"><h2><span class="num">8</span> 라우팅 · 작업별 선택 · 폴백</h2>
+<div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>enum과 Map으로 요청을 원하는 LLM에 보내는 <b>라우터</b>를 만들 수 있다.</li><li>작업 유형(코딩 · 창작 · 분석 · 간단 질의)에 따라 모델과 시스템 프롬프트를 고를 수 있다.</li><li>한 모델이 실패하면 다음 모델로 넘어가는 <b>폴백 체인</b>과 재시도(백오프)를 구현할 수 있다.</li></ul></div>
+
+<h3 class="part">8-1. 라우터 — MultiLlmRouter</h3>
+<div class="ex"><div class="lbl">💡 springai5 / model/LlmProvider.java · service/MultiLlmRouter.java</div><pre><span class="k">public</span> <span class="k">enum</span> <span class="t">LlmProvider</span> {
+    <span class="t">OPENAI</span>(<span class="s">"OpenAI GPT-4o"</span>), <span class="t">GROQ</span>(<span class="s">"Groq"</span>), <span class="t">GEMINI</span>(<span class="s">"Google Gemini"</span>), <span class="t">OLLAMA</span>(<span class="s">"Ollama (Local)"</span>);
+    ...
+}
+
+<span class="f">@Service</span>
+<span class="k">public</span> <span class="k">class</span> <span class="t">MultiLlmRouter</span> {
+    <span class="k">private</span> <span class="k">final</span> <span class="t">Map</span>&lt;<span class="t">LlmProvider</span>, <span class="t">ChatClient</span>&gt; clientMap;
+
+    <span class="k">public</span> <span class="t">MultiLlmRouter</span>(<span class="f">@Qualifier</span>(<span class="s">"openaiChatClient"</span>) <span class="t">ChatClient</span> openai,
+                          <span class="f">@Qualifier</span>(<span class="s">"groqChatClient"</span>)   <span class="t">ChatClient</span> groq,
+                          <span class="f">@Qualifier</span>(<span class="s">"geminiChatClient"</span>) <span class="t">ChatClient</span> gemini,
+                          <span class="f">@Qualifier</span>(<span class="s">"ollamaChatClient"</span>) <span class="t">ChatClient</span> ollama) {
+        <span class="k">this</span>.clientMap = <span class="t">Map</span>.of(<span class="t">LlmProvider</span>.<span class="t">OPENAI</span>, openai, <span class="t">LlmProvider</span>.<span class="t">GROQ</span>, groq,
+                                <span class="t">LlmProvider</span>.<span class="t">GEMINI</span>, gemini, <span class="t">LlmProvider</span>.<span class="t">OLLAMA</span>, ollama);
+    }
+
+    <span class="k">public</span> <span class="t">ChatResponse</span> chat(<span class="t">LlmProvider</span> provider, <span class="t">String</span> userMessage, <span class="t">String</span> systemPrompt) {
+        <span class="t">ChatClient</span>.<span class="t">ChatClientRequestSpec</span> spec = getClient(provider).prompt().user(userMessage);
+        <span class="k">if</span> (systemPrompt != <span class="k">null</span> &amp;&amp; !systemPrompt.isBlank()) {
+            spec = spec.system(systemPrompt);
+        }
+        <span class="k">return</span> spec.call().chatResponse();     <span class="c">// 모델명(metadata)까지 쓰려고 ChatResponse로 받는다</span>
+    }
+}</pre></div>
+<div class="ex"><div class="lbl">💡 springai5 / controller/MultiLlmController.java (발췌)</div><pre><span class="c">// POST /api/chat/OPENAI   Body: { "message": "안녕하세요!" }</span>
+<span class="f">@PostMapping</span>(<span class="s">"/{provider}"</span>)
+<span class="k">public</span> <span class="t">ResponseEntity</span>&lt;<span class="t">MyChatResponse</span>&gt; chat(<span class="f">@PathVariable</span> <span class="t">LlmProvider</span> provider,   <span class="c">// 문자열 → enum 자동 변환</span>
+                                           <span class="f">@RequestBody</span> <span class="t">MyChatRequest</span> request) {
+    <span class="t">ChatResponse</span> res = router.chat(provider, request.message(), request.systemPrompt());
+    <span class="k">return</span> <span class="t">ResponseEntity</span>.ok(<span class="t">MyChatResponse</span>.of(provider.name(),
+            res.getMetadata().getModel(), res.getResult().getOutput().getText()));
+}</pre></div>
+<h3 class="part">8-2. 작업별 모델 선택 — TaskAwareLlmService</h3>
+<div class="ex"><div class="lbl">💡 springai5 / service/TaskAwareLlmService.java (발췌)</div><pre><span class="k">public</span> <span class="t">LlmProvider</span> resolveProvider(<span class="t">TaskType</span> taskType) {
+    <span class="k">return</span> <span class="k">switch</span> (taskType) {
+        <span class="k">case</span> <span class="t">CODE</span>     -&gt; <span class="t">LlmProvider</span>.<span class="t">OPENAI</span>;   <span class="c">// 코딩 · 기술 문서</span>
+        <span class="k">case</span> <span class="t">CREATIVE</span> -&gt; <span class="t">LlmProvider</span>.<span class="t">GROQ</span>;     <span class="c">// 창작 · 글쓰기 (빠른 응답)</span>
+        <span class="k">case</span> <span class="t">ANALYSIS</span> -&gt; <span class="t">LlmProvider</span>.<span class="t">GEMINI</span>;   <span class="c">// 분석 · 긴 컨텍스트</span>
+        <span class="k">case</span> <span class="t">SIMPLE</span>   -&gt; <span class="t">LlmProvider</span>.<span class="t">OLLAMA</span>;   <span class="c">// 간단 질의 → 비용 0</span>
+    };
+}
+
+<span class="k">public</span> <span class="t">String</span> solve(<span class="t">TaskType</span> taskType, <span class="t">String</span> message) {
+    <span class="k">return</span> router.chat(resolveProvider(taskType), message, buildSystemPrompt(taskType))
+                 .getResult().getOutput().getText();
+}</pre></div>
+<h3 class="part">8-3. 폴백 체인 — FallbackLlmService</h3>
+<div class="flow"><span class="box">OpenAI</span><span class="arr">실패 →</span><span class="box">Groq</span><span class="arr">실패 →</span><span class="box">Gemini</span><span class="arr">실패 →</span><span class="box">Ollama</span><span class="arr">모두 실패 →</span><span class="box">RuntimeException → 503</span></div>
+<div class="ex"><div class="lbl">💡 springai5 / service/FallbackLlmService.java (발췌)</div><pre><span class="k">public</span> <span class="t">String</span> chatWithFallback(<span class="t">String</span> message, <span class="t">List</span>&lt;<span class="t">LlmProvider</span>&gt; fallbackChain) {
+    <span class="t">Exception</span> lastException = <span class="k">null</span>;
+    <span class="k">for</span> (<span class="t">LlmProvider</span> provider : fallbackChain) {
+        <span class="k">try</span> {
+            <span class="c">// ※ 수업용: 일부러 2/3 확률로 실패시켜 폴백이 일어나는 것을 눈으로 확인한다</span>
+            <span class="k">if</span> (<span class="k">new</span> <span class="t">Random</span>().nextInt(<span class="n">3</span>) + <span class="n">1</span> &lt; <span class="n">3</span>) <span class="k">throw</span> <span class="k">new</span> <span class="t">Exception</span>(<span class="s">"LLM 수행 실패"</span>);
+
+            <span class="t">ChatResponse</span> res = router.chat(provider, message);
+            <span class="k">return</span> res.getMetadata().getModel() + <span class="s">":"</span> + res.getResult().getOutput().getText();
+        } <span class="k">catch</span> (<span class="t">Exception</span> e) {
+            log.warn(<span class="s">"[Fallback] [{}] 실패 - {}"</span>, provider.getDisplayName(), e.getMessage());
+            lastException = e;
+        }
+    }
+    <span class="k">throw</span> <span class="k">new</span> <span class="t">RuntimeException</span>(<span class="s">"모든 LLM 모델 호출 실패. 마지막 오류: "</span> + lastException.getMessage());
+}
+
+<span class="c">// 재시도 후 폴백: 같은 모델을 1초, 2초, … 기다리며 재시도 → 그래도 실패하면 나머지 체인</span>
+<span class="k">public</span> <span class="t">String</span> chatWithRetryAndFallback(<span class="t">String</span> message, <span class="t">LlmProvider</span> primary, <span class="k">int</span> maxRetries) { ... }</pre></div>
+<div class="warn"><span class="lbl">⚠️ 실서비스로 옮길 때</span><ul><li>임의 실패 코드(<code>Random</code>)는 <b>반드시 삭제</b>한다.</li><li>응답을 <code>"모델:내용"</code> 문자열로 합쳤다가 <code>split(":")</code>으로 나누면 답변 안의 콜론에서 잘린다 → 모델명과 내용을 담는 <b>record</b>로 돌려준다.</li><li>재시도는 429(한도 초과) · 503(과부하)처럼 <b>일시적 오류</b>에만 하고, 401(키 오류)은 바로 다음 모델로 넘어간다.</li></ul></div>
+<div class="ex"><div class="lbl">💡 springai5 / config/GlobalExceptionHandler.java (발췌)</div><pre><span class="f">@ExceptionHandler</span>(<span class="t">RuntimeException</span>.<span class="k">class</span>)
+<span class="k">public</span> <span class="t">ResponseEntity</span>&lt;<span class="t">ErrorResponse</span>&gt; handleRuntime(<span class="t">RuntimeException</span> e) {
+    <span class="k">return</span> <span class="t">ResponseEntity</span>.status(<span class="t">HttpStatus</span>.<span class="t">SERVICE_UNAVAILABLE</span>)          <span class="c">// 503</span>
+            .body(<span class="k">new</span> <span class="t">ErrorResponse</span>(<span class="s">"LLM_SERVICE_ERROR"</span>, e.getMessage()));
+}</pre></div>
+<div class="lab"><div class="lbl">🧪 실습 — springai5 (Postman 또는 IntelliJ HTTP Client)</div>
+<div class="ex"><div class="lbl">💡 requests.http</div><pre>POST http://localhost:8080/api/chat/GROQ
+Content-Type: application/json
+
+{ "message": "Spring AI를 한 문장으로 소개해줘" }
+
+###
+POST http://localhost:8080/api/chat/task/CODE
+Content-Type: application/json
+
+{ "message": "Java로 퀵소트 구현해줘" }
+
+###
+POST http://localhost:8080/api/chat/fallback
+Content-Type: application/json
+
+{ "message": "다중 LLM 을 사용하여 fallback 처리하는 것에 대해 간단하게 설명해줘" }
+
+###
+GET http://localhost:8080/api/chat/providers</pre></div>
+<p>폴백은 여러 번 호출하면서 콘솔 로그에서 <code>[Fallback] … 실패</code> → 다음 모델로 넘어가는 모습을 확인한다.</p></div>
+</section>
+
+<section class="module" id="c2m9"><h2><span class="num">9</span> 커스텀 Advisor · 모델 비교 · 협업</h2>
+<div class="goal"><div class="lbl">🎯 학습목표</div><ul><li><code>CallAdvisor</code>를 구현해 모든 LLM 호출의 요청 · 응답 · 소요 시간을 기록할 수 있다.</li><li>여러 모델에 같은 질문을 <b>병렬</b>로 보내 결과를 비교할 수 있다.</li><li>분석가 → 창작가 → 검토자처럼 모델마다 역할을 주는 <b>협업 파이프라인</b>을 만들 수 있다.</li></ul></div>
+
+<h3 class="part">9-1. Advisor란</h3>
+<p>Advisor는 ChatClient 호출의 <b>앞뒤에 끼어드는 필터</b>다. 서블릿 필터 · 스프링 AOP의 <code>@Around</code>와 같은 개념이다. 1부의 대화 기억(<code>MessageChatMemoryAdvisor</code>)과 도구 호출 루프(<code>ToolCallingAdvisor</code>)도 Advisor로 동작한다.</p>
+<div class="flow"><span class="box">chatClient.call()</span><span class="arr">→</span><span class="box">Advisor 1 (앞)</span><span class="arr">→</span><span class="box">Advisor 2 (앞)</span><span class="arr">→</span><span class="box">ChatModel</span><span class="arr">→</span><span class="box">Advisor 2 (뒤)</span><span class="arr">→</span><span class="box">Advisor 1 (뒤)</span></div>
+<div class="ex"><div class="lbl">💡 springai6 / advisor/ModelAuditAdvisor.java (핵심)</div><pre><span class="k">public</span> <span class="k">class</span> <span class="t">ModelAuditAdvisor</span> <span class="k">implements</span> <span class="t">CallAdvisor</span> {
+    <span class="k">private</span> <span class="k">final</span> <span class="t">String</span> modelName, role, icon;
+
+    <span class="f">@Override</span> <span class="k">public</span> <span class="t">String</span> getName() { <span class="k">return</span> <span class="s">"ModelAuditAdvisor["</span> + modelName + <span class="s">"]"</span>; }
+    <span class="f">@Override</span> <span class="k">public</span> <span class="k">int</span> getOrder()   { <span class="k">return</span> <span class="t">Ordered</span>.<span class="t">LOWEST_PRECEDENCE</span>; }   <span class="c">// 순서: 작을수록 먼저</span>
+
+    <span class="f">@Override</span>
+    <span class="k">public</span> <span class="t">ChatClientResponse</span> adviseCall(<span class="t">ChatClientRequest</span> request, <span class="t">CallAdvisorChain</span> chain) {
+        <span class="k">long</span> start = <span class="t">System</span>.currentTimeMillis();
+        <span class="t">String</span> userText = request.prompt().getUserMessage().getText();
+        log.info(<span class="s">"║ {} [{}] {} — 요청: {}"</span>, icon, role, modelName, userText);
+
+        <span class="t">ChatClientResponse</span> response = chain.nextCall(request);     <span class="c">// ← 다음 Advisor / 모델 호출</span>
+
+        <span class="t">String</span> reply = response.chatResponse().getResult().getOutput().getText();
+        log.info(<span class="s">"║ {} [{}] {} — 응답 완료 ({}ms): {}"</span>, icon, role, modelName,
+                 <span class="t">System</span>.currentTimeMillis() - start, reply);
+        <span class="k">return</span> response;
+    }
+}</pre></div>
+<table><thead><tr><th>1.0 초기 이름 (옛 자료)</th><th>현재 (2.0)</th></tr></thead><tbody>
+<tr><td><code>CallAroundAdvisor</code></td><td><code>CallAdvisor</code> (스트리밍은 <code>StreamAdvisor</code>)</td></tr>
+<tr><td><code>AdvisedRequest</code> / <code>AdvisedResponse</code></td><td><code>ChatClientRequest</code> / <code>ChatClientResponse</code></td></tr>
+<tr><td><code>aroundCall()</code> · <code>chain.nextAroundCall()</code></td><td><code>adviseCall()</code> · <code>chain.nextCall()</code></td></tr>
+</tbody></table>
+<div class="note"><span class="lbl">💡 기본 제공 로그 Advisor</span> 간단히 로그만 보고 싶다면 <code>new SimpleLoggerAdvisor()</code>를 등록하고 <code>logging.level.org.springframework.ai.chat.client.advisor=DEBUG</code>로 켠다 (4부 날씨봇에서 사용).</div>
+
+<h3 class="part">9-2. 모델 등록 — 세 모델 모두 OpenAiChatModel</h3>
+<div class="ex"><div class="lbl">💡 springai6 / config/MultiModelConfig.java (발췌)</div><pre><span class="c">// 주의: Groq/Gemini도 OpenAiChatModel 타입 빈이라, 자동 설정의 기본 openAiChatModel 빈은</span>
+<span class="c">//       @ConditionalOnMissingBean 때문에 만들어지지 않는다 → GPT용도 직접 만든다.</span>
+<span class="f">@Bean</span>(<span class="s">"openAiChatModel"</span>)
+<span class="k">public</span> <span class="t">OpenAiChatModel</span> openAiChatModel() {
+    <span class="k">return</span> <span class="t">OpenAiChatModel</span>.builder()
+            .options(<span class="t">OpenAiChatOptions</span>.builder().apiKey(openAiApiKey).model(openAiModel).build())
+            .build();
+}
+
+<span class="f">@Bean</span>(<span class="s">"llamaChatModel"</span>)      <span class="c">// Groq</span>
+<span class="k">public</span> <span class="t">OpenAiChatModel</span> llamaChatModel() {
+    <span class="k">return</span> <span class="t">OpenAiChatModel</span>.builder()
+            .options(<span class="t">OpenAiChatOptions</span>.builder()
+                    .baseUrl(groqBaseUrl).apiKey(groqApiKey)
+                    .model(<span class="t">ModelType</span>.<span class="t">GROQ</span>.getModelId())
+                    .temperature(<span class="n">0.7</span>).build())
+            .build();
+}
+
+<span class="f">@Bean</span>(<span class="s">"llamaChatClient"</span>)
+<span class="k">public</span> <span class="t">ChatClient</span> llamaChatClient(<span class="f">@Qualifier</span>(<span class="s">"llamaChatModel"</span>) <span class="t">OpenAiChatModel</span> model) {
+    <span class="k">return</span> <span class="t">ChatClient</span>.builder(model)
+            .defaultSystem(<span class="s">"You are a helpful AI assistant. Answer in Korean unless specified otherwise."</span>)
+            .defaultAdvisors(<span class="k">new</span> <span class="t">ModelAuditAdvisor</span>(<span class="t">ModelType</span>.<span class="t">GROQ</span>.getDisplayName(), <span class="s">"기본 어시스턴트"</span>,
+                                                   <span class="t">ModelType</span>.<span class="t">GROQ</span>.getIcon()))
+            .build();
+}
+<span class="c">// gemmaChatModel / gemmaChatClient (Gemini) 도 같은 패턴</span></pre></div>
+<div class="ex"><div class="lbl">💡 springai6 / model/ModelType.java</div><pre><span class="k">public</span> <span class="k">enum</span> <span class="t">ModelType</span> {
+    <span class="t">OPENAI</span>(<span class="s">"OpenAI GPT-4o-mini"</span>,  <span class="s">"gpt-4o-mini"</span>,         <span class="s">"☁️"</span>),
+    <span class="t">GROQ</span>  (<span class="s">"Groq GPT-OSS 20B"</span>,    <span class="s">"openai/gpt-oss-20b"</span>,  <span class="s">"⚡"</span>),
+    <span class="t">GEMINI</span>(<span class="s">"Google Gemini Flash"</span>, <span class="s">"gemini-flash-latest"</span>, <span class="s">"✨"</span>);
+    ...
+}</pre></div>
+<h3 class="part">9-3. 3개 모델 동시 비교 — 병렬 실행</h3>
+<div class="ex"><div class="lbl">💡 springai6 / service/MultiModelService.java (발췌)</div><pre><span class="k">public</span> <span class="t">CompareResult</span> compareAllModels(<span class="t">String</span> question) {
+    <span class="t">ExecutorService</span> executor = <span class="t">Executors</span>.newFixedThreadPool(<span class="n">3</span>);
+    <span class="t">List</span>&lt;<span class="t">Future</span>&lt;<span class="t">ChatResponse</span>&gt;&gt; futures = <span class="k">new</span> <span class="t">ArrayList</span>&lt;&gt;();
+    <span class="k">for</span> (<span class="t">ModelType</span> mt : <span class="t">ModelType</span>.values()) {
+        futures.add(executor.submit(() -&gt; askSingleModel(mt, question)));   <span class="c">// 동시에 3개 요청</span>
+    }
+    <span class="t">List</span>&lt;<span class="t">ChatResponse</span>&gt; responses = <span class="k">new</span> <span class="t">ArrayList</span>&lt;&gt;();
+    <span class="k">for</span> (<span class="t">Future</span>&lt;<span class="t">ChatResponse</span>&gt; f : futures) {
+        <span class="k">try</span> {
+            responses.add(f.get(<span class="n">120</span>, <span class="t">TimeUnit</span>.<span class="t">SECONDS</span>));
+        } <span class="k">catch</span> (<span class="t">Exception</span> e) {
+            responses.add(<span class="k">new</span> <span class="t">ChatResponse</span>(<span class="s">"오류"</span>, <span class="s">"error"</span>, <span class="s">"❌"</span>, <span class="s">"모델 응답 실패: "</span> + e.getMessage(), <span class="n">0</span>));
+        }
+    }
+    executor.shutdown();
+    <span class="k">return</span> <span class="k">new</span> <span class="t">CompareResult</span>(question, responses, totalMs);
+}</pre></div>
+<div class="note"><span class="lbl">💡 Java 21이라면</span> 스레드 풀 대신 <code>Executors.newVirtualThreadPerTaskExecutor()</code>(가상 스레드)를 쓰면 LLM 호출처럼 <b>기다리는 시간이 긴 작업</b>을 가볍게 병렬화할 수 있다.</div>
+
+<h3 class="part">9-4. 역할 협업 파이프라인</h3>
+<div class="flow"><span class="box">🔍 분석가<br><small>OpenAI</small></span><span class="arr">→ 결과 전달 →</span><span class="box">✍️ 창작가<br><small>Groq</small></span><span class="arr">→ 결과 전달 →</span><span class="box">✅ 검토자<br><small>Gemini</small></span><span class="arr">→</span><span class="box">최종 결과</span></div>
+<div class="ex"><div class="lbl">💡 springai6 / model/AgentRole.java (발췌)</div><pre><span class="k">public</span> <span class="k">enum</span> <span class="t">AgentRole</span> {
+    <span class="t">ANALYST</span> (<span class="t">ModelType</span>.<span class="t">OPENAI</span>, <span class="s">"분석가 (Analyst)"</span>,  <span class="s">"🔍"</span>, <span class="s">"""
+             You are a senior analyst. Analyze the user's request ... End with: [분석 완료]"""</span>),
+    <span class="t">CREATOR</span> (<span class="t">ModelType</span>.<span class="t">GROQ</span>,   <span class="s">"창작가 (Creator)"</span>,  <span class="s">"✍️"</span>, <span class="s">"""
+             You are a creative thinker. Build upon the previous analysis ... End with: [창작 완료]"""</span>),
+    <span class="t">REVIEWER</span>(<span class="t">ModelType</span>.<span class="t">GEMINI</span>, <span class="s">"검토자 (Reviewer)"</span>, <span class="s">"✅"</span>, <span class="s">"""
+             You are a critical reviewer. ... End with: [검토 완료] and provide a final verdict"""</span>);
+}</pre></div>
+<div class="ex"><div class="lbl">💡 springai6 / service/MultiModelService.java — collaborate() 핵심</div><pre><span class="k">for</span> (<span class="t">AgentRole</span> role : <span class="t">AgentRole</span>.values()) {
+    <span class="t">ChatClient</span> roleClient = config.buildCollabClient(role, openAiChatModel, llamaModel, gemmaModel);
+    <span class="t">String</span> prompt = buildCollabPrompt(role, userRequest, steps);   <span class="c">// 원래 요청 + 이전 단계 결과들</span>
+    <span class="t">String</span> reply  = roleClient.prompt().user(prompt).call().content();
+    steps.add(<span class="k">new</span> <span class="t">CollabStep</span>(role.name(), role.getRoleName(), role.getIcon(),
+            role.getModelType().getDisplayName(), role.getModelType().getModelId(), reply, stepMs));
+}</pre></div>
+<div class="lab"><div class="lbl">🧪 실습 — springai6</div><ul>
+<li><code>/select</code> — 모델을 골라 질문 · 콘솔의 ╔═ 감사 로그 확인</li>
+<li><code>/compare</code> — “좋은 개발자가 되는 법 3가지” → 세 모델의 답변 · 응답 시간 비교 (Groq가 왜 빠른가?)</li>
+<li><code>/collab</code> — “대학생 대상 Spring AI 특강 기획안 만들어줘” → 세 단계 결과를 차례로 읽어 보기</li></ul></div>
+</section>
+<div class="pnav"><button class="pn" data-go="1">← 1부 Spring AI 기초</button><button class="pn next" data-go="3">3부 MCP →</button></div></div>
+
+<!-- ===================== 3부 ===================== -->
+<div class="panel" id="c3" data-ch="3"><div class="chapter"><div class="eye">PART 3 · 단원 10~13 · 프로젝트 springaimcp1 ~ springaimcp5</div><h2>3부. MCP (Model Context Protocol) 활용</h2><p>MCP 개념 → 남이 만든 MCP 서버를 Spring AI 클라이언트로 쓰기 → 나만의 STDIO MCP 서버 → Streamable HTTP MCP 서버 · 클라이언트</p></div>
+<nav class="toc"><h2>📚 3부. MCP 목차</h2><ol start="10"><li><a href="#c3m10">MCP 개념</a></li><li><a href="#c3m11">MCP 클라이언트 (STDIO)</a></li><li><a href="#c3m12">나만의 MCP 서버 (STDIO)</a></li><li><a href="#c3m13">Streamable HTTP MCP 서버 · 클라이언트</a></li></ol></nav>
+
+<section class="module" id="c3m10"><h2><span class="num">10</span> MCP 개념</h2>
+<div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>MCP가 해결하는 문제와 Host · Client · Server 구조를 설명할 수 있다.</li><li>MCP 서버가 제공하는 세 가지(Tools · Resources · Prompts)를 구분할 수 있다.</li><li>STDIO와 Streamable HTTP 전송 방식의 차이를 설명할 수 있다.</li></ul></div>
+<div class="concept"><p>1부에서는 도구를 <b>내 앱 안의 자바 메서드</b>로 만들었다. 그런데 파일 시스템 · GitHub · DB · 슬랙 도구를 앱마다 새로 만들 수는 없다. <b>MCP</b>는 “AI 앱 ↔ 도구 서버” 사이의 <b>표준 규격</b>이다. USB처럼 규격만 맞으면 누가 만든 도구 서버든 꽂아 쓸 수 있다.</p>
+<div class="flow"><span class="box"><b>Host</b><br><small>내 Spring AI 앱</small></span><span class="arr">⇄</span><span class="box"><b>MCP Client</b><br><small>서버마다 1개</small></span><span class="arr">⇄ JSON-RPC ⇄</span><span class="box"><b>MCP Server</b><br><small>filesystem · datetime · 둘리 …</small></span><span class="arr">⇄</span><span class="box">실제 자원<br><small>파일 · API · DB</small></span></div>
+<table><thead><tr><th>MCP 서버가 제공하는 것</th><th>설명</th><th>Spring AI 애너테이션 (서버)</th></tr></thead><tbody>
+<tr><td><b>Tools</b></td><td>LLM이 호출하는 함수 (가장 많이 쓴다)</td><td><code>@McpTool</code> (또는 <code>@Tool</code> + ToolCallback)</td></tr>
+<tr><td><b>Resources</b></td><td>읽기 전용 데이터 (파일 내용 · 문서)</td><td><code>@McpResource</code></td></tr>
+<tr><td><b>Prompts</b></td><td>재사용 가능한 프롬프트 템플릿</td><td><code>@McpPrompt</code></td></tr>
+</tbody></table>
+<table><thead><tr><th>전송 방식</th><th>동작</th><th>언제</th></tr></thead><tbody>
+<tr><td><b>STDIO</b></td><td>클라이언트가 서버를 <b>자식 프로세스로 실행</b>하고 표준 입출력으로 대화</td><td>내 PC의 로컬 도구 (npx 서버 · jar)</td></tr>
+<tr><td><b>Streamable HTTP</b></td><td>서버가 HTTP 엔드포인트(<code>/mcp</code>)를 열고 클라이언트가 접속</td><td>원격 · 여러 클라이언트 공유 · 배포 (<b>2.0 기본</b>)</td></tr>
+<tr><td>SSE</td><td>예전 HTTP 방식</td><td>2.0에서 <b>deprecated</b> → Streamable HTTP 사용</td></tr>
+</tbody></table></div>
+<div class="note"><span class="lbl">📌 준비</span> 공개 MCP 서버 다수가 Node.js 패키지다. Node.js를 설치하고 <code>npx -v</code>가 동작하는지 확인한다. 실습 폴더 <code>C:\education_springai\mcp_helloworld</code>에 <code>dooly.txt</code> · <code>springai.txt</code>를 넣어 둔다.</div>
+</section>
+
+<section class="module" id="c3m11"><h2><span class="num">11</span> MCP 클라이언트 (STDIO)</h2>
+<div class="goal"><div class="lbl">🎯 학습목표</div><ul><li><code>mcp-servers.json</code>으로 STDIO MCP 서버를 등록할 수 있다.</li><li><code>SyncMcpToolCallbackProvider</code>로 서버의 도구 목록을 받아 직접 호출할 수 있다.</li><li>MCP 도구를 <code>defaultTools</code>로 ChatClient에 붙여 챗봇을 만들 수 있다.</li></ul></div>
+
+<h3 class="part">11-1. 도구 목록 보기 · 직접 호출 — springaimcp1</h3>
+<div class="ex"><div class="lbl">💡 build.gradle (dependencies)</div><pre>implementation 'org.springframework.ai:spring-ai-starter-mcp-client'
+implementation 'org.springframework.ai:spring-ai-starter-model-openai'   <span class="c">// 챗봇(mcp2~)부터</span></pre></div>
+<div class="ex"><div class="lbl">💡 application.yml</div><pre><span class="k">spring</span>:
+  <span class="k">ai</span>:
+    <span class="k">mcp</span>:
+      <span class="k">client</span>:
+        <span class="k">stdio</span>:
+          <span class="k">servers-configuration</span>: <span class="s">classpath:mcp-servers.json</span></pre></div>
+<div class="ex"><div class="lbl">💡 src/main/resources/mcp-servers.json — Claude Desktop과 같은 형식</div><pre>{
+  <span class="s">"mcpServers"</span>: {
+    <span class="s">"filesystem"</span>: {
+      <span class="s">"command"</span>: <span class="s">"C:\\Program Files\\nodejs\\npx.cmd"</span>,
+      <span class="s">"args"</span>: [
+        <span class="s">"-y"</span>,
+        <span class="s">"@modelcontextprotocol/server-filesystem"</span>,
+        <span class="s">"C:\\education_springai\\mcp_helloworld"</span>
+      ]
+    }
+  }
+}</pre></div>
+<div class="warn"><span class="lbl">⚠️ Windows에서 npx</span> 자바가 프로세스를 직접 실행하므로 <code>"command": "npx"</code>로는 못 찾는 경우가 많다. <b><code>npx.cmd</code>의 전체 경로</b>를 쓴다. 마지막 인자는 서버가 접근을 허용할 폴더다 — 이 폴더 밖은 읽을 수 없다.</div>
+<div class="ex"><div class="lbl">💡 springaimcp1 / McpClientApplication.java</div><pre><span class="f">@SpringBootApplication</span>
+<span class="k">public</span> <span class="k">class</span> <span class="t">McpClientApplication</span> {
+	<span class="f">@Autowired</span>
+	<span class="k">private</span> <span class="t">SyncMcpToolCallbackProvider</span> toolCallbackProvider;   <span class="c">// 연결된 MCP 서버들의 도구 모음</span>
+
+	<span class="f">@Bean</span>
+	<span class="k">public</span> <span class="t">CommandLineRunner</span> myRunner() {
+		<span class="k">return</span> p -&gt; {
+			<span class="t">ToolCallback</span>[] toolCallbacks = toolCallbackProvider.getToolCallbacks();
+			<span class="k">for</span> (<span class="t">ToolCallback</span> cb : toolCallbacks)
+				<span class="t">System</span>.out.println(cb.getToolDefinition().name());   <span class="c">// read_text_file, list_directory, ...</span>
+
+			<span class="c">// LLM 없이 도구를 직접 호출해 보기 — 인자는 JSON 문자열</span>
+			<span class="t">String</span> json = <span class="k">new</span> <span class="t">ObjectMapper</span>().writeValueAsString(
+					<span class="t">Map</span>.of(<span class="s">"path"</span>, <span class="s">"C:\\education_springai\\mcp_helloworld\\dooly.txt"</span>));
+			<span class="t">String</span> result = toolCallbacks[<span class="n">1</span>].call(json);   <span class="c">// 인덱스는 목록 출력 결과를 보고 고른다</span>
+			<span class="t">System</span>.out.println(<span class="s">"read_text_file 호출 결과 : "</span> + result);
+		};
+	}
+}</pre></div>
+<div class="note"><span class="lbl">💡 핵심</span> MCP 서버의 도구가 Spring AI의 <code>ToolCallback</code>으로 바뀌어 들어온다. 즉 1부의 <code>@Tool</code> 메서드와 <b>똑같은 방식</b>으로 ChatClient에 붙일 수 있다.</div>
+
+<h3 class="part">11-2. MCP 도구를 쓰는 챗봇 — springaimcp2</h3>
+<div class="ex"><div class="lbl">💡 springaimcp2 / application.yml</div><pre><span class="k">spring</span>:
+  <span class="k">ai</span>:
+    <span class="k">mcp</span>:
+      <span class="k">client</span>:
+        <span class="k">enabled</span>: <span class="s">true</span>
+        <span class="k">name</span>: <span class="s">fs-chat-client</span>
+        <span class="k">version</span>: <span class="s">1.0.0</span>
+        <span class="k">type</span>: <span class="s">SYNC</span>
+        <span class="k">request-timeout</span>: <span class="s">20s</span>
+        <span class="k">stdio</span>:
+          <span class="k">root-change-notification</span>: <span class="s">true</span>
+          <span class="k">servers-configuration</span>: <span class="s">classpath:mcp-servers.json</span>
+    <span class="k">openai</span>:
+      <span class="k">api-key</span>: <span class="s">${OPENAI_API_KEY}</span>
+      <span class="k">chat</span>:
+        <span class="k">model</span>: <span class="s">gpt-4o-mini</span></pre></div>
+<div class="ex"><div class="lbl">💡 springaimcp2 / controller/ChatbotController.java (발췌)</div><pre><span class="f">@Controller</span>
+<span class="k">public</span> <span class="k">class</span> <span class="t">ChatbotController</span> {
+    <span class="k">private</span> <span class="k">final</span> <span class="t">List</span>&lt;<span class="t">Map</span>&lt;<span class="t">String</span>, <span class="t">String</span>&gt;&gt; chatHistory = <span class="k">new</span> <span class="t">ArrayList</span>&lt;&gt;();
+    <span class="k">private</span> <span class="k">final</span> <span class="t">ChatClient</span> chatClient;
+
+    <span class="k">public</span> <span class="t">ChatbotController</span>(<span class="t">ChatClient</span>.<span class="t">Builder</span> builder, <span class="t">SyncMcpToolCallbackProvider</span> toolCallbackProvider) {
+        chatClient = builder
+                .defaultTools((<span class="t">Object</span>[]) toolCallbackProvider.getToolCallbacks())   <span class="c">// MCP 도구 전부 등록</span>
+                .build();
+    }
+
+    <span class="f">@PostMapping</span>(<span class="s">"/chat"</span>)
+    <span class="f">@ResponseBody</span>
+    <span class="k">public</span> <span class="t">Map</span>&lt;<span class="t">String</span>, <span class="t">String</span>&gt; chat(<span class="f">@RequestParam</span> <span class="t">String</span> message) {
+        chatHistory.add(<span class="t">Map</span>.of(<span class="s">"sender"</span>, <span class="s">"user"</span>, <span class="s">"message"</span>, message));
+        <span class="t">String</span> response = chatClient.prompt(message).call().content();
+        chatHistory.add(<span class="t">Map</span>.of(<span class="s">"sender"</span>, <span class="s">"ai"</span>, <span class="s">"message"</span>, response));
+        <span class="k">return</span> <span class="t">Map</span>.of(<span class="s">"response"</span>, response);
+    }
+}</pre></div>
+<div class="warn"><span class="lbl">⚠️ chatHistory는 “화면용” 기록</span> 컨트롤러 필드의 <code>chatHistory</code>는 화면에 대화를 다시 그리기 위한 목록일 뿐, <b>LLM은 이전 대화를 기억하지 못한다</b>. 또 모든 사용자가 같은 목록을 공유한다. 대화 기억이 필요하면 단원 5의 <code>MessageChatMemoryAdvisor</code>를 붙인다.</div>
+
+<h3 class="part">11-3. 서버 여러 개 동시 연결 — springaimcp3</h3>
+<div class="ex"><div class="lbl">💡 springaimcp3 / mcp-servers.json</div><pre>{
+  <span class="s">"mcpServers"</span>: {
+    <span class="s">"filesystem"</span>: {
+      <span class="s">"command"</span>: <span class="s">"C:\\Program Files\\nodejs\\npx.cmd"</span>,
+      <span class="s">"args"</span>: [<span class="s">"-y"</span>, <span class="s">"@modelcontextprotocol/server-filesystem"</span>, <span class="s">"C:\\education_springai\\mcp_helloworld"</span>]
+    },
+    <span class="s">"datetime"</span>: {
+      <span class="s">"command"</span>: <span class="s">"C:\\Program Files\\nodejs\\npx.cmd"</span>,
+      <span class="s">"args"</span>: [<span class="s">"-y"</span>, <span class="s">"@pinkpixel/datetime-mcp"</span>],
+      <span class="s">"env"</span>: { <span class="s">"TZ"</span>: <span class="s">"Asia/Seoul"</span> }
+    }
+  }
+}</pre></div>
+<p>코드는 그대로다. 서버를 추가하면 <code>getToolCallbacks()</code>에 두 서버의 도구가 <b>합쳐져</b> 들어오고, LLM이 질문에 맞는 도구를 골라 쓴다.</p>
+<div class="lab"><div class="lbl">🧪 실습 — springaimcp2 · springaimcp3</div><ul>
+<li>“mcp_helloworld 폴더에 어떤 파일이 있어?” → <code>list_directory</code></li>
+<li>“dooly.txt를 읽고 김정현 강사가 좋아하는 음식을 알려줘” → <code>read_text_file</code></li>
+<li>“오늘 날짜로 today.txt 파일을 만들고 ‘MCP 실습 완료’라고 써 줘” → datetime 도구 + <code>write_file</code> (두 서버를 연달아 사용)</li></ul></div>
+</section>
+
+<section class="module" id="c3m12"><h2><span class="num">12</span> 나만의 MCP 서버 (STDIO)</h2>
+<div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>Spring AI로 STDIO MCP 서버를 만들고 실행 가능한 jar로 빌드할 수 있다.</li><li>STDIO 서버에서 표준 출력을 깨끗하게 유지해야 하는 이유를 설명할 수 있다.</li><li>만든 서버를 클라이언트의 <code>mcp-servers.json</code>에 등록해 쓸 수 있다.</li></ul></div>
+<div class="ex"><div class="lbl">💡 springaimcp4 / mcpserver1 / build.gradle</div><pre>dependencies {
+	implementation 'org.springframework.ai:spring-ai-starter-mcp-server'   <span class="c">// STDIO 서버 (웹 의존성 없음)</span>
+}
+
+bootJar {
+	archiveFileName = 'doolymcpserver.jar'     <span class="c">// 빌드 결과 파일 이름</span>
+}</pre></div>
+<div class="ex"><div class="lbl">💡 mcpserver1 / DoolyService.java (발췌)</div><pre><span class="f">@Service</span>
+<span class="k">public</span> <span class="k">class</span> <span class="t">DoolyService</span> {
+
+    <span class="f">@Tool</span>(description = <span class="s">"아기공룡 둘리에 대한 정보를 제공"</span>)
+    <span class="k">public</span> <span class="t">String</span> getStory() {
+        <span class="k">return</span> <span class="s">"아기공룡 둘리라는 만화는 1983년 4월호부터 ... 월간 만화잡지 '보물섬'에 ... 연재되었다."</span>;
+    }
+
+    <span class="f">@Tool</span>(description = <span class="s">"아기공룡둘리에 대한 김정현 강사의 생각"</span>)
+    <span class="k">public</span> <span class="t">String</span> getInfo() {
+        <span class="k">return</span> <span class="s">"김정현 강사가 아기공룡 둘리라는 만화에서 제일 귀여워 하는 캐릭터는 희동이이고 ..."</span>;
+    }
+
+    <span class="f">@Tool</span>(description = <span class="s">"주인공 정보 제공"</span>)
+    <span class="k">public</span> <span class="t">String</span> getActor(<span class="t">String</span> name) {          <span class="c">// 둘리 · 또치 · 그 외(도우너)</span>
+        <span class="k">if</span> (name.equals(<span class="s">"둘리"</span>)) <span class="k">return</span> <span class="s">"이름의 유래는 둘째에서 따왔다. ..."</span>;
+        <span class="k">else</span> <span class="k">if</span> (name.equals(<span class="s">"또치"</span>)) <span class="k">return</span> <span class="s">"아프리카에서 온 암컷 타조로 ..."</span>;
+        <span class="k">else</span> <span class="k">return</span> <span class="s">"깐따삐야 별에서 온 외계인으로 ..."</span>;
+    }
+}</pre></div>
+<div class="ex"><div class="lbl">💡 mcpserver1 / Mcpserver1Application.java</div><pre><span class="f">@SpringBootApplication</span>
+<span class="k">public</span> <span class="k">class</span> <span class="t">Mcpserver1Application</span> {
+	<span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="t">String</span>[] args) {
+		<span class="t">SpringApplication</span>.run(<span class="t">Mcpserver1Application</span>.<span class="k">class</span>, args);
+	}
+
+	<span class="f">@Bean</span>   <span class="c">// @Tool 메서드들을 ToolCallback으로 바꿔 빈 등록 → MCP 서버가 도구로 노출</span>
+	<span class="k">public</span> <span class="t">List</span>&lt;<span class="t">ToolCallback</span>&gt; doolyTools(<span class="t">DoolyService</span> doolyService) {
+		<span class="k">return</span> <span class="t">List</span>.of(<span class="t">ToolCallbacks</span>.from(doolyService));
+	}
+}</pre></div>
+<div class="ex"><div class="lbl">💡 mcpserver1 / application.properties</div><pre><span class="k">spring.application.name</span>=<span class="s">mcpserver1</span>
+
+<span class="c"># STDIO 필수 설정 — 표준 출력에는 MCP 메시지(JSON-RPC)만 나가야 한다</span>
+<span class="k">spring.main.web-application-type</span>=<span class="s">none</span>
+<span class="k">spring.main.banner-mode</span>=<span class="s">off</span>
+<span class="k">logging.pattern.console</span>=
+
+<span class="k">spring.ai.mcp.server.enabled</span>=<span class="s">true</span>
+<span class="k">spring.ai.mcp.server.name</span>=<span class="s">my-dooly-server</span>
+<span class="k">spring.ai.mcp.server.version</span>=<span class="s">0.0.1</span>
+<span class="k">spring.ai.mcp.server.type</span>=<span class="s">SYNC</span>
+<span class="k">spring.ai.mcp.server.tool-change-notification</span>=<span class="s">true</span>
+
+<span class="c"># 로그는 파일로</span>
+<span class="k">logging.file.name</span>=<span class="s">mcp-dooly-stdio-server.log</span></pre></div>
+<div class="warn"><span class="lbl">⚠️ STDIO 서버에서 System.out.println 금지</span> STDIO 서버는 표준 출력 자체가 통신 통로다. 배너 · 콘솔 로그 · <code>println</code>이 섞이면 클라이언트가 JSON을 해석하지 못해 연결이 끊긴다. 디버깅은 <b>로그 파일</b>로 한다.</div>
+<div class="ex"><div class="lbl">💡 빌드 → jar 복사</div><pre>cd mcpserver1
+.\gradlew bootJar
+copy build\libs\doolymcpserver.jar C:\education_springai\springaimcp4\</pre></div>
+<div class="ex"><div class="lbl">💡 클라이언트 springaimcp4 / mcpclientchatmyserver1 / mcp-servers.json</div><pre>{
+  <span class="s">"mcpServers"</span>: {
+    <span class="s">"filesystem"</span>: {
+      <span class="s">"command"</span>: <span class="s">"C:\\Program Files\\nodejs\\npx.cmd"</span>,
+      <span class="s">"args"</span>: [<span class="s">"-y"</span>, <span class="s">"@modelcontextprotocol/server-filesystem"</span>, <span class="s">"C:\\education_springai\\mcp_helloworld"</span>]
+    },
+    <span class="s">"spring-ai-mcp-server"</span>: {
+      <span class="s">"command"</span>: <span class="s">"java"</span>,
+      <span class="s">"args"</span>: [<span class="s">"-jar"</span>, <span class="s">"C:\\education_springai\\springaimcp4\\doolymcpserver.jar"</span>]
+    }
+  }
+}</pre></div>
+<div class="lab"><div class="lbl">🧪 실습 — springaimcp4</div><ul>
+<li>클라이언트를 실행하면 콘솔에 도구 목록(<code>getStory</code>, <code>getInfo</code>, <code>getActor</code> + filesystem 도구)이 찍히는지 확인</li>
+<li>“김정현 강사가 제일 귀여워하는 둘리 캐릭터는?” — 인터넷 어디에도 없는 정보를 <b>내 서버의 도구</b>로 답하는지 확인</li>
+<li>“또치에 대해 알려주고 그 내용을 ddochi.txt로 저장해 줘” — 두 서버 도구를 함께 사용</li>
+<li>도전: <code>DoolyService</code>에 <code>@Tool</code> 메서드를 하나 추가하고 다시 빌드 → 클라이언트 재시작 후 반영되는지 확인</li></ul></div>
+</section>
+
+<section class="module" id="c3m13"><h2><span class="num">13</span> Streamable HTTP MCP 서버 · 클라이언트</h2>
+<div class="goal"><div class="lbl">🎯 학습목표</div><ul><li><code>@McpTool</code>로 HTTP MCP 서버를 만들 수 있다.</li><li>클라이언트에서 <code>streamable-http.connections</code>로 원격 MCP 서버에 접속할 수 있다.</li><li>연결된 도구 목록을 REST로 확인할 수 있다.</li></ul></div>
+<div class="flow"><span class="box">클라이언트 앱 :8080<br><small>/chat · /tools</small></span><span class="arr">⇄ HTTP POST /mcp ⇄</span><span class="box">MCP 서버 :8081<br><small>datetime-mcp-server</small></span></div>
+
+<h3 class="part">13-1. 서버 — springaimcp5 / mcpserver2</h3>
+<div class="ex"><div class="lbl">💡 mcpserver2 / build.gradle</div><pre>implementation 'org.springframework.ai:spring-ai-starter-mcp-server-webmvc'   <span class="c">// HTTP 서버 (WebMVC)</span></pre></div>
+<div class="ex"><div class="lbl">💡 mcpserver2 / application.yaml</div><pre><span class="k">spring</span>:
+  <span class="k">ai</span>:
+    <span class="k">mcp</span>:
+      <span class="k">server</span>:
+        <span class="k">enabled</span>: <span class="s">true</span>
+        <span class="k">stdio</span>: <span class="s">false</span>
+        <span class="k">name</span>: <span class="s">datetime-mcp-server</span>
+        <span class="k">version</span>: <span class="s">1.0.0</span>
+        <span class="k">type</span>: <span class="s">SYNC</span>
+        <span class="k">protocol</span>: <span class="s">STREAMABLE          </span><span class="c"># Streamable HTTP</span>
+        <span class="k">streamable-http</span>:
+          <span class="k">mcp-endpoint</span>: <span class="s">/mcp</span>
+<span class="k">server</span>:
+  <span class="k">port</span>: <span class="s">8081</span></pre></div>
+<div class="ex"><div class="lbl">💡 mcpserver2 / service/DateTimeToolService.java</div><pre><span class="f">@Service</span>
+<span class="k">public</span> <span class="k">class</span> <span class="t">DateTimeToolService</span> {
+
+    <span class="c">// @McpTool → 별도 ToolCallback 빈 등록 없이 MCP 도구로 자동 노출된다</span>
+    <span class="f">@McpTool</span>(description = <span class="s">"현재 날짜와 시각을 밀리초 단위로 반환합니다."</span>)
+    <span class="k">public</span> <span class="t">String</span> getCurrentDatetime() {
+        <span class="t">LocalDateTime</span> now = <span class="t">LocalDateTime</span>.now();
+        <span class="k">return</span> <span class="s">"""
+               { "epochMillis": %d, "date": "%s", "time": "%s" }
+               """</span>.formatted(<span class="t">System</span>.currentTimeMillis(), now.toLocalDate(), now.toLocalTime());
+    }
+
+    <span class="f">@McpTool</span>(description = <span class="s">"현재 요일과 저장 폴더 경로를 반환합니다."</span>)
+    <span class="k">public</span> <span class="t">String</span> getDayOfWeek() {
+        <span class="t">DayOfWeek</span> dow = <span class="t">LocalDate</span>.now().getDayOfWeek();
+        <span class="k">return</span> <span class="s">"""
+               { "dayOfWeek": "%s", "koreanName": "%s", "folderPath": "c:/notes/%s" }
+               """</span>.formatted(dow.name().toLowerCase(),
+                             dow.getDisplayName(<span class="t">TextStyle</span>.<span class="t">FULL</span>, <span class="t">Locale</span>.<span class="t">KOREAN</span>),
+                             dow.name().toLowerCase());
+    }
+}</pre></div>
+<table><thead><tr><th></th><th><code>@Tool</code> + <code>ToolCallbacks.from()</code> (단원 12)</th><th><code>@McpTool</code> (단원 13)</th></tr></thead><tbody>
+<tr><td>패키지</td><td><code>org.springframework.ai.tool.annotation</code></td><td><code>org.springframework.ai.mcp.annotation</code></td></tr>
+<tr><td>등록</td><td><code>List&lt;ToolCallback&gt;</code> 빈을 직접 등록</td><td>스캔으로 자동 등록</td></tr>
+<tr><td>장점</td><td>같은 메서드를 일반 ChatClient 도구로도 재사용</td><td>MCP 전용 기능(진행률 · 로깅 · 샘플링 컨텍스트) 사용 가능</td></tr>
+</tbody></table>
+
+<h3 class="part">13-2. 클라이언트 — springaimcp5 / mcpclienthttpstreamable</h3>
+<div class="ex"><div class="lbl">💡 mcpclienthttpstreamable / application.yaml</div><pre><span class="k">spring</span>:
+  <span class="k">ai</span>:
+    <span class="k">mcp</span>:
+      <span class="k">client</span>:
+        <span class="k">enabled</span>: <span class="s">true</span>
+        <span class="k">name</span>: <span class="s">my-mcp-client</span>
+        <span class="k">version</span>: <span class="s">1.0.0</span>
+        <span class="k">request-timeout</span>: <span class="s">30s</span>
+        <span class="k">type</span>: <span class="s">SYNC</span>
+        <span class="k">streamable-http</span>:
+          <span class="k">connections</span>:
+            <span class="k">datetime-server</span>:              <span class="c"># 연결 이름 (자유)</span>
+              <span class="k">url</span>: <span class="s">http://localhost:8081</span>
+              <span class="k">endpoint</span>: <span class="s">/mcp</span>
+<span class="c">#           weather-server:               # 여러 서버 동시 연결 가능</span>
+<span class="c">#             url: http://localhost:8082</span>
+    <span class="k">openai</span>:
+      <span class="k">api-key</span>: <span class="s">${OPENAI_API_KEY}</span>
+      <span class="k">chat</span>:
+        <span class="k">model</span>: <span class="s">gpt-4o-mini</span>
+<span class="k">server</span>:
+  <span class="k">port</span>: <span class="s">8080</span></pre></div>
+<div class="ex"><div class="lbl">💡 config/MCPClientConfig.java · controller/ToolCheckController.java</div><pre><span class="f">@Configuration</span>
+<span class="k">public</span> <span class="k">class</span> <span class="t">MCPClientConfig</span> {
+    <span class="f">@Bean</span>
+    <span class="k">public</span> <span class="t">ChatClient</span> chatClient(<span class="t">ChatClient</span>.<span class="t">Builder</span> builder, <span class="t">SyncMcpToolCallbackProvider</span> toolCallbackProvider) {
+        <span class="k">return</span> builder.defaultTools((<span class="t">Object</span>[]) toolCallbackProvider.getToolCallbacks()).build();
+    }
+}
+
+<span class="f">@RestController</span>
+<span class="k">public</span> <span class="k">class</span> <span class="t">ToolCheckController</span> {
+    <span class="k">private</span> <span class="k">final</span> <span class="t">SyncMcpToolCallbackProvider</span> toolCallbackProvider;
+    ...
+    <span class="f">@GetMapping</span>(<span class="s">"/tools"</span>)     <span class="c">// 연결된 도구 이름 + 설명 확인</span>
+    <span class="k">public</span> <span class="t">List</span>&lt;<span class="t">String</span>&gt; listTools() {
+        <span class="k">return</span> <span class="t">Arrays</span>.stream(toolCallbackProvider.getToolCallbacks())
+                .map(cb -&gt; <span class="s">"["</span> + cb.getToolDefinition().name() + <span class="s">"] "</span> + cb.getToolDefinition().description())
+                .toList();
+    }
+}</pre></div>
+<div class="ex"><div class="lbl">💡 controller/MCPChatController.java</div><pre><span class="f">@GetMapping</span>(value = <span class="s">"/chat"</span>, produces = <span class="s">"text/plain;charset=UTF-8"</span>)
+<span class="k">public</span> <span class="t">String</span> chat(<span class="f">@RequestParam</span> <span class="t">String</span> message) {
+    <span class="k">return</span> chatClient.prompt()
+            .system(<span class="s">"""
+                    당신은 유능한 AI 어시스턴트입니다.
+                    날짜, 시각, 요일 관련 질문에는 반드시 제공된 MCP 도구를 호출하여 정확한 정보를 답변하세요.
+                    답변은 한국어로 친절하게 작성하세요.
+                    """</span>)
+            .user(message)
+            .call()
+            .content();
+}</pre></div>
+<div class="lab"><div class="lbl">🧪 실습 — springaimcp5</div><ol>
+<li><b>서버(8081)를 먼저</b> 실행 → 클라이언트(8080) 실행 (순서가 바뀌면 클라이언트가 시작 중 연결 실패)</li>
+<li><code>http://localhost:8080/tools</code> → 도구 2개 확인</li>
+<li><code>/chat?message=지금 몇 시야?</code> · <code>/chat?message=오늘 무슨 요일이야?</code> · <code>/chat?message=오늘 날짜와 요일을 같이 알려줘</code></li>
+<li>서버 콘솔에서 요청이 들어오는 것을 확인 — STDIO와 달리 서버를 <b>따로</b> 띄워 두고 여러 클라이언트가 함께 쓸 수 있다.</li></ol></div>
+</section>
+<div class="pnav"><button class="pn" data-go="2">← 2부 다중 LLM</button><button class="pn next" data-go="4">4부 AI 에이전트 →</button></div></div>
+
+<!-- ===================== 4부 ===================== -->
+<div class="panel" id="c4" data-ch="4"><div class="chapter"><div class="eye">PART 4 · 단원 14~16 · 프로젝트 springaiagent1 · springaiagent2</div><h2>4부. AI 에이전트 개발 맛보기</h2><p>에이전트란 무엇인가 → 도구 호출 에이전트 → ReAct 수동 루프 · 기억 · 계획 에이전트 → 실제 날씨 API를 쓰는 날씨봇</p></div>
+<nav class="toc"><h2>📚 4부. AI 에이전트 목차</h2><ol start="14"><li><a href="#c4m14">에이전트 개념 · Tool-Calling 에이전트</a></li><li><a href="#c4m15">ReAct · Memory · Planning 에이전트</a></li><li><a href="#c4m16">실전 — 날씨봇 에이전트</a></li></ol></nav>
+
+<section class="module" id="c4m14"><h2><span class="num">14</span> 에이전트 개념 · Tool-Calling 에이전트</h2>
+<div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>단순 LLM 호출과 에이전트의 차이를 설명할 수 있다.</li><li><code>@Tool</code> · <code>@ToolParam</code>으로 파라미터가 있는 도구를 만들 수 있다.</li><li>여러 도구를 등록한 ChatClient가 스스로 도구를 골라 쓰는 과정을 설명할 수 있다.</li></ul></div>
+<div class="concept"><h3 class="blk">📖 에이전트 = LLM + 도구 + 반복 + 상태</h3>
+<table><thead><tr><th></th><th>단순 LLM 호출</th><th>에이전트</th></tr></thead><tbody>
+<tr><td>흐름</td><td>질문 1번 → 답 1번</td><td>생각 → 행동(도구) → 관찰 → 다시 생각 … <b>반복</b></td></tr>
+<tr><td>판단</td><td>개발자가 정한 순서대로</td><td><b>LLM이 스스로</b> 어떤 도구를 언제 쓸지 결정</td></tr>
+<tr><td>외부 정보</td><td>학습된 지식만</td><td>도구로 계산 · 실시간 조회 · 사내 문서 검색</td></tr>
+<tr><td>상태</td><td>없음</td><td>대화 기억 · 계획 · 중간 결과를 유지</td></tr>
+</tbody></table>
+<div class="flow"><span class="box">🤔 Thought<br><small>무엇이 필요하지?</small></span><span class="arr">→</span><span class="box">🔧 Action<br><small>도구 호출</small></span><span class="arr">→</span><span class="box">👀 Observation<br><small>결과 확인</small></span><span class="arr">↺ 충분할 때까지</span><span class="box">✅ Final Answer</span></div></div>
+
+<h3 class="part">14-1. springaiagent1 구성</h3>
+<table><thead><tr><th>에이전트</th><th>API</th><th>보여 주는 것</th></tr></thead><tbody>
+<tr><td>① Tool-Calling</td><td><span class="method m-post">POST</span> <code>/api/agents/tool-calling</code></td><td>ChatClient가 도구 루프를 <b>자동</b>으로 돌린다</td></tr>
+<tr><td>② ReAct</td><td><span class="method m-post">POST</span> <code>/api/agents/react</code></td><td>같은 루프를 <b>직접</b> while문으로 돌리며 단계를 기록</td></tr>
+<tr><td>③ Memory</td><td><span class="method m-post">POST</span> <code>/api/agents/memory</code></td><td>conversationId별 상태(기억)</td></tr>
+<tr><td>④ Planning</td><td><span class="method m-post">POST</span> <code>/api/agents/planning</code></td><td>계획 → 단계별 실행 → 종합</td></tr>
+</tbody></table>
+<p>화면(<code>http://localhost:8080</code>)은 각 에이전트의 실행 과정을 <b>타임라인</b>(THOUGHT · ACTION · TOOL_CALL · TOOL_RESULT · OBSERVATION · PLAN …)으로 보여 준다. 기록은 <code>TraceRecorder</code>가 담당한다.</p>
+
+<h3 class="part">14-2. 파라미터가 있는 도구 — @ToolParam</h3>
+<div class="ex"><div class="lbl">💡 springaiagent1 / tool/CalculatorTool.java (요약 — 원본은 실행 기록 코드 포함)</div><pre><span class="f">@Component</span>
+<span class="k">public</span> <span class="k">class</span> <span class="t">CalculatorTool</span> {
+
+    <span class="f">@Tool</span>(description = <span class="s">"두 숫자에 대한 사칙연산(add, subtract, multiply, divide)을 수행한다. "</span> +
+                        <span class="s">"LLM 이 직접 암산하지 않고 정확한 계산이 필요할 때 사용해야 한다."</span>)
+    <span class="k">public</span> <span class="t">String</span> calculate(
+            <span class="f">@ToolParam</span>(description = <span class="s">"연산 종류: add, subtract, multiply, divide 중 하나"</span>) <span class="t">String</span> operation,
+            <span class="f">@ToolParam</span>(description = <span class="s">"첫 번째 숫자"</span>) <span class="k">double</span> a,
+            <span class="f">@ToolParam</span>(description = <span class="s">"두 번째 숫자"</span>) <span class="k">double</span> b) {
+        <span class="k">double</span> result = <span class="k">switch</span> (operation.trim().toLowerCase()) {
+            <span class="k">case</span> <span class="s">"add"</span> -&gt; a + b;
+            <span class="k">case</span> <span class="s">"subtract"</span> -&gt; a - b;
+            <span class="k">case</span> <span class="s">"multiply"</span> -&gt; a * b;
+            <span class="k">case</span> <span class="s">"divide"</span> -&gt; { <span class="k">if</span> (b == <span class="n">0</span>) <span class="k">yield</span> <span class="t">Double</span>.<span class="t">NaN</span>; <span class="k">yield</span> a / b; }
+            <span class="k">default</span> -&gt; <span class="t">Double</span>.<span class="t">NaN</span>;
+        };
+        <span class="k">return</span> a + <span class="s">" "</span> + operation + <span class="s">" "</span> + b + <span class="s">" = "</span> + result;
+    }
+}</pre></div>
+<table><thead><tr><th>도구 클래스</th><th>메서드</th><th>왜 필요한가</th></tr></thead><tbody>
+<tr><td><code>CalculatorTool</code></td><td><code>calculate</code></td><td>LLM은 계산이 부정확하다</td></tr>
+<tr><td><code>WeatherTool</code></td><td><code>getWeather(city)</code></td><td>실시간 정보를 모른다 (수업용 mock 데이터)</td></tr>
+<tr><td><code>DateTimeTool</code></td><td><code>getCurrentDateTime</code> · <code>daysBetween</code></td><td>지금이 언제인지 모른다</td></tr>
+<tr><td><code>KnowledgeBaseTool</code></td><td><code>searchKnowledgeBase(keyword)</code></td><td>회사 내부 규정을 모른다 (RAG의 축소판)</td></tr>
+</tbody></table>
+<div class="ex"><div class="lbl">💡 springaiagent1 / config/AiConfig.java (발췌)</div><pre><span class="f">@Bean</span>
+<span class="k">public</span> <span class="t">ChatClient</span> openAiChatClient(<span class="f">@Qualifier</span>(<span class="s">"openAiChatModel"</span>) <span class="t">ChatModel</span> openAiChatModel,
+                                   <span class="t">CalculatorTool</span> calculatorTool, <span class="t">WeatherTool</span> weatherTool,
+                                   <span class="t">DateTimeTool</span> dateTimeTool, <span class="t">KnowledgeBaseTool</span> knowledgeBaseTool) {
+    <span class="k">return</span> <span class="t">ChatClient</span>.builder(openAiChatModel)
+            .defaultTools(calculatorTool, weatherTool, dateTimeTool, knowledgeBaseTool)   <span class="c">// 도구 4종 기본 등록</span>
+            .build();
+}</pre></div>
+<div class="ex"><div class="lbl">💡 springaiagent1 / agent/ToolCallingAgentService.java (핵심)</div><pre><span class="k">private</span> <span class="k">static</span> <span class="k">final</span> <span class="t">String</span> <span class="t">SYSTEM_PROMPT</span> = <span class="s">"""
+        당신은 여러 도구를 사용할 수 있는 어시스턴트입니다.
+        - 계산이 필요하면 calculate 도구를 사용하세요 (직접 암산하지 마세요).
+        - 실시간 날씨는 getWeather 도구를 사용하세요.
+        - 오늘 날짜/시간이나 날짜 계산은 getCurrentDateTime, daysBetween 도구를 사용하세요.
+        - 사내 규정/정책 질문은 searchKnowledgeBase 도구를 사용하세요.
+        - 도구가 필요 없는 일반 질문은 도구 없이 바로 답하세요.
+        """</span>;
+
+<span class="k">public</span> <span class="t">AgentTrace</span> run(<span class="t">String</span> userMessage, <span class="t">String</span> provider) {
+    <span class="t">String</span> answer = chatClientProvider.resolve(provider).prompt()
+            .system(<span class="t">SYSTEM_PROMPT</span>)
+            .user(userMessage)
+            .call()          <span class="c">// ← 내부에서 ToolCallingAdvisor가 "도구 요청 → 실행 → 재호출"을 자동 반복</span>
+            .content();
+    ...
+}</pre></div>
+<div class="note"><span class="lbl">💡 Gemini로 같은 에이전트 돌려 보기</span> 환경변수 <code>GEMINI_ENABLED=true</code> · <code>GEMINI_API_KEY</code>를 설정하면 <code>@ConditionalOnProperty</code>로 Gemini 빈이 추가되고, 화면의 모델 드롭다운에 나타난다. <b>로직은 그대로, 모델만 바꿔</b> 결과를 비교할 수 있다 (2부의 OpenAI 호환 패턴 재사용).</div>
+</section>
+
+<section class="module" id="c4m15"><h2><span class="num">15</span> ReAct · Memory · Planning 에이전트</h2>
+<div class="goal"><div class="lbl">🎯 학습목표</div><ul><li><code>ChatModel</code> + <code>ToolCallingManager</code>로 도구 루프를 직접 구현할 수 있다.</li><li>대화 기억을 가진 에이전트를 만들 수 있다.</li><li>계획(Plan) → 실행(Execute) → 종합(Synthesize) 패턴을 구조화 출력으로 구현할 수 있다.</li></ul></div>
+
+<h3 class="part">15-1. ReAct — 루프를 직접 돌린다</h3>
+<p>Spring AI 2.0에서는 도구 루프가 ChatClient의 Advisor로 옮겨졌다. 그래서 <b><code>ChatModel.call()</code>을 직접 부르면 도구가 자동 실행되지 않고</b> “이 도구를 호출해 달라”는 요청만 돌아온다. 이것을 이용하면 반복 과정을 눈으로 보며 제어(최대 횟수 · 승인 · 로깅)할 수 있다.</p>
+<div class="ex"><div class="lbl">💡 springaiagent1 / agent/ReActAgentService.java (핵심)</div><pre><span class="t">ToolCallback</span>[] toolCallbacks = <span class="t">MethodToolCallbackProvider</span>.builder()
+        .toolObjects(calculatorTool, weatherTool, dateTimeTool, knowledgeBaseTool)
+        .build()
+        .getToolCallbacks();
+
+<span class="t">ChatOptions</span> chatOptions = <span class="t">OpenAiChatOptions</span>.builder().toolCallbacks(toolCallbacks).build();
+<span class="t">ToolCallingManager</span> toolCallingManager = <span class="t">ToolCallingManager</span>.builder().build();
+
+<span class="t">Prompt</span> prompt = <span class="k">new</span> <span class="t">Prompt</span>(<span class="t">List</span>.of(<span class="k">new</span> <span class="t">SystemMessage</span>(<span class="t">SYSTEM_PROMPT</span>), <span class="k">new</span> <span class="t">UserMessage</span>(userMessage)),
+                           chatOptions);
+<span class="t">ChatResponse</span> chatResponse = chatModel.call(prompt);              <span class="c">// 1회차 호출</span>
+
+<span class="k">int</span> iteration = <span class="n">1</span>;
+<span class="k">while</span> (chatResponse.hasToolCalls()) {                             <span class="c">// 모델이 도구를 요청했나?</span>
+    <span class="k">if</span> (iteration &gt; maxIterations) <span class="k">break</span>;                         <span class="c">// 무한 루프 방지 (기본 6회)</span>
+
+    <span class="c">// Action: 요청된 도구를 실제로 실행</span>
+    <span class="t">ToolExecutionResult</span> result = toolCallingManager.executeToolCalls(prompt, chatResponse);
+
+    <span class="c">// Observation: 도구 결과가 포함된 대화 이력으로 다시 호출</span>
+    prompt = <span class="k">new</span> <span class="t">Prompt</span>(result.conversationHistory(), chatOptions);
+    chatResponse = chatModel.call(prompt);
+    iteration++;
+}
+<span class="t">String</span> answer = chatResponse.getResult().getOutput().getText();   <span class="c">// Final Answer</span></pre></div>
+<div class="note"><span class="lbl">📌 ChatClient로 수동 루프를 돌리고 싶다면</span> 자동 등록되는 <code>ToolCallingAdvisor</code>를 끄면 된다 — 전역은 <code>spring.ai.chat.client.tool-calling.enabled=false</code>. 그 뒤 <code>chatResponse()</code>로 받아 위와 같은 while문을 돌린다.</div>
+
+<h3 class="part">15-2. Memory 에이전트</h3>
+<div class="ex"><div class="lbl">💡 springaiagent1 / config/MemoryConfig.java</div><pre><span class="f">@Bean</span>
+<span class="k">public</span> <span class="t">ChatMemoryRepository</span> chatMemoryRepository() {
+    <span class="k">return</span> <span class="k">new</span> <span class="t">InMemoryChatMemoryRepository</span>();         <span class="c">// 운영: JdbcChatMemoryRepository 등으로 교체</span>
+}
+
+<span class="f">@Bean</span>
+<span class="k">public</span> <span class="t">ChatMemory</span> chatMemory(<span class="t">ChatMemoryRepository</span> repo) {
+    <span class="k">return</span> <span class="t">MessageWindowChatMemory</span>.builder().chatMemoryRepository(repo).maxMessages(<span class="n">20</span>).build();
+}
+
+<span class="f">@Bean</span>
+<span class="k">public</span> <span class="t">ChatClient</span> memoryChatClient(<span class="t">ChatModel</span> openAiChatModel, <span class="t">ChatMemory</span> chatMemory) {
+    <span class="k">return</span> <span class="t">ChatClient</span>.builder(openAiChatModel)
+            .defaultAdvisors(<span class="t">MessageChatMemoryAdvisor</span>.builder(chatMemory).build())
+            .defaultSystem(<span class="s">"이전 대화 내용을 기억하고 참고해서 답변하세요. 한국어로 답변하세요."</span>)
+            .build();
+}</pre></div>
+<div class="ex"><div class="lbl">💡 springaiagent1 / agent/MemoryAgentService.java (핵심) · 기억 지우기 API</div><pre><span class="t">String</span> answer = memoryChatClient.prompt()
+        .user(userMessage)
+        .advisors(a -&gt; a.param(<span class="t">ChatMemory</span>.<span class="t">CONVERSATION_ID</span>, conversationId))
+        .call()
+        .content();
+
+<span class="c">// DELETE /api/agents/memory/{conversationId}</span>
+<span class="k">public</span> <span class="k">void</span> resetConversation(<span class="t">String</span> conversationId) {
+    chatMemory.clear(conversationId);
+}</pre></div>
+<h3 class="part">15-3. Planning 에이전트 — Plan · Execute · Synthesize</h3>
+<div class="flow"><span class="box">목표</span><span class="arr">→</span><span class="box">① PLAN<br><small>entity(PlanResponse.class)</small></span><span class="arr">→</span><span class="box">② EXECUTE<br><small>단계마다 도구 가능한 호출</small></span><span class="arr">→</span><span class="box">③ SYNTHESIZE<br><small>결과 종합</small></span><span class="arr">→</span><span class="box">최종 답변</span></div>
+<div class="ex"><div class="lbl">💡 springaiagent1 / agent/PlanResponse.java · PlanningAgentService.java (핵심)</div><pre><span class="k">public</span> <span class="k">record</span> <span class="t">PlanResponse</span>(<span class="t">List</span>&lt;<span class="t">String</span>&gt; steps) { }
+
+<span class="c">// 1) PLAN — 구조화 출력으로 하위 작업 목록 받기</span>
+<span class="t">PlanResponse</span> plan = chatClient.prompt()
+        .system(<span class="t">PLAN_SYSTEM_PROMPT</span>)       <span class="c">// "목표를 2~5개의 실행 가능한 step으로 나누어 JSON으로"</span>
+        .user(goal)
+        .call()
+        .entity(<span class="t">PlanResponse</span>.<span class="k">class</span>);
+
+<span class="c">// 2) EXECUTE — 단계별로 실행 (각 호출에서도 도구 사용 가능)</span>
+<span class="k">for</span> (<span class="t">String</span> step : steps) {
+    <span class="t">String</span> stepResult = chatClient.prompt()
+            .system(<span class="t">EXECUTE_SYSTEM_PROMPT</span>)
+            .user(<span class="s">"전체 목표: "</span> + goal + <span class="s">"\n지금 수행할 작업: "</span> + step)
+            .call()
+            .content();
+    results.add(step + <span class="s">" -&gt; "</span> + stepResult);
+}
+
+<span class="c">// 3) SYNTHESIZE — 결과를 모아 최종 답변</span>
+<span class="t">String</span> finalAnswer = chatClient.prompt()
+        .system(<span class="t">SYNTHESIZE_SYSTEM_PROMPT</span>)
+        .user(<span class="s">"목표: "</span> + goal + <span class="s">"\n\n하위 작업 실행 결과:\n"</span> + <span class="t">String</span>.join(<span class="s">"\n"</span>, results))
+        .call()
+        .content();</pre></div>
+<div class="lab"><div class="lbl">🧪 실습 — springaiagent1 (화면 http://localhost:8080)</div><table><thead><tr><th>탭</th><th>입력 예</th><th>타임라인에서 볼 것</th></tr></thead><tbody>
+<tr><td>Tool-Calling</td><td>“서울 날씨 알려주고, 기온에 1.8을 곱하고 32를 더해 화씨로 바꿔줘”</td><td>getWeather → calculate 2번</td></tr>
+<tr><td>ReAct</td><td>“오늘부터 2026-12-25까지 며칠 남았어? 그날까지 연차를 다 쓰려면 하루에 몇 일씩?”</td><td>반복 1, 2, 3 … ACTION / OBSERVATION</td></tr>
+<tr><td>Memory</td><td>demo-1: “내 이름은 유니코야” → “내 이름이 뭐라고 했지?” → conversationId를 demo-2로 바꿔 다시</td><td>MEMORY 단계의 메시지 개수 변화</td></tr>
+<tr><td>Planning</td><td>“부산 출장 준비: 날씨 확인, 환불 규정 확인, 출장비 3일×12만원 계산”</td><td>PLAN 목록 → 단계별 결과 → 종합</td></tr>
+</tbody></table></div>
+<div class="note"><span class="lbl">💡 에이전트 설계 팁</span><ul><li><b>최대 반복 횟수</b>를 꼭 둔다 (비용 · 무한 루프 방지).</li><li>도구 description은 “<b>언제</b> 써야 하는지”까지 쓴다 (예: “‘오늘’, ‘지금 몇 시’ 같은 질문에는 반드시 이 도구를 사용해야 한다”).</li><li>도구는 예외를 던지기보다 <b>오류 메시지 문자열</b>을 돌려주면 모델이 스스로 다시 시도한다.</li><li>돈이 나가거나 데이터를 바꾸는 도구(결제 · 삭제)는 사람 승인 단계를 넣는다.</li></ul></div>
+</section>
+
+<section class="module" id="c4m16"><h2><span class="num">16</span> 실전 — 날씨봇 에이전트</h2>
+<div class="goal"><div class="lbl">🎯 학습목표</div><ul><li>실제 외부 API(Open-Meteo, 키 불필요)를 호출하는 도구를 만들 수 있다.</li><li><code>@Tool(name=...)</code>으로 도구 이름을 정하고 시스템 프롬프트에 사용 순서와 판단 기준을 적을 수 있다.</li><li><code>SimpleLoggerAdvisor</code>로 요청 · 응답을 로그로 확인할 수 있다.</li></ul></div>
+<div class="ex"><div class="lbl">💡 springaiagent2 / tools/WeatherTools.java (발췌)</div><pre><span class="f">@Component</span>
+<span class="k">public</span> <span class="k">class</span> <span class="t">WeatherTools</span> {
+    <span class="k">private</span> <span class="k">static</span> <span class="k">final</span> <span class="t">String</span> <span class="t">GEOCODING_URL</span> = <span class="s">"https://geocoding-api.open-meteo.com/v1/search"</span>;
+    <span class="k">private</span> <span class="k">static</span> <span class="k">final</span> <span class="t">String</span> <span class="t">FORECAST_URL</span>  = <span class="s">"https://api.open-meteo.com/v1/forecast"</span>;
+
+    <span class="f">@Tool</span>(name = <span class="s">"get_tomorrow_weather"</span>, description = <span class="s">"""
+            도시명으로 내일 날씨를 조회합니다. API 키가 필요 없습니다.
+            반환 정보: 최고/최저 기온, 강수 확률, 강수량, 최대 풍속, 날씨 설명.
+            날씨 정보를 기반으로 옷차림과 우산 필요 여부 판단에 사용하세요.
+            """</span>)
+    <span class="k">public</span> <span class="t">String</span> getTomorrowWeather(
+            <span class="f">@ToolParam</span>(description = <span class="s">"도시명. 한국어 또는 영어 (예: 서울, Seoul, 부산, Busan, Tokyo)"</span>) <span class="t">String</span> city) {
+        <span class="k">try</span> {
+            <span class="t">String</span> geoJson = fetchGeoLocation(city);            <span class="c">// 1) 도시명 → 위도/경도</span>
+            <span class="k">double</span>[] latLon = parseLatLon(geoJson, city);
+            <span class="t">String</span> tomorrow = <span class="t">LocalDate</span>.now().plusDays(<span class="n">1</span>).toString();
+            <span class="t">String</span> weatherJson = fetch(<span class="t">FORECAST_URL</span> + <span class="s">"?latitude="</span> + latLon[<span class="n">0</span>] + <span class="s">"&amp;longitude="</span> + latLon[<span class="n">1</span>]
+                    + <span class="s">"&amp;daily=temperature_2m_max,temperature_2m_min,precipitation_sum,"</span>
+                    + <span class="s">"precipitation_probability_max,windspeed_10m_max,weathercode"</span>
+                    + <span class="s">"&amp;timezone=Asia%2FSeoul&amp;start_date="</span> + tomorrow + <span class="s">"&amp;end_date="</span> + tomorrow);   <span class="c">// 2) 예보</span>
+            <span class="k">return</span> buildWeatherReport(weatherJson, parseCityName(geoJson, city), tomorrow);         <span class="c">// 3) 요약</span>
+        } <span class="k">catch</span> (<span class="t">Exception</span> e) {
+            <span class="k">return</span> <span class="s">"[날씨 조회 실패] "</span> + e.getMessage() + <span class="s">"\n도시명을 영어로 다시 시도해보세요."</span>;       <span class="c">// 오류도 문자열로</span>
+        }
+    }
+
+    <span class="f">@Tool</span>(name = <span class="s">"get_current_date"</span>, description = <span class="s">"오늘과 내일의 날짜를 반환합니다."</span>)
+    <span class="k">public</span> <span class="t">String</span> getCurrentDate() { ... }
+}</pre></div>
+<div class="ex"><div class="lbl">💡 springaiagent2 / config/AgentConfig.java</div><pre><span class="f">@Bean</span>
+<span class="k">public</span> <span class="t">ChatClient</span> weatherChatClient(<span class="t">ChatModel</span> chatModel, <span class="t">WeatherTools</span> weatherTools, <span class="t">DateTimeTools</span> dateTimeTools) {
+    <span class="k">return</span> <span class="t">ChatClient</span>.builder(chatModel)
+            .defaultSystem(<span class="t">SYSTEM_PROMPT</span>)
+            .defaultTools(weatherTools, dateTimeTools)
+            .defaultAdvisors(<span class="k">new</span> <span class="t">SimpleLoggerAdvisor</span>())     <span class="c">// 요청/응답 로그</span>
+            .build();
+}</pre></div>
+<div class="ex"><div class="lbl">💡 SYSTEM_PROMPT (요약) — 순서와 판단 기준을 프롬프트에 명시</div><pre>## 역할
+1. get_current_datetime 도구로 현재의 날짜와 시간을 확인합니다.
+2. get_current_date 도구로 오늘/내일 날짜를 확인합니다.
+3. get_tomorrow_weather 도구로 해당 도시의 내일 날씨를 조회합니다.
+4. 조회한 날씨 정보를 바탕으로 친절하고 실용적인 조언을 제공합니다.
+## 조언 기준
+- 기온 0°C 미만 : 두꺼운 패딩, 장갑, 목도리 필수   - 10~15°C : 가벼운 자켓 또는 가디건
+- 강수 확률 60% 이상 : 우산 필수                      - 최대 풍속 30km/h 이상 : 바람막이 권장
+## 답변 형식
+날씨 요약 → 옷차림 추천 → 우산 여부 → 한 마디 팁</pre></div>
+<div class="lab"><div class="lbl">🧪 실습 — springaiagent2</div><ul>
+<li><code>GET /weather?city=서울</code> · <code>/weather?city=Tokyo</code></li>
+<li><code>POST /ask</code> <code>{"message":"내일 제주도 날씨 어때? 등산 가도 될까?"}</code></li>
+<li><code>logging.level.org.springframework.ai.chat.client.advisor=DEBUG</code>를 추가하고 <code>SimpleLoggerAdvisor</code> 로그에서 도구 호출 흐름 찾기</li>
+<li>도전: “다음 주 토요일 부산 날씨” 처럼 내일이 아닌 날짜도 답하도록 <code>get_weather_on(city, date)</code> 도구를 추가해 보기</li></ul></div>
+</section>
+<div class="pnav"><button class="pn" data-go="3">← 3부 MCP</button><button class="pn next" data-go="5">부록 문제 해결 · 점검 →</button></div></div>
+
+<!-- ===================== 부록 ===================== -->
+<div class="panel" id="c5" data-ch="5"><div class="chapter"><div class="eye">APPENDIX · 단원 17~19</div><h2>부록. 문제 해결 · 점검 문제 · 테스트 URL</h2><p>자주 만나는 오류와 해결 → 수행평가형 점검 문제 → 프로젝트별 테스트 URL 모음</p></div>
+<nav class="toc"><h2>📚 부록 목차</h2><ol start="17"><li><a href="#c5m17">문제 해결 · 운영 팁</a></li><li><a href="#c5m18">점검 문제</a></li><li><a href="#c5m19">테스트 URL 모음</a></li></ol></nav>
+
+<section class="module" id="c5m17"><h2><span class="num">17</span> 문제 해결 · 운영 팁</h2>
+<table><thead><tr><th>증상</th><th>원인</th><th>해결</th></tr></thead><tbody>
+<tr><td>시작 시 <code>OpenAI API key must be set</code> / 401</td><td>환경변수를 IntelliJ가 못 읽음 · 키 오타 · 키 폐기</td><td><code>setx</code> 후 <b>IntelliJ 완전 재시작</b> · Run Configuration의 Environment variables 확인</td></tr>
+<tr><td>429 <code>insufficient_quota</code></td><td>OpenAI 크레딧 없음 / 무료 한도 초과</td><td>결제 · 크레딧 충전, 무료 모델(Groq · Gemini · Ollama)로 폴백</td></tr>
+<tr><td>404 <code>model not found</code></td><td>제공사가 모델을 <b>폐기</b>함</td><td>제공사 모델 목록 확인 후 ID 교체 (예: Groq <code>llama-3.1-8b-instant</code> → <code>openai/gpt-oss-20b</code>, Gemini <code>gemini-2.5-flash</code> → <code>gemini-flash-latest</code>)</td></tr>
+<tr><td>Gemini 503 <code>high demand</code></td><td>Google 서버 일시 과부하 (내 PC 사양과 무관)</td><td>잠시 후 재시도 · 폴백 체인</td></tr>
+<tr><td>GPT-5 계열에서 temperature 오류</td><td>추론 모델은 temperature 미지원</td><td>temperature 설정 삭제</td></tr>
+<tr><td><code>No qualifying bean of type ChatClient.Builder</code></td><td><code>spring.ai.chat.client.enabled=false</code>로 자동 설정을 끔</td><td><code>ChatClient.builder(chatModel)</code>로 직접 생성</td></tr>
+<tr><td><code>expected single matching bean but found 2</code></td><td>같은 타입 모델 빈이 여러 개</td><td><code>@Qualifier("빈이름")</code> 또는 <code>@Primary</code></td></tr>
+<tr><td>Ollama <code>Connection refused :11434</code></td><td>Ollama 미실행 · 모델 미설치</td><td>트레이 아이콘 확인 · <code>ollama serve</code> · <code>ollama pull 모델</code></td></tr>
+<tr><td>MCP 클라이언트가 시작하다 멈추거나 타임아웃</td><td><code>npx</code> 경로 · 첫 실행 시 패키지 다운로드 지연</td><td><code>npx.cmd</code> 전체 경로 · <code>request-timeout</code> 늘리기 · 터미널에서 <code>npx -y 패키지</code> 먼저 실행</td></tr>
+<tr><td>내 STDIO 서버 연결 직후 끊김</td><td>표준 출력에 배너 · 로그 · println 출력</td><td><code>banner-mode=off</code> · <code>logging.pattern.console=</code> · 로그 파일 사용</td></tr>
+<tr><td>Streamable HTTP 클라이언트 시작 실패</td><td>서버를 먼저 안 띄움 · 포트/엔드포인트 불일치</td><td>서버(8081) 먼저 실행 · <code>url</code> + <code>endpoint: /mcp</code> 확인</td></tr>
+<tr><td>JDBC ChatMemory 오류 (<code>sequence_id</code>)</td><td>1.x에서 만든 테이블</td><td>학습용이면 DB 파일 삭제 후 재생성, 운영은 컬럼 추가 마이그레이션</td></tr>
+<tr><td>IntelliJ에서 고쳤는데 반영이 안 됨</td><td>다른 폴더의 복사본 프로젝트를 실행 중</td><td>Run 창 상단 경로 · 프로젝트 창의 실제 경로 확인</td></tr>
+</tbody></table>
+<div class="warn"><span class="lbl">🔐 API 키 보안 체크리스트</span><ul>
+<li>키는 <b>환경변수</b>로만 — <code>${OPENAI_API_KEY}</code> 형태로 읽고, <code>${OPENAI_API_KEY:sk-…}</code>처럼 <b>기본값에 실제 키를 넣지 않는다</b>.</li>
+<li>키를 적은 메모 파일은 프로젝트 · 공유 폴더 밖에 둔다. <code>.gitignore</code>에 <code>*.env</code> · 키 파일을 추가한다.</li>
+<li>노출이 의심되면 <b>즉시 폐기 후 재발급</b> — 삭제만으로는 이미 복사된 키를 막을 수 없다.</li>
+<li>OpenAI 대시보드에서 <b>사용 한도(Usage limit)</b>를 걸어 두면 사고가 나도 피해가 제한된다.</li></ul></div>
+<div class="note"><span class="lbl">💡 다음 단계로 공부할 것</span><ul>
+<li><b>RAG</b> — <code>VectorStore</code>(pgvector 등) + <code>QuestionAnswerAdvisor</code>로 사내 문서를 검색해 답하기 (4부 <code>KnowledgeBaseTool</code>의 진짜 버전)</li>
+<li><b>Structured Output 검증</b> — <code>StructuredOutputValidationAdvisor</code>로 형식이 틀리면 자동 재시도</li>
+<li><b>도구가 많을 때</b> — <code>ToolSearchToolCallingAdvisor</code>로 필요한 도구만 점진적으로 노출</li>
+<li><b>관측성</b> — Micrometer · Actuator로 토큰 사용량 · 지연 시간 모니터링</li>
+<li><b>기존 앱에 붙이기</b> — 예: 게시판(BoardWeb) 글쓰기 화면에 “AI 요약 · 제목 추천” 버튼 (<code>ChatClient</code> + <code>entity()</code>)</li></ul></div>
+</section>
+
+<section class="module" id="c5m18"><h2><span class="num">18</span> 점검 문제</h2>
+<p class="muted">문제를 풀고 ▶ 정답 보기를 눌러 확인한다. 1~5번은 수행평가 유형이다.</p>
+<ol>
+<li><p>ChatClient 객체를 생성하는 코드의 빈칸을 채우시오.</p>
+<div class="ex"><div class="lbl">💡 문제 1</div><pre><span class="k">class</span> <span class="t">AiController</span> {
+    <span class="k">private</span> <span class="k">final</span> <span class="t">ChatClient</span> chatClient;
+    <span class="t">AiController</span>(<span class="t">ChatClient</span>.<span class="t">Builder</span> builder) {
+        chatClient = ________________;
+    }
+}</pre></div>
+<details><summary>▶ 정답 보기</summary><div class="ans"><code>builder.build()</code></div></details></li>
+
+<li><p>AI 모델의 응답을 <b>문자열</b>로 받으려 한다. 빈칸의 메서드는?</p>
+<div class="ex"><div class="lbl">💡 문제 2</div><pre><span class="k">return</span> chatClient.prompt().user(q).call().________();</pre></div>
+<details><summary>▶ 정답 보기</summary><div class="ans"><code>content</code> — 전체 응답 객체는 <code>chatResponse()</code>, 자바 객체는 <code>entity(타입)</code></div></details></li>
+
+<li><p>“테스트용입니다.”라는 설명을 가진 도구 메서드를 정의하는 애너테이션을 쓰시오.</p>
+<details><summary>▶ 정답 보기</summary><div class="ans"><code>@Tool(description = "테스트용입니다.")</code> — MCP 서버 전용이면 <code>@McpTool(description = "테스트용입니다.")</code></div></details></li>
+
+<li><p>ChatModel 대신 ChatClient를 사용할 때의 장점을 한 가지 쓰시오.</p>
+<details><summary>▶ 정답 보기</summary><div class="ans">메시지 · 템플릿 파라미터 · 옵션 · 도구 · Advisor를 체인 방식으로 쉽게 조합할 수 있고, 결과를 <code>content()</code> · <code>chatResponse()</code> · <code>entity()</code>로 원하는 형식으로 받을 수 있다. 대화 기억 · 도구 루프 같은 공통 기능을 <code>defaultAdvisors</code>로 한 번에 적용할 수 있다.</div></details></li>
+
+<li><p><code>call()</code>과 <code>stream()</code>을 비교하시오.</p>
+<details><summary>▶ 정답 보기</summary><div class="ans"><code>call()</code>은 응답이 모두 생성된 뒤 한 번에 반환하는 동기 방식이다. <code>stream()</code>은 생성되는 토큰을 <code>Flux</code>로 조각조각 반환하는 비동기 · 스트리밍 방식이라 사용자가 즉시 출력을 볼 수 있다.</div></details></li>
+
+<li><p>같은 사용자의 이전 대화를 기억하게 하려면 ChatClient에 무엇을 등록하고, 호출할 때 무엇을 넘겨야 하는가?</p>
+<details><summary>▶ 정답 보기</summary><div class="ans"><code>MessageChatMemoryAdvisor.builder(chatMemory).build()</code>를 Advisor로 등록하고, 호출마다 <code>.advisors(a -&gt; a.param(ChatMemory.CONVERSATION_ID, id))</code>로 대화 ID를 넘긴다.</div></details></li>
+
+<li><p>Groq와 Gemini를 별도 스타터 없이 <code>OpenAiChatModel</code>로 연결할 수 있는 이유와, 바꿔야 하는 세 가지 값은?</p>
+<details><summary>▶ 정답 보기</summary><div class="ans">두 서비스가 OpenAI와 호환되는 Chat Completions API를 제공하기 때문이다. <code>baseUrl</code> · <code>apiKey</code> · <code>model</code>을 바꾼다.</div></details></li>
+
+<li><p>폴백 체인(Fallback Chain)이란?</p>
+<details><summary>▶ 정답 보기</summary><div class="ans">주 모델 호출이 실패했을 때 서비스가 멈추지 않도록, 미리 정한 순서대로 다른 모델을 차례로 시도하는 안전장치다 (예: OpenAI → Groq → Gemini → Ollama).</div></details></li>
+
+<li><p>MCP의 STDIO 방식과 Streamable HTTP 방식의 차이를 쓰시오.</p>
+<details><summary>▶ 정답 보기</summary><div class="ans">STDIO는 클라이언트가 서버를 자식 프로세스로 실행하고 표준 입출력으로 통신한다(로컬 전용). Streamable HTTP는 서버가 HTTP 엔드포인트(<code>/mcp</code>)를 열고 클라이언트가 네트워크로 접속한다(원격 · 공유 가능, Spring AI 2.0의 기본).</div></details></li>
+
+<li><p>STDIO MCP 서버에서 <code>System.out.println()</code>을 쓰면 안 되는 이유는?</p>
+<details><summary>▶ 정답 보기</summary><div class="ans">표준 출력이 클라이언트와의 JSON-RPC 통신 통로이므로, 다른 문자열이 섞이면 클라이언트가 메시지를 해석하지 못해 연결이 깨진다.</div></details></li>
+
+<li><p>Spring AI 2.0에서 <code>ChatModel.call()</code>을 직접 호출하면 도구가 자동 실행되지 않는 이유와, 직접 실행할 때 쓰는 클래스는?</p>
+<details><summary>▶ 정답 보기</summary><div class="ans">도구 호출 루프가 ChatClient의 Advisor 체인(<code>ToolCallingAdvisor</code>)으로 옮겨졌기 때문이다. <code>ToolCallingManager.executeToolCalls(prompt, chatResponse)</code>로 실행하고, <code>conversationHistory()</code>로 다시 호출한다.</div></details></li>
+
+<li><p>Planning 에이전트에서 계획을 <code>entity(PlanResponse.class)</code>로 받는 이유는?</p>
+<details><summary>▶ 정답 보기</summary><div class="ans">계획을 자유 텍스트가 아니라 <code>List&lt;String&gt; steps</code> 같은 구조로 받아야 코드에서 단계별로 반복 실행할 수 있기 때문이다 (구조화 출력).</div></details></li>
+</ol>
+</section>
+
+<section class="module" id="c5m19"><h2><span class="num">19</span> 테스트 URL 모음</h2>
+<table><thead><tr><th>프로젝트</th><th>URL (기본 http://localhost:8080)</th></tr></thead><tbody>
+<tr><td><code>springai1</code></td><td><code>/chat?q=무지개를 구성하는 칼라를 알려줘</code><br><code>/chat/hello?name=둘리</code><br><code>/dummy</code><br><code>/imgGen?request=사이좋은 귀여운 강아지 한 마리와 고양이 한마리를 그려줘</code><br><code>/sql?q=한빛미디어에서 출판한 도서 리스트를 알려줘</code><br><code>/date/ko</code> · <code>/date/en</code> · <code>/vision</code> · <code>/h2-console</code></td></tr>
+<tr><td><code>springai2</code></td><td><code>/chatstring?message=AI Agent에 대해서 간단하게 설명해줘</code><br><code>/chatresponse?message=…</code> · <code>/chatresponse3?message=…</code> · <code>/chatobject?message=…</code><br><code>/recipe?foodName=김치&amp;question=만드는 방법</code><br><code>/chatlist?message=무지개를 구성하는 칼라들을 알려줘</code> · <code>/chatmap?message=…</code><br><code>/chatmovie?directorName=박찬욱</code><br><code>/chatplace?tone=반말로&amp;message=상추쌈을 먹는 방법을 알려줘</code></td></tr>
+<tr><td><code>springai3</code> / <code>3db</code></td><td><code>/memtest?conid=case1&amp;message=안녕? 나는 유니코라고해.</code> → <code>…&amp;message=내 이름 기억해?</code><br>DB 버전은 <code>/dbmemtest?…</code> · H2 <code>jdbc:h2:file:./data/chatdb;AUTO_SERVER=TRUE</code></td></tr>
+<tr><td><code>springai4</code></td><td><code>/syncchat</code> · <code>/streamchat</code> · <code>/compare</code></td></tr>
+<tr><td><code>springai5</code></td><td><span class="method m-post">POST</span> <code>/api/chat/{OPENAI|GROQ|GEMINI|OLLAMA}</code> · <code>/api/chat/task/{CODE|CREATIVE|ANALYSIS|SIMPLE}</code> · <code>/api/chat/fallback</code><br><span class="method m-get">GET</span> <code>/api/chat/providers</code> · <code>/actuator/health</code></td></tr>
+<tr><td><code>springai6</code></td><td><code>/select</code> · <code>/compare</code> · <code>/collab</code></td></tr>
+<tr><td><code>springaimcp2~4</code></td><td><code>/</code> (채팅 화면) — 콘솔 챗봇도 함께 실행됨</td></tr>
+<tr><td><code>springaimcp5</code></td><td>서버 <code>:8081/mcp</code> · 클라이언트 <code>/tools</code> · <code>/chat?message=지금 몇 시야?</code></td></tr>
+<tr><td><code>springaiagent1</code></td><td><code>/</code> (타임라인 화면) · <span class="method m-post">POST</span> <code>/api/agents/{tool-calling|react|memory|planning}</code> · <span class="method m-get">GET</span> <code>/api/agents/models</code></td></tr>
+<tr><td><code>springaiagent2</code></td><td><code>/weather?city=서울</code> · <span class="method m-post">POST</span> <code>/ask</code> · <code>/health</code></td></tr>
+</tbody></table>
+</section>
+<div class="pnav"><button class="pn" data-go="4">← 4부 AI 에이전트</button></div></div>
+</div>
+
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.tab'),panels=document.querySelectorAll('.panel');
+  function show(n,scroll){
+    n=String(n);
+    tabs.forEach(function(t){t.classList.toggle('on',t.dataset.ch===n);t.setAttribute('aria-selected',t.dataset.ch===n)});
+    panels.forEach(function(p){p.classList.toggle('on',p.dataset.ch===n)});
+    try{localStorage.setItem('springAiLessonTab',n)}catch(e){}
+    if(scroll){window.scrollTo({top:0,behavior:'smooth'})}
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){show(t.dataset.ch,true);history.replaceState(null,'','#c'+t.dataset.ch)})});
+  document.querySelectorAll('.pn').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.go,true);history.replaceState(null,'','#c'+b.dataset.go)})});
+  function fromHash(){
+    var m=location.hash.match(/^#c(\d+)/);if(m&&!document.getElementById('c'+m[1]))m=null;
+    if(m){show(m[1],false);var el=document.getElementById(location.hash.slice(1));if(el&&el.tagName==='SECTION')setTimeout(function(){el.scrollIntoView()},0);return true}
+    return false
+  }
+  window.addEventListener('hashchange',fromHash);
+  if(!fromHash()){var saved=null;try{saved=localStorage.getItem('springAiLessonTab')}catch(e){}if(!document.getElementById('c'+saved))saved='1';show(saved,false)}
+})();
+</script>
+<footer>Spring AI 프로그래밍 응용 · 학습 교안<br><span class="muted">코드 기준: D:\education_springai (springai1~6 · springaimcp1~5 · springaiagent1~2) · Spring Boot 4.1.0 · Spring AI 2.0.0 · Java 21 · Gradle · 명령: Windows PowerShell</span></footer>
+</body>
+</html>
